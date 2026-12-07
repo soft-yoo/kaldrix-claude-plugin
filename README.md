@@ -9,20 +9,15 @@ and takes the project from the offer to handover.
 Kaldrix is made by Soft-Yoo Piotr Kosmala in Poland. It is not related to the "Kaldrix Connect"
 MCP server or to Kaldrix from the game AION 2.
 
-## Quick start
+## Get started
 
-| Client | Start here |
-| --- | --- |
-| Claude Code | `claude plugin marketplace add soft-yoo/kaldrix-claude-plugin`, then `claude plugin install kaldrixprod@kaldrix` |
-| Gemini CLI | `gemini extensions install https://github.com/soft-yoo/kaldrix-mcp-plugins` |
-| ChatGPT | Upload [kaldrix-chatgpt.zip](https://github.com/soft-yoo/kaldrix-mcp-plugins/releases/latest/download/kaldrix-chatgpt.zip) in **Plugins → Add → Upload plugin archive** (developer mode) |
-| Codex | Unpack the same `kaldrix-chatgpt.zip` into `~/.codex/plugins/kaldrixprod` |
+- **Claude Code and Claude:** install Kaldrix from the Claude plugin directory. For adding a plugin from a
+  GitHub marketplace (`soft-yoo/kaldrix-claude-plugin`), follow the
+  [Claude Code plugin guide](https://code.claude.com/docs/en/discover-plugins).
+- **Gemini CLI, ChatGPT and Codex:** see [soft-yoo/kaldrix-mcp-plugins](https://github.com/soft-yoo/kaldrix-mcp-plugins#readme).
+- **Any other MCP client:** add the remote server `https://api.kaldrix.pl/mcp` (Streamable HTTP).
 
-Then sign in to Kaldrix when the client asks (`/mcp` in Claude Code, `/mcp auth kaldrix` in Gemini CLI).
-Step-by-step instructions for Gemini CLI, ChatGPT and Codex are in
-[soft-yoo/kaldrix-mcp-plugins](https://github.com/soft-yoo/kaldrix-mcp-plugins#readme).
-Any other MCP client: add the remote server `https://api.kaldrix.pl/mcp`
-(Streamable HTTP) and sign in to Kaldrix with OAuth when the client asks.
+Sign in to Kaldrix with OAuth when the client asks.
 
 ## What you can do
 
@@ -71,19 +66,6 @@ is always available; creating or changing data requires an active Kaldrix subscr
 
 Privacy policy: [kaldrix.pl/app-privacy.html](https://kaldrix.pl/app-privacy.html).
 
-## Install in Claude Code
-
-```bash
-claude plugin marketplace add soft-yoo/kaldrix-claude-plugin
-claude plugin install kaldrixprod@kaldrix
-```
-
-Inside a Claude Code session you can also run:
-
-```
-/plugin install kaldrixprod --marketplace soft-yoo/kaldrix-claude-plugin
-```
-
 This repository is generated from the Kaldrix sources; changes made here are overwritten.
 
 Help: [kaldrix.pl/integracje.html](https://kaldrix.pl/integracje.html) ·
@@ -129,10 +111,8 @@ Potrzebujesz konta Kaldrix. Przy pierwszym połączeniu logujesz się do Kaldrix
 plugin nie zapisuje haseł ani tokenów. Plugin jest bezpłatny. Przeglądanie danych
 działa zawsze, a tworzenie i zmiana danych wymaga aktywnej subskrypcji Kaldrix.
 
-```bash
-claude plugin marketplace add soft-yoo/kaldrix-claude-plugin
-claude plugin install kaldrixprod@kaldrix
-```
+Plugin zainstalujesz z katalogu pluginów Claude albo według
+[instrukcji Claude Code](https://code.claude.com/docs/en/discover-plugins) (marketplace `soft-yoo/kaldrix-claude-plugin`).
 
 **Dokąd trafiają dane:** wszystkie odczyty i zmiany danych idą do serwera MCP Kaldrix
 (`https://api.kaldrix.pl/mcp`). Duże pliki (dokumenty, tekstury, modele 3D) Claude wysyła
