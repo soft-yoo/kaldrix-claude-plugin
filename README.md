@@ -2,22 +2,16 @@
 
 # Kaldrix 3D Construction & Cost Estimation: plugin for Claude
 
-Kaldrix is software for small construction companies. With this plugin Claude works
-in your Kaldrix account: it builds a house model, prices it from your own price lists
-and takes the project from the offer to handover.
+[Polski](#plugin-kaldrix-dla-claude-pl) · [Other AI tools](https://github.com/soft-yoo/kaldrix-mcp-plugins#readme)
 
-Kaldrix is made by Soft-Yoo Piotr Kosmala in Poland. It is not related to the "Kaldrix Connect"
-MCP server or to Kaldrix from the game AION 2.
+Kaldrix helps small construction companies model buildings, prepare estimates and plan work. Connect Claude to review an estimate or check the schedule for a project you can access.
 
-## Get started
+## Connectors for Claude
 
-- **Claude Code and Claude:** install Kaldrix from the Claude plugin directory. For adding a plugin from a
-  GitHub marketplace (`soft-yoo/kaldrix-claude-plugin`), follow the
-  [Claude Code plugin guide](https://code.claude.com/docs/en/discover-plugins).
-- **Gemini CLI, ChatGPT and Codex:** see [soft-yoo/kaldrix-mcp-plugins](https://github.com/soft-yoo/kaldrix-mcp-plugins#readme).
-- **Any other MCP client:** add the remote server `https://api.kaldrix.pl/mcp` (Streamable HTTP).
+- **Claude Code** — this repository contains the plugin settings and instructions for working with Kaldrix. Use `soft-yoo/kaldrix-claude-plugin` as the GitHub marketplace source in the [Claude Code guide](https://code.claude.com/docs/en/discover-plugins). If automatic updates are off, refresh the marketplace and update the plugin when a new version is available.
+- **Claude on the web, Claude Desktop and Cowork** — add a custom connector with the server address `https://api.kaldrix.pl/mcp`. You can skip the ZIP files. Your organization may need to enable the connector first.
 
-Sign in to Kaldrix with OAuth when the client asks.
+We are working on an official directory listing. It will be available after approval. You can already use the options above. [See the setup and update guide](https://github.com/soft-yoo/kaldrix-mcp-plugins#readme).
 
 ## What you can do
 
@@ -49,9 +43,7 @@ The plugin connects to the Kaldrix MCP server (`https://api.kaldrix.pl/mcp`)
 and adds guided workflows: project review, cost estimate review, service
 estimation, construction workflow and building model authoring.
 
-You need a Kaldrix account. You sign in to Kaldrix when the plugin first connects;
-the plugin stores no passwords or tokens. The plugin is free. Reading your data
-is always available; creating or changing data requires an active Kaldrix subscription.
+Sign in to Kaldrix in your browser and choose the right company. The package contains no company data or passwords. What Claude can do depends on your company's plan, your access and the permissions you grant.
 
 ## Where your data goes
 
@@ -76,14 +68,14 @@ Terms: [kaldrix.pl/app-terms.html](https://kaldrix.pl/app-terms.html)
 
 # Plugin Kaldrix dla Claude (PL)
 
-Strona programu: [kaldrix.pl](https://kaldrix.pl/).
+[Kaldrix](https://kaldrix.pl/) pomaga małym firmom budowlanym tworzyć modele budynków, przygotowywać kosztorysy i planować pracę. Po połączeniu możesz poprosić Claude o sprawdzenie kosztorysu lub harmonogramu projektu, do którego masz dostęp.
 
-Kaldrix to program dla małych firm budowlanych. Z tym pluginem Claude pracuje na Twoim
-koncie Kaldrix: tworzy model domu, wycenia go według Twoich cenników i prowadzi
-budowę od oferty do odbioru.
+## Konektory dla Claude
 
-Kaldrix tworzy Soft-Yoo Piotr Kosmala. Nie ma związku z serwerem MCP „Kaldrix Connect”
-ani z postacią Kaldrix z gry AION 2.
+- **Claude Code** — znajdziesz tu ustawienia wtyczki i instrukcje pracy z Kaldrix. W [instrukcji Claude Code](https://code.claude.com/docs/en/discover-plugins) jako źródło katalogu z GitHuba podaj `soft-yoo/kaldrix-claude-plugin`. Jeśli automatyczne aktualizacje są wyłączone, po ukazaniu się nowej wersji odśwież katalog i zaktualizuj wtyczkę.
+- **Claude w przeglądarce, Claude Desktop i Cowork** — dodaj własny konektor z adresem `https://api.kaldrix.pl/mcp`. Nie potrzebujesz pliku ZIP. W firmie może być potrzebna zgoda administratora.
+
+Pracujemy nad publikacją w oficjalnym katalogu. Konektor pojawi się tam po akceptacji. Już teraz możesz skorzystać z opisanych wyżej sposobów. [Instrukcje i aktualizacje dla wszystkich narzędzi AI](https://github.com/soft-yoo/kaldrix-mcp-plugins#pluginy-kaldrix-dla-asystent%C3%B3w-ai).
 
 **Co możesz zrobić:**
 
@@ -107,17 +99,16 @@ Twoja rola w firmie i uprawnienia nadane przy połączeniu.
 - „Przygotuj projekt umowy z zaakceptowanej oferty. Nie wysyłaj jej.”
 - „Zapisz tę fakturę od dostawcy i zachowaj załączony PDF.”
 
-Potrzebujesz konta Kaldrix. Przy pierwszym połączeniu logujesz się do Kaldrix;
-plugin nie zapisuje haseł ani tokenów. Plugin jest bezpłatny. Przeglądanie danych
-działa zawsze, a tworzenie i zmiana danych wymaga aktywnej subskrypcji Kaldrix.
-
-Plugin zainstalujesz z katalogu pluginów Claude albo według
-[instrukcji Claude Code](https://code.claude.com/docs/en/discover-plugins) (marketplace `soft-yoo/kaldrix-claude-plugin`).
+Zaloguj się do Kaldrix w przeglądarce i wybierz właściwą firmę. Paczka nie zawiera danych firmy ani haseł. Dostępne czynności zależą od planu firmy, Twoich uprawnień i udzielonej zgody.
 
 **Dokąd trafiają dane:** wszystkie odczyty i zmiany danych idą do serwera MCP Kaldrix
 (`https://api.kaldrix.pl/mcp`). Duże pliki (dokumenty, tekstury, modele 3D) Claude wysyła
 metodą PUT na jednorazowy adres magazynu plików Kaldrix w OVH (`https://s3.waw.io.cloud.ovh.net`),
 który zwraca serwer Kaldrix. Zapisane dane zostają na koncie firmy, dopóki ich nie usuniesz.
+
+## Publisher
+
+Soft-Yoo Piotr Kosmala publishes Kaldrix in Poland. The “Kaldrix Connect” MCP server and the AION 2 character are unrelated.
 
 ## License
 
