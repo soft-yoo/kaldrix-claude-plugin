@@ -131,6 +131,8 @@ Tool descriptions say what each tool does; this page says where inputs come from
   that roof's framing (spacing left empty follows the covering) and the estimate prices each covering with its own
   service. Shingle, standing seam and slate lie on full OSB decking without battens. A flat roof or slopes
   with a roof build-up are refused: change the covering layer of the build-up instead.
+- Snow guards and an eaves comb are roof options, off on a new roof: switch them with `set_roof_accessories`
+  (send both `snowGuards` and `eaveComb`). The estimate then prices them on that roof's eaves; a flat roof refuses them.
 - Site location: a point chosen by the user or returned by `find_land_parcel` / `get_land_parcel_at`; never infer
   coordinates from an incomplete address. After `set_project_location` read `get_project_detail`, then
   `get_land_parcel_at` for the saved point. Parcel boundaries are degrees; never send them to outline tools (metres).
