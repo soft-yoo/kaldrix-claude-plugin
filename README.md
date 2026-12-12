@@ -4,14 +4,29 @@
 
 [Polski](#plugin-kaldrix-dla-claude-pl) · [Other AI tools](https://github.com/soft-yoo/kaldrix-mcp-plugins#readme)
 
-Kaldrix helps small construction companies model buildings, prepare estimates and plan work. Connect Claude to review an estimate or check the schedule for a project you can access.
+**Want to check the price of a roof?** Connect Claude to the estimate in Kaldrix. Start with the server address. A plugin is optional.
+
+<a name="get-started"></a>
 
 ## Connectors for Claude
 
-- **Claude Code** — this repository contains the plugin settings and instructions for working with Kaldrix. Use `soft-yoo/kaldrix-claude-plugin` as the GitHub marketplace source in the [Claude Code guide](https://code.claude.com/docs/en/discover-plugins). If automatic updates are off, refresh the marketplace and update the plugin when a new version is available.
-- **Claude on the web, Claude Desktop and Cowork** — add a custom connector with the server address `https://api.kaldrix.pl/mcp`. You can skip the ZIP files. Your organization may need to enable the connector first.
+1. [Check that your company has enabled the MCP server](#before-you-start).
+2. Choose how you use Claude.
+   - **[Claude on the web, Desktop or Cowork](https://github.com/soft-yoo/kaldrix-mcp-plugins#claudeai-claude-desktop-and-cowork)** · Add a custom connector with the address below. You can skip the ZIP file. Your organization may need to enable the connector first.
+   - **[Claude Code](https://github.com/soft-yoo/kaldrix-mcp-plugins#claude-code-terminal)** · Connect by address or install the plugin for step-by-step guidance. For this repository, use `soft-yoo/kaldrix-claude-plugin` as the GitHub source in the [Claude Code marketplace guide](https://code.claude.com/docs/en/discover-plugins).
+3. Sign in to Kaldrix from Claude. Choose your company and allow read access.
 
-We are working on an official directory listing. It will be available after approval. You can already use the options above. [See the setup and update guide](https://github.com/soft-yoo/kaldrix-mcp-plugins#readme).
+```text
+https://api.kaldrix.pl/mcp
+```
+
+**Try it.** Replace Oak House with your project name.
+
+> How much does the roof cost in the Oak House estimate? Tell me which estimate you used. Don’t change anything.
+
+If you don’t see the estimate, check the project, company and your access to prices. [Check the connection](#before-you-start) · [Update the plugin](https://code.claude.com/docs/en/discover-plugins)
+
+We’re working on an official directory listing. If automatic updates are off, refresh the marketplace and update the plugin when a new version is available.
 
 ## What you can do
 
@@ -19,15 +34,32 @@ We are working on an official directory listing. It will be available after appr
   foundations). Kaldrix creates the model and a draft cost estimate from your price list.
 - **Model in 2D and 3D.** Walls, rooms, doors and windows, roofs and roof framing,
   structures and installations. Kaldrix checks the model after every change.
-- **Review estimates before you share them.** Totals, VAT, markups and warnings;
+- **Review estimates before you share them.** Check totals, VAT, markups, warnings,
   service recipes and price lists.
 - **Run the project.** Offers and client remarks, contracts and annexes, the schedule,
   the site log, acceptance and handover.
 - **Keep the office in order.** Customers, tasks, documents and received invoices.
 
 Kaldrix validates and saves every change. Deleting data, sending documents to a client
-and replacing prices need your explicit confirmation. Claude can do only what your role
-in the company and the permissions you grant when you connect allow.
+and replacing prices need your explicit confirmation. Claude works within your company permissions
+and the access you grant when you connect.
+
+## When is a connection enough?
+
+- **MCP server · Start here.** Ask Claude about an amount or a date in your project.
+- **Claude Code plugin · Optional.** Install it later to help with tasks that take several steps. Try “Break down the roof cost into materials and labour. Flag missing prices.” The plugin gives Claude instructions for checking the estimate. It grants no extra access.
+- **Kaldrix agents · In testing.** In the future you’ll be able to ask for a roofing quote directly in Kaldrix. For now, ask in Claude.
+
+<a name="what-the-terms-mean"></a>
+
+<details>
+<summary>What the terms mean</summary>
+
+**MCP** is how Claude communicates with Kaldrix. A **connector** saves the connection in Claude. Each **tool** handles one action, such as listing the estimates for a project.
+
+A **skill** is a set of instructions for a task. The plugin includes the connection settings and five skills for reviewing projects, checking estimates, pricing services, managing construction work and modelling buildings.
+
+</details>
 
 ## Try asking
 
@@ -39,9 +71,11 @@ in the company and the permissions you grant when you connect allow.
 
 ## Before you start
 
-The plugin connects to the Kaldrix MCP server (`https://api.kaldrix.pl/mcp`)
-and adds guided workflows: project review, cost estimate review, service
-estimation, construction workflow and building model authoring.
+Open [**Tools → MCP server**](https://app.kaldrix.pl/settings/mcp) or **Company settings → MCP server**. Under **Connection**, check that your company has enabled AI connections. Choose **Manual MCP connection** to connect by address or **Claude Code** for plugin instructions.
+
+Open **MCP clients** to manage or disconnect your tools. Use **Live** to follow current activity and **History** to review past operations. If you have access to billing and usage, check your daily limit under **Usage**.
+
+**Older versions of Kaldrix** used **Agents → Add an agent → Connectors**.
 
 Sign in to Kaldrix in your browser and choose the right company. The package contains no company data or passwords. What Claude can do depends on your company's plan, your access and the permissions you grant.
 
@@ -61,37 +95,72 @@ Privacy policy: [kaldrix.pl/app-privacy.html](https://kaldrix.pl/app-privacy.htm
 This repository is generated from the Kaldrix sources; changes made here are overwritten.
 
 Help: [kaldrix.pl/integracje.html](https://kaldrix.pl/integracje.html) ·
-Privacy: [kaldrix.pl/app-privacy.html](https://kaldrix.pl/app-privacy.html) ·
-Terms: [kaldrix.pl/app-terms.html](https://kaldrix.pl/app-terms.html)
+[Privacy](https://kaldrix.pl/app-privacy.html) · [Terms](https://kaldrix.pl/app-terms.html)
 
 ---
 
 # Plugin Kaldrix dla Claude (PL)
 
-[Kaldrix](https://kaldrix.pl/) pomaga małym firmom budowlanym tworzyć modele budynków, przygotowywać kosztorysy i planować pracę. Po połączeniu możesz poprosić Claude o sprawdzenie kosztorysu lub harmonogramu projektu, do którego masz dostęp.
+**Ile kosztuje dach?** Jeśli masz kosztorys w [Kaldrix](https://kaldrix.pl/), możesz o to zapytać Claude. Na początek wystarczy adres serwera. Wtyczkę możesz dodać później.
 
 ## Konektory dla Claude
 
-- **Claude Code** — znajdziesz tu ustawienia wtyczki i instrukcje pracy z Kaldrix. W [instrukcji Claude Code](https://code.claude.com/docs/en/discover-plugins) jako źródło katalogu z GitHuba podaj `soft-yoo/kaldrix-claude-plugin`. Jeśli automatyczne aktualizacje są wyłączone, po ukazaniu się nowej wersji odśwież katalog i zaktualizuj wtyczkę.
-- **Claude w przeglądarce, Claude Desktop i Cowork** — dodaj własny konektor z adresem `https://api.kaldrix.pl/mcp`. Nie potrzebujesz pliku ZIP. W firmie może być potrzebna zgoda administratora.
+1. [Sprawdź, czy firma włączyła serwer MCP](#zanim-zaczniesz).
+2. Wybierz swój program.
+   - **[Claude w przeglądarce, Desktop lub Cowork](https://github.com/soft-yoo/kaldrix-mcp-plugins#claudeai-claude-desktop-i-cowork)** · Dodaj własny konektor i wklej poniższy adres. Nie potrzebujesz pliku ZIP. W firmie może być potrzebna zgoda administratora.
+   - **[Claude Code](https://github.com/soft-yoo/kaldrix-mcp-plugins#instalacja-w-claude-code)** · Połącz się przez adres lub dodaj wtyczkę z gotowymi instrukcjami. Jeśli instalujesz ją z tej strony, w [katalogu Claude Code](https://code.claude.com/docs/en/discover-plugins) podaj jako źródło `soft-yoo/kaldrix-claude-plugin`.
+3. Rozpocznij logowanie do Kaldrix w Claude. Wybierz firmę i zezwól na odczyt danych.
 
-Pracujemy nad publikacją w oficjalnym katalogu. Konektor pojawi się tam po akceptacji. Już teraz możesz skorzystać z opisanych wyżej sposobów. [Instrukcje i aktualizacje dla wszystkich narzędzi AI](https://github.com/soft-yoo/kaldrix-mcp-plugins#pluginy-kaldrix-dla-asystent%C3%B3w-ai).
+```text
+https://api.kaldrix.pl/mcp
+```
 
-**Co możesz zrobić:**
+**Sprawdź połączenie.** Zamiast „Dom przy Dębowej” wpisz nazwę swojego projektu.
 
-- wycenić dom w kilku krokach: podajesz wymiary, kondygnacje, ściany, dach i fundamenty,
-  a Kaldrix tworzy model i projekt kosztorysu z Twojego cennika;
-- rysować i poprawiać model 2D i 3D: ściany, pomieszczenia, okna i drzwi, dach z więźbą,
-  konstrukcje i instalacje; Kaldrix sprawdza model po każdej zmianie;
-- sprawdzić kosztorys przed wysłaniem: sumy, VAT, narzuty i ostrzeżenia, a także usługi i cenniki;
-- prowadzić budowę: oferty i uwagi klienta, umowy i aneksy, harmonogram, dziennik budowy i odbiór;
-- uporządkować biuro: klienci, zadania, dokumenty i faktury kosztowe.
+> Ile kosztuje dach w projekcie Dom przy Dębowej? Podaj też nazwę kosztorysu, z którego bierzesz kwotę. Niczego nie zmieniaj.
+
+Jeśli Claude nie widzi kosztorysu, sprawdź nazwę projektu, wybraną firmę i dostęp do cen. [Jak sprawdzić połączenie](#zanim-zaczniesz) · [Jak zaktualizować wtyczkę](https://code.claude.com/docs/en/discover-plugins)
+
+Pracujemy nad dodaniem Kaldrix do oficjalnego katalogu. Jeśli automatyczne aktualizacje są wyłączone, po ukazaniu się nowej wersji odśwież katalog i zaktualizuj wtyczkę.
+
+## Co możesz zrobić
+
+- Wyceń dom na podstawie wymiarów, liczby kondygnacji, rodzaju ścian, dachu i fundamentów.
+- Przejrzyj model budynku w 2D i 3D. Sprawdź np. okna, drzwi i więźbę dachową.
+- Sprawdź sumy, VAT, narzuty i ostrzeżenia w kosztorysie przed wysłaniem oferty.
+- Sprawdź terminy robót, uwagi klienta, umowy i odbiory.
+- Odszukaj dane klienta, dokumenty lub faktury kosztowe.
 
 Kaldrix sprawdza i zapisuje każdą zmianę. Usunięcie danych, wysłanie dokumentu do klienta
-i zastąpienie cen wymagają Twojego wyraźnego potwierdzenia. Claude może tyle, na ile pozwalają
-Twoja rola w firmie i uprawnienia nadane przy połączeniu.
+i zastąpienie cen wymagają Twojego wyraźnego potwierdzenia. Claude może działać w zakresie
+Twoich uprawnień w firmie i zgody udzielonej przy połączeniu.
 
-**Przykładowe polecenia:**
+## Zanim zaczniesz
+
+Wybierz [**Narzędzia → Serwer MCP**](https://app.kaldrix.pl/settings/mcp) lub **Ustawienia firmy → Serwer MCP**. W zakładce **Połączenie** sprawdź, czy firma zezwala na połączenia AI. Wybierz **Ręczne połączenie MCP**, aby połączyć się przez adres, lub **Claude Code**, aby zobaczyć instrukcję instalacji wtyczki.
+
+W zakładce **Klienci MCP** możesz sprawdzić i odłączyć swoje narzędzia. Zakładka **Na żywo** pokazuje bieżące działania, a **Historia** wcześniejsze operacje. Jeśli masz dostęp do rozliczeń i użycia, **Użycie** pokaże Ci dzienny limit.
+
+**W starszych wersjach Kaldrix** wybierz **Agenci → Dodaj agenta → Konektory**.
+
+## Kiedy wystarczy samo połączenie?
+
+- **Serwer MCP · Na początek.** Zapytaj Claude o kwotę lub termin w swoim projekcie.
+- **Wtyczka do Claude Code · Opcjonalnie.** Możesz ją doinstalować później. Poproś „Rozpisz koszt dachu na materiały i robociznę. Wskaż pozycje bez ceny”. Wtyczka podpowiada Claude, jak sprawdzić kosztorys krok po kroku. Nie zwiększa jego uprawnień.
+- **Agenci w Kaldrix · W testach.** W przyszłości zlecisz przygotowanie oferty na dach bezpośrednio w Kaldrix. Na razie wpisuj polecenia w Claude.
+
+<a name="co-oznaczają-te-nazwy"></a>
+
+<details>
+<summary>Co oznaczają te nazwy?</summary>
+
+**MCP** to sposób, w jaki Claude porozumiewa się z Kaldrix. **Konektor** to połączenie zapisane w Claude. Każde **narzędzie** służy do jednej czynności, np. wyświetlenia kosztorysów projektu.
+
+**Skill** to instrukcja wykonania zadania. **Wtyczka** (plugin) zawiera ustawienia połączenia i pięć takich instrukcji. Pomagają sprawdzić stan projektu, przejrzeć kosztorys, wycenić usługi, prowadzić budowę i tworzyć model budynku.
+
+</details>
+
+## Przykładowe polecenia
 
 - „Znajdź projekt Dom Kowalskich i powiedz, co trzeba teraz zrobić.”
 - „Przygotuj wycenę parterowego domu murowanego 10 na 8 m z ławami i dachem dwuspadowym.”
@@ -101,7 +170,9 @@ Twoja rola w firmie i uprawnienia nadane przy połączeniu.
 
 Zaloguj się do Kaldrix w przeglądarce i wybierz właściwą firmę. Paczka nie zawiera danych firmy ani haseł. Dostępne czynności zależą od planu firmy, Twoich uprawnień i udzielonej zgody.
 
-**Dokąd trafiają dane:** wszystkie odczyty i zmiany danych idą do serwera MCP Kaldrix
+## Dokąd trafiają dane
+
+Claude odczytuje i zmienia dane za pośrednictwem serwera MCP Kaldrix
 (`https://api.kaldrix.pl/mcp`). Duże pliki (dokumenty, tekstury, modele 3D) Claude wysyła
 metodą PUT na jednorazowy adres magazynu plików Kaldrix w OVH (`https://s3.waw.io.cloud.ovh.net`),
 który zwraca serwer Kaldrix. Zapisane dane zostają na koncie firmy, dopóki ich nie usuniesz.
