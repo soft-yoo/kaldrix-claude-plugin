@@ -41,7 +41,7 @@ and the access you grant when you connect.
 - A **connector** links your AI app to that server. ChatGPT calls a connection by address a plugin, too.
 - A **skill** guides the assistant through a task step by step. The **Kaldrix plugin** bundles the connection settings with five skills for reviewing projects, checking estimates, pricing services, managing construction work and modelling buildings.
 - An **extension** adds features to an app. You can already install Kaldrix as a Gemini CLI extension.
-- An **agent** can choose tools and use them in sequence to complete a task. Today you give the task to your connected assistant. We’re developing more extensions and autonomous agents so you can assign tasks directly in Kaldrix.
+- An **agent** can choose tools and use them in sequence to complete a task. Give the task to your connected assistant. In Kaldrix, **Tools → Agents** shows a preview marked **In testing**. You can’t assign tasks there yet, even with MCP enabled.
 
 ## Try asking
 
@@ -53,7 +53,11 @@ and the access you grant when you connect.
 
 ## Before you start
 
-Open **Company settings → MCP server** or select **MCP server** on the [Agents](https://app.kaldrix.pl/ai) page. In older versions, use **Agents → Add an agent → Connectors**. Check that your company has enabled AI connections.
+Open [**Tools → MCP server**](https://app.kaldrix.pl/settings/mcp) or **Company settings → MCP server**. Under **Connection**, check that your company has enabled AI connections. Choose **Manual MCP connection** to connect by address or **Claude Code** for plugin instructions.
+
+Open **MCP clients** to manage or disconnect your tools. Use **Live** to follow current activity and **History** to review past operations. If you have access to billing and usage, check your daily limit under **Usage**.
+
+**Older versions of Kaldrix** used **Agents → Add an agent → Connectors**.
 
 Sign in to Kaldrix in your browser and choose the right company. The package contains no company data or passwords. What Claude can do depends on your company's plan, your access and the permissions you grant.
 
@@ -105,7 +109,11 @@ Twoich uprawnień w firmie i zgody udzielonej przy połączeniu.
 
 ## Kiedy wystarczy samo połączenie?
 
-Otwórz **Ustawienia firmy → Serwer MCP** lub wybierz **Serwer MCP** na stronie [Agenci](https://app.kaldrix.pl/ai). W starszych wersjach wybierz **Agenci → Dodaj agenta → Konektory**. Sprawdź, czy Twoja firma zezwala na połączenia AI.
+Wybierz [**Narzędzia → Serwer MCP**](https://app.kaldrix.pl/settings/mcp) lub **Ustawienia firmy → Serwer MCP**. W zakładce **Połączenie** sprawdź, czy firma zezwala na połączenia AI. Wybierz **Ręczne połączenie MCP**, aby połączyć się przez adres, lub **Claude Code**, aby zobaczyć instrukcję instalacji wtyczki.
+
+W zakładce **Klienci MCP** możesz sprawdzić i odłączyć swoje narzędzia. Zakładka **Na żywo** pokazuje bieżące działania, a **Historia** wcześniejsze operacje. Jeśli masz dostęp do rozliczeń i użycia, **Użycie** pokaże Ci dzienny limit.
+
+**W starszych wersjach Kaldrix** wybierz **Agenci → Dodaj agenta → Konektory**.
 
 **Chcesz sprawdzić kwotę?** Połącz Claude z serwerem MCP Kaldrix pod adresem `https://api.kaldrix.pl/mcp`. Zaloguj się do Kaldrix przez OAuth, wybierz firmę i zezwól na odczyt danych. Poproś „Podaj kwotę brutto z aktualnego kosztorysu projektu Dom przy Dębowej”. Nie musisz pobierać pliku ZIP.
 
@@ -117,7 +125,7 @@ Otwórz **Ustawienia firmy → Serwer MCP** lub wybierz **Serwer MCP** na stroni
 - **Konektor** łączy Twoją aplikację AI z serwerem. W ChatGPT nazwę „plugin” zobaczysz też przy połączeniu przez adres.
 - **Skill** to instrukcja, która prowadzi asystenta przez zadanie krok po kroku. **Wtyczka Kaldrix** (plugin) zawiera ustawienia połączenia i pięć takich instrukcji. Pomagają sprawdzić stan projektu, przejrzeć kosztorys, wycenić usługi, prowadzić budowę i tworzyć model budynku.
 - **Rozszerzenie** dodaje funkcje do programu. Już dziś możesz zainstalować Kaldrix jako rozszerzenie Gemini CLI.
-- **Agent** potrafi dobrać narzędzia i wykonać kolejne kroki zadania. Dziś zlecasz pracę asystentowi w swoim narzędziu AI. Pracujemy nad kolejnymi rozszerzeniami i samodzielnymi agentami, którym zlecisz zadania bezpośrednio w aplikacji Kaldrix.
+- **Agent** potrafi dobrać narzędzia i wykonać kolejne kroki zadania. Zleć zadanie asystentowi w podłączonym narzędziu AI. W Kaldrix wybierz **Narzędzia → Agenci**. Zobaczysz zapowiedź **W trakcie testów**. Nie możesz tam jeszcze zlecać zadań, nawet po włączeniu MCP.
 
 ## Przykładowe polecenia
 
