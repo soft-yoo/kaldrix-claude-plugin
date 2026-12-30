@@ -126,12 +126,9 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - After `create_quick_house` use KBS for supported edits, then `review_estimate_against_model`.
 - Prefer KBS `roof` and `rafters`. For specialist cases see [roof framing](structures-and-installations-20-roof-framing.md).
   Check covering pitch with `validate_project_geometry`. Read `roofAssemblies[].id` with `list_structures`.
-- Choose a pitched roof covering with `set_roof_covering` (omit `coveringType` for the default). It also sets the
-  framing's covering (empty spacing follows it); each covering has its own service. Shingle, standing seam and slate
-  lie on full OSB decking. A flat roof or slopes with a build-up are refused: change the build-up's covering layer.
-- Roof options (off on a new roof) go through `set_roof_accessories`: `snowGuards` and `eaveComb` (always sent; priced
-  on the eaves), optional `coveringRemoval` (strip the old covering), `soffitFinish` (`PVC`, `TIMBER`, `METAL`) and
-  `chimneyAccess` (one walkway per chimney, steps every 40 cm). Omitted = kept. A flat roof allows only removal.
+- For existing roofs inspect the floor's `roofOptions` and use KBS `roofCovering` and `roofAccessories`.
+  See [the example and review rules](choose-model-operation.md). A flat roof allows removal only.
+  For a slope with a build-up, change the relevant layer. Shingles, standing seam and slate require full OSB decking.
 - Roof area for pricing (`SLAB_AREA` of roof slabs, the roof summary `area`) keeps openings up to 1 m² (roof windows,
   chimneys, hatches) and takes off larger ones; gutters follow the same eaves as `ROOF_EAVE_LENGTH`.
 - Site location: a point chosen by the user or returned by `find_land_parcel` / `get_land_parcel_at`; never infer

@@ -28,6 +28,7 @@ If you don’t see the estimate, check the project, company and your access to p
 
 Use the same address for building scripts, estimates and other tasks. Claude initially sees up to 11 tools.
 It can look up other tools as needed, within your permissions. For model changes, review the KBS preview before approving the save.
+Try “Preview metal sheet roofing and snow guards on the existing roof in one KBS plan. Keep the slopes. Do not save.”
 
 Before approving sharing, check who will get access and whether Claude will also send an email. Creating a client portal link alone sends no email.
 
@@ -128,6 +129,7 @@ Jeśli Claude nie widzi kosztorysu, sprawdź nazwę projektu, wybraną firmę i 
 
 Ten sam adres służy do pracy ze skryptami budowlanymi, kosztorysami i innymi zadaniami. Na początku Claude widzi
 do 11 narzędzi. W razie potrzeby wyszukuje kolejne w ramach Twoich uprawnień. Przed zapisem zmian w modelu sprawdź podgląd planu KBS.
+Wypróbuj „Pokaż w KBS pokrycie z blachy i płotki śniegowe na istniejącym dachu. Zachowaj połacie. Nic nie zapisuj.”
 
 Przed zatwierdzeniem udostępnienia sprawdź, kto uzyska dostęp i czy Claude wyśle też e-mail. Samo utworzenie linku do portalu inwestora nie wysyła wiadomości.
 

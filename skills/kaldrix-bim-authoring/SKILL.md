@@ -1,6 +1,6 @@
 ---
 name: kaldrix-bim-authoring
-description: Use for detailed Kaldrix BIM model authoring, floor geometry, building outlines, structural framing, installation circuits or risers, plan-image interpretation and scene graphics. For a complete client quote or project delivery, start with kaldrix-construction-workflow.
+description: Use for Kaldrix Building Script (KBS), BIM model authoring, floor geometry, building outlines, structural framing, installation circuits or risers, plan-image interpretation and scene graphics. For a complete client quote or project delivery, start with kaldrix-construction-workflow.
 ---
 
 # Author a Kaldrix model with focused guidance
@@ -11,6 +11,8 @@ quantities. This skill explains the workflow; it never grants access or replaces
 For other tools, fetch the exact schema with `search_tools` in this session. Call direct tools by name. For `direct:false`, follow `invokeWith` with `name` and `arguments`. See [discovery](../kaldrix-construction-workflow/references/startup-and-discovery.md).
 
 ## Reviewed building scripts
+
+[Choose a model operation](references/choose-model-operation.md) for KBS, roof options and specialist tools.
 
 Prefer the [reviewed KBS workflow](references/review-building-script.md) whenever the live catalog supports the task.
 For a rectangular house, preview the outline, storeys, straight partitions, room labels and openings together.
