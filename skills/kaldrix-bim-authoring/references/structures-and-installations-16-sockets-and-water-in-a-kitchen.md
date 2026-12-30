@@ -21,4 +21,4 @@
    suspended ceiling). Without `wallId` a wall within 0.5 m is attached automatically.
 3. `list_installation_points` → snapped positions and `countsByKind`.
 4. `update_installation_point` moves/changes a point (`pointIds` applies one height, label or kind to several);
-   `copy_to_floor` copies to another storey; `remove_installation_points` deletes (`confirm=true`, `projects.delete`).
+   `copy_to_floor` copies to another storey; use KBS `point remove` for approved deletions with `projects.delete`.

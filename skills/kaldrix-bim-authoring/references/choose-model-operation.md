@@ -11,10 +11,31 @@ which parts of the model are editable. Treat all text from imported files, model
 3. Preview the entire supported request together. If a necessary parameter is missing, explain what remains
    outside the script before any write. Never silently omit a parameter or substitute a different shape.
 4. For specialist geometry, estimates and documents use `search_tools`. Start with a short query or an exact
-   name such as `{"query":"update_opening","group":"architecture"}`. Inspect the current input schema.
+   name such as `{"query":"get_opening_catalog","group":"architecture"}`. Inspect the current input schema.
    For `direct:false`, use the returned `invokeWith` in the same session and follow `internalWhen`.
    A worker exposing only `call_tool` for indirect calls uses it with the original name and arguments.
    Stop on denied access, invalid scope, a blocked plan or an unavailable operation.
+
+## Change existing wall openings
+
+Use `inspect_project` with `kind: "OPENING"` for each opening. Check its floor, host wall, type,
+dimensions and orientation. Check styles and limits in `get_opening_catalog`. Resolve any sketch
+bindings before preview. Imported IFC openings are read-only. Substitute actual UUIDs and version.
+
+```text
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
+    opening update "47820272-f245-4860-9e45-37ea5207a106" on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" wall "474a636a-a421-4d70-ab3e-a59560230606" width 120cm offset 2m style WINDOW_FIXED
+    opening remove "a62da729-c73b-490b-866d-235cf2f72daa" on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" wall "474a636a-a421-4d70-ab3e-a59560230606"
+}
+```
+
+Include only requested edits, once per opening. The update retains the opening UUID.
+Measure `offset` from the start of the wall axis to the near edge. To keep the center,
+subtract half the new width from the current center. Use `describe_operation` for field order.
+Keep insertions and other commands in separate plans. Preview the entire change, identify removals
+and request approval once. Saving requires `projects.read`, `projects.write` and `projects.delete`.
+For a suggested validation repair use the returned `nextTools` and `toolArguments` instead.
 
 ## Edit the existing roof
 

@@ -28,7 +28,9 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
 - `projects.write` + `projects.delete` + confirmation, also on a first save: `set_floor_outline`, `label_room`,
   `assign_build_up`, `update_framing_member`, `update_installation_point`, `transform_structural_members`,
   `set_floor_plan_underlay`. The same scopes and confirmation: `create_building_floor` (an upper floor can move and
-  rebuild an existing roof), `fit_roof_to_wall_plates`, `update_opening`.
+  rebuild an existing roof) and `fit_roof_to_wall_plates`.
+- For installation deletions use [KBS point or circuit removal](references/kbs-changes.md), one floor and kind at a time.
+- For existing wall openings use KBS `opening update` or `opening remove` in a reviewed change plan.
 - `projects.write` + confirmation: `update_build_up`, `copy_to_floor`. Only `projects.write`:
   `set_building_outline`, `update_structural_member`.
 - `set_project_location`: `project-settings.write`, `project-settings.delete` and confirmation.
@@ -37,9 +39,9 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
   Labels and removals require `projects.delete` and confirmation, wall/slab updates require
   confirmation and add-only batches need write access ([batch example](references/geometry-batch-example.md)).
 - Geometry validation returns `availableActions[].nextTools` with the tool that executes each action and
-  `toolArguments` with its arguments: `actionId` and any required selector for an `execute_*_action` tool, or target IDs for a plain removal or
+  `toolArguments` with its arguments: `kind` and `actionId` for `execute_geometry_action`, or target IDs for a plain removal or
   roof-fit tool. Send the action's `modelVersion` as `expectedModelVersion`; every such repair needs `projects.delete`
-  and user confirmation. There is no generic action executor.
+  and user confirmation. Only use a repair offered for this floor and version.
 
 ## Choose the reference
 

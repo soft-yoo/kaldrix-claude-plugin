@@ -26,16 +26,16 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - For mixed edits outside KBS use `apply_geometry_batch` (`kaldrix://projects/geometry-batch-example`). `labelRooms` =
   `label_room`, `updateSlabs` = part of `update_slab`, `createPartitions` = `create_partition`.
   Use `updateWalls` for wall changes, `createSlabs` for standalone slabs and `removals` for WALL and SLAB.
-  Other removals: INSTALLATION_POINT = `remove_installation_points`, STRUCTURAL_MEMBER = `remove_structural_members`, FRAMING_SYSTEM
-  = `remove_framing_system`, INSTALLATION_CIRCUIT = `remove_installation_circuits`.
+  For INSTALLATION_POINT and INSTALLATION_CIRCUIT use [KBS removal plans](kbs-changes.md).
+  For STRUCTURAL_MEMBER use `remove_structural_members` and for FRAMING_SYSTEM use `remove_framing_system`.
 - `add_balcony`: slab, railing and balcony door on an external wall in one write.
 - Prefer KBS `roof` and `chimney` where supported. For a custom roof use `create_roof`. For individual
   roof windows, chimney holes or stairwells use `add_slab_opening`; their ids for
   `update_slab_opening` / `remove_slab_openings` from `list_elements` kind SLAB_OPENING. A roof slab
   goes only with its roof via `remove_roof`.
 - Use KBS `takeoff` for one or more distinct shared floor or ceiling settings. Geometry stays fixed.
-- Opening styles and ranges per type: `get_opening_catalog` (for `add_openings_by_intent`, `update_opening`). Use KBS
-  `lintel` for a saved opening. Verify the opening and floor IDs before preview.
+- Opening styles and ranges per type: `get_opening_catalog` for placement and edits. For saved wall openings use KBS
+  `opening update` or `opening remove` with opening, floor and wall IDs. Use a separate `lintel` plan for lintels.
 - `copy_to_floor` sources: `list_installation_points` (points), `list_structures` (members), `get_floor_detail` (walls).
 - Measurements: ids from `get_floor_detail` measurements or `list_elements` (kind MEASUREMENT); paths as in
   `create_measurement`. `get_element` adds references to `list_elements` fields.
@@ -43,8 +43,8 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 ## Validation
 
 - `validate_floor_geometry` after geometry changes; finish with `validate_project_geometry`.
-- Use the action's `nextTools` and copy all `toolArguments` unchanged. For `execute_*_action` include `actionId`
-  and any selector. For plain tools include the returned target IDs and flags. Send the action's
+- Use the action's `nextTools` and copy all `toolArguments` unchanged. For `execute_geometry_action` include
+  `kind` and `actionId`. For plain tools include the returned target IDs and flags. Send the action's
   `modelVersion` as `expectedModelVersion`.
 
 ## Structures and framing
@@ -85,7 +85,7 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - Point sets: `add_installation_point_presets_for_floor` with `presets: [{spaceId}]` for one room,
   a nonempty list for selected rooms, or omit `presets` for every room. Verify `rooms[].pointIds` with
   `list_installation_points`;
-  adjust with `update_installation_point` / `remove_installation_points`. Default mount/height per kind:
+  adjust with `update_installation_point` or remove with KBS `point remove`. Default mount/height per kind:
   `kaldrix://projects/installation-point-kinds`. Trade guide intents: PLACE_POINT = `add_installation_points`,
   PROPOSE_CIRCUITS = `suggest_installation_circuits`.
 - Add source points (DISTRIBUTION_BOARD, WATER_METER, WATER_MANIFOLD, DRAIN_STACK, HEAT_SOURCE, UFH_MANIFOLD,

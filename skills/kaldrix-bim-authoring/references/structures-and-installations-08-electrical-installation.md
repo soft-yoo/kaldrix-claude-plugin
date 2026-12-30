@@ -1,7 +1,7 @@
 ## Playbook: Instalacja elektryczna
 
 1. `add_installation_point_presets_for_floor` (sockets, switches, light points per room type); adjust with
-   `update_installation_point` / `remove_installation_points`.
+   `update_installation_point` for edits and a reviewed KBS `point remove` plan for deletion.
 2. `add_installation_points`: one `DISTRIBUTION_BOARD` (e.g. hall, wall-mounted).
 3. `suggest_installation_circuits` `system: "ELECTRICAL"` → show circuits (lighting ≤ 12 points B10 3×1,5, sockets ≤ 10
    per room B16 3×2,5, 400 V hob 5×2,5, LAN / TV home runs). `missingSources` names the missing source kind; with

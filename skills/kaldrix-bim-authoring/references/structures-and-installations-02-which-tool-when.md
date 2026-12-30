@@ -26,7 +26,8 @@
 | edit generated purlins, posts or wall plates | `get_roof_support_plan` → `update_roof_support_plan` | drawing replacements over generated supports |
 | unsupported free editing as independent members, explicitly requested by the user | `explode_framing_system` (destructive, loses FRAMING_* quantities) | exploding for an edit already supported parametrically |
 
-Destructive removals — ask the user, then `confirm=true`; need `projects.delete`: `remove_installation_points`, `remove_installation_circuits`, `remove_installation_risers`, `remove_structural_members`, `remove_framing_system`, `explode_framing_system`, `explode_installation_circuit`, `remove_build_up`.
+For points and circuits preview [one KBS removal plan](kbs-changes.md) per kind and floor.
+These specialist actions also need approval, `confirm=true` and `projects.delete`: `remove_installation_risers`, `remove_structural_members`, `remove_framing_system`, `explode_framing_system`, `explode_installation_circuit`, `remove_build_up`.
 
 Need `confirm=true` after user approval: `apply_installation_circuit_suggestions`, `update_installation_circuit`, `create_underfloor_heating`, `update_framing_system`, `update_build_up`, `copy_to_floor`, `update_installation_riser`, `update_construction_system`.
 Also need `projects.delete`: `update_installation_point`, `update_framing_member`, `transform_structural_members`, `assign_build_up`, `set_building_construction`, `set_foundation_outline`, `set_floor_outline`; `update_installation_riser` when it changes `lines`, `fromFloorId` or `toFloorId`; `update_construction_system` when it changes `params`, `placement` or `stairsEdit`.

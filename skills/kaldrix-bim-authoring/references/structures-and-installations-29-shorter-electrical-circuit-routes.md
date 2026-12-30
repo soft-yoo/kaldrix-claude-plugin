@@ -7,7 +7,7 @@ compares its complete CHAIN and TREE routes, incl. vertical drops and the unchan
 metres; `preview_circuit_optimization` returns full before/after routes for comparison. Bounded cable-length
 heuristic, not a global minimum or price optimization: extra junction boxes can cost more than the saved cable.
 
-Use `execute_circuit_correction_action` with the reviewed `toolArguments` (including `correction=OPTIMIZE_CIRCUIT_ROUTE`),
+Use `execute_geometry_action` with the reviewed `toolArguments` (including `kind=OPTIMIZE_CIRCUIT_ROUTE`),
 the action’s `modelVersion` as `expectedModelVersion` and `confirm=true` after approval. Then re-read
 `get_installation_circuit_layout` and takeoff. Source, target point IDs, circuit ID, cable spec, protection, RCD and
 routing parameters are preserved; lighting and socket circuits are never merged; a stale version is rejected instead

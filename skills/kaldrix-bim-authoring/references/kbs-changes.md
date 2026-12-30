@@ -9,7 +9,8 @@ Call `inspect_project` with `kind: "OPENING"` and the exact `elementId`. Verify 
 Match `project.selected` by kind, `id`, `floorId`, `parentId` (Studio `wallId`), `name` (type),
 `widthM`, `heightM` and `sillM` (Studio `sillHeightM`).
 
-For “Poszerz to okno do 180 cm”, match one opening and host in `sketch.targets`, then its step and
+For an opening outside a saved sketch, use [opening update](choose-model-operation.md) with the verified host IDs.
+For “Poszerz to okno do 180 cm” in a saved sketch, match one opening and host in `sketch.targets`, then its step and
 `width` in `sketch.usages`. Require one use and an editable entry in `sketch.parameters`.
 Check dependencies. Preview `sketchBuildingId` from `sketch.buildingId`, the actual `parameter`
 and `value: "180cm"`. Show both widths and impacts.
@@ -25,6 +26,39 @@ For “Poszerz ławę do 70 cm” or “Zmień grubość płyty fundamentowej na
 `STRIP_FOOTING` `width` or `RAFT_FOUNDATION` `thickness`. Compare `valueM` with the requested length.
 Preview that parameter alone with units such as `70cm`. Stop on missing or ambiguous bindings.
 Verify quantities and unchanged kind, roof and openings.
+
+## Remove installation points or circuits
+
+Read the version and the exact floor with `inspect_project`. Find `list_installation_points` or
+`list_installation_circuits` through `search_tools`. Verify every ID, the floor and its building.
+Use `search_operations` and `describe_operation` for `point` or `circuit`. Check the live permissions.
+Removing elements needs project read, write and delete access and the relevant installation module.
+
+For example, to remove two selected points on the same storey, substitute the verified IDs and version.
+
+```text
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
+    point remove "47820272-f245-4860-9e45-37ea5207a106" on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c"
+    point remove "a62da729-c73b-490b-866d-235cf2f72daa" on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c"
+}
+```
+
+For a verified site use `change site` with the site floor UUID repeated after `on`.
+This separate example removes a circuit while retaining its physical points.
+
+```text
+kbs 1
+change site "88a770fa-0d83-44a4-85e8-1f72962655ee" version 12 {
+    circuit remove "3ddb4790-8d37-4356-afaf-262bf478d016" on "88a770fa-0d83-44a4-85e8-1f72962655ee"
+}
+```
+
+Use one kind, one floor and distinct IDs per plan. To detach a member and keep both the circuit and
+the point, use `update_installation_circuit` with `removePointIds`. Never delete a riser point on its own.
+Review any affected routes and quantities before asking for approval. Use `preview_operation` with
+the complete text. Only after approval of a READY plan use `execute_operation` with the returned
+preview ID, the same version and a unique retry key. Re-read the list and version after saving.
 
 ## Drawing one free installation line
 
