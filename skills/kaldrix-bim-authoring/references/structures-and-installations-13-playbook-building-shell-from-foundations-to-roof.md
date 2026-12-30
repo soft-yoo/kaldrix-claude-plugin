@@ -5,8 +5,9 @@ systems on a floor; the backend computes parts, quantities and warnings at read 
 removed by the backend from building technology and geometry — never create them; disable them instead.
 
 1. `set_building_construction` — `technology` (MASONRY / TIMBER_FRAME / REINFORCED_CONCRETE), `foundation`
-   (STRIP_FOOTING / RAFT / NONE; RAFT gives a managed RAFT_FOUNDATION), `groundLevel`. Once the outline exists,
-   `set_ground_floor_build_up` puts the matching ground-floor build-up (on grade or on raft) on the lowest floor slabs.
+   (STRIP_FOOTING / RAFT / NONE; RAFT gives a managed RAFT_FOUNDATION), `groundLevel`. Once the lowest storey has floor slabs,
+   [KBS `groundFloor preset auto`](review-building-script.md#building-shell-changes) applies the matching build-up
+   on grade or on raft. Review the layers if the project already uses that template.
    - Foundation outline: footings / raft follow the building outline by default. `set_foundation_outline` sets an own
      outline (perimeter footings along its edges, raft = outline + overhang); omit the outline argument, rather than sending null, to follow the building outline again.
    - Foundation wall: `update_construction_system` on STRIP_FOOTING with `params.footing.wallHeight` (from footing top;
@@ -15,7 +16,8 @@ removed by the backend from building technology and geometry — never create th
 2. Prefer [KBS](review-building-script.md) for supported outlines, floors, partitions and openings.
    Check whether the approved plan already contains the foundation or roof before adding either.
 3. `list_construction_systems` per floor — managed systems appear on their own; adjust with
-   `update_construction_system` (`params`, per-wall `overrides`, `enabled=false`). Single lintel: `set_opening_lintel`.
+   `update_construction_system` (`params`, per-wall `overrides`, `enabled=false`). For a single lintel,
+   use KBS `lintel` with the floor and opening UUIDs.
 4. Stairs / chimney / railings: `preview_construction_system` → `create_construction_system` (keep `createOpenings`
    true: stairwell in the ceiling and floor above, chimney openings through slabs and roof planes). Warning
    `fix = CUT_OPENINGS` = missing stairwell/chimney opening: add with `add_slab_opening` (kind STAIRWELL or CHIMNEY).
@@ -31,8 +33,10 @@ removed by the backend from building technology and geometry — never create th
    - Chimney slab openings belong to it (`ownerSystemId`): move/resize the chimney, not the opening
      (`SLAB_OPENING_OWNED_BY_SYSTEM`; same for a stairwell cut by stairs — update/remove the stairs; renaming the
      opening is allowed). Flashing is counted once per chimney (part `CHIMNEY_FLASHING`), not per roof opening.
-5. Attic: `set_floor_roof_space` (USABLE / NON_USABLE, `kneeWallHeight`) **before** `create_roof`; changing it later
-   rebuilds a roof created from the outline (a hand-drawn roof → `ROOF_SPACE_ROOF_EXISTS`).
+5. Set the top storey's `attic` usage and knee wall height in KBS before creating the roof.
+   A later knee wall change can rebuild a roof created from the outline. Stop on
+   `ROOF_SPACE_ROOF_EXISTS` for a hand-drawn roof. You can group `attic`, `groundFloor` and
+   `lintel` in one versioned change. Review the full preview before asking for approval.
 6. Use KBS `roof` for supported roofs and `create_roof` for custom geometry. A lower floor may get
    its own roof over the part not covered by a higher storey.
 7. Prefer KBS `rafters` for a supported system. For specialist framing use `preview_framing_system`

@@ -58,6 +58,8 @@ Use `create_quick_house` for a new standard house with a priced estimate. For a 
 For supported changes send the full `.kbs` text as `source`, never a path or code. In one versioned
 `change building` group saved-wall `door` and `window` steps with unique aliases, quoted wall UUIDs
 and literal lengths. A separate document may group `takeoff` steps on distinct floor and kind pairs.
+For an existing building, use a separate group of `groundFloor`, `lintel` and `attic` steps with
+`projects.read` and `projects.write`. Inspect the target floors and opening IDs first.
 Do not mix groups or add other steps. Preview and approve the whole change once. Never split a failed
 proposal into separate writes. Use the relevant steps below only for tasks outside KBS:
 

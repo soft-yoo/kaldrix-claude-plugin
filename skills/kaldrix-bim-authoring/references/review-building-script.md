@@ -89,9 +89,10 @@ also use `Edge0` through `Edge3` on their current floor. These exterior axes run
 
 ## Changes on saved elements
 
-Inspect each target first. In `change building`, use one step for each operation below except
-grouped `takeoff`. Never mix saved-wall openings, takeoff changes or other steps in one document.
-Never replace a missing draft with guessed settings.
+Inspect each target first. Keep each group in its own versioned `change building` document.
+Group saved-wall openings together, group `takeoff` changes separately, or combine the
+[building shell commands](#building-shell-changes). Use one step per plan for the remaining
+operations below. Never replace a missing draft with guessed settings.
 
 - `surface` applies a supported preset to the entire managed floor or ceiling, including its layers.
 - `takeoff` changes only whether the shared floor or ceiling counts in quantities. Inspect the
@@ -111,6 +112,43 @@ Never replace a missing draft with guessed settings.
 
 For [targeted changes](kbs-changes.md), read the matching section for an opening, foundation,
 installation, roof or facade patch. It also covers comparing an estimate before saving.
+
+## Building shell changes
+
+Use `projects.read` and `projects.write`. Look up `groundFloor`, `lintel` and `attic` with
+`search_operations` and check each requested command with `describe_operation`. Combine only
+the requested shell steps for one existing building. Set the ground floor once, each lintel once
+per opening and the attic once per storey.
+Never mix saved-wall openings, takeoff changes or other steps into this group.
+Replace the sample IDs and version with inspected values.
+
+```kbs
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
+    groundFloor preset auto
+    lintel on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" opening "64dca3f4-ab1e-4e31-b59e-6da20fce4268" kind MONOLITHIC height 24cm bearing 20cm
+    attic on "dc4b5306-8a64-4832-860a-bd6845370ae0" usage USABLE knee 1m
+}
+```
+
+- `groundFloor` targets all floor slabs on the lowest storey. Use `auto` for the foundation
+  default or a quoted slab template ID, e.g. `groundFloor preset "FLOOR_ON_RAFT"`.
+  Check the layers. The project reuses a matching build-up, including manual edits.
+- For `lintel`, verify the opening belongs to the quoted floor. Choose `PREFAB`, `MONOLITHIC`,
+  `IN_RING_BEAM`, `STEEL`, `NONE` or `AUTO`. Use `auto` for a default dimension or a positive
+  length up to 2 m for height and 1 m per side for bearing. `kind reset height auto bearing auto`
+  clears the override. `kind AUTO` preserves explicit dimensions.
+- For `attic`, inspect the top storey. Choose `USABLE` or `NON_USABLE`. With either choice,
+  `knee auto` means 1 m. Use `usage regular knee auto` to restore a regular storey.
+  A knee wall change can rebuild an outline-based roof. Check openings and roof effects.
+  Stop on `ROOF_SPACE_ROOF_EXISTS` for a hand-drawn roof.
+
+Preview the entire document and obtain approval for that exact preview before one save.
+After saving, use `inspect_project` with the returned version and each affected element ID.
+On the selected `OPENING`, check `lintelKind`, `lintelHeightM` and `lintelBearingM`.
+On the selected `FLOOR`, check `atticUsage`, `kneeWallHeightM` and `floorBuildUps` (slab UUID to
+build-up UUID). If `floorSlabCount` exceeds 25, load the remaining slabs before reporting full coverage.
+Review linked quantities separately.
 
 ## Resizing a building
 

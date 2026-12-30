@@ -12,7 +12,7 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - Preview [KBS `resize`](review-building-script.md#resizing-a-building) for building dimensions.
 - Supply the building ID. `set_floor_outline` changes one storey's footprint.
   See [heights](geometry-guide.md#floor-and-room-heights) for `create_building_floor`, `update_floor`
-  and `label_room` AUTO/own ceiling. Attic tools include `update_roof` and `set_floor_roof_space`.
+  and `label_room` AUTO/own ceiling. Use [KBS `attic`](review-building-script.md#building-shell-changes) for knee walls and `update_roof` for specialist roof edits.
 - After `set_building_outline` or `move_building` read `get_project_detail` (source of `buildingId`). Project parts:
   `get_project_part_catalog` + `get_project_detail` `activeParts` + `set_project_parts`.
 
@@ -34,8 +34,8 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
   `update_slab_opening` / `remove_slab_openings` from `list_elements` kind SLAB_OPENING. A roof slab
   goes only with its roof via `remove_roof`.
 - Use KBS `takeoff` for one or more distinct shared floor or ceiling settings. Geometry stays fixed.
-- Opening styles and ranges per type: `get_opening_catalog` (for `add_openings_by_intent`, `update_opening`). Single
-  lintels: `set_opening_lintel`.
+- Opening styles and ranges per type: `get_opening_catalog` (for `add_openings_by_intent`, `update_opening`). Use KBS
+  `lintel` for a saved opening. Verify the opening and floor IDs before preview.
 - `copy_to_floor` sources: `list_installation_points` (points), `list_structures` (members), `get_floor_detail` (walls).
 - Measurements: ids from `get_floor_detail` measurements or `list_elements` (kind MEASUREMENT); paths as in
   `create_measurement`. `get_element` adds references to `list_elements` fields.
