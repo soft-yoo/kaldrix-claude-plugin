@@ -9,15 +9,15 @@ App-only (not in MCP): creating workspaces; creating, inviting or deleting user 
 For `openWorldHint=true`, identify the recipient, data and delivery method before acting, including public register lookups and optional publication. Use the user's approval for that exact scope. Only send `confirm` when the schema declares it. The Data sharing and notifications section of the workflow covers links, reports and messages.
 
 1. Respect the session tenant/auth context. The person picks one eligible company on the consent screen; switching companies in the app does not move a connection — reconnect to choose another. You act as that person: scopes are their own company permissions (access template, narrowed on consent), never more. The fixed "No access" template blocks every site, including earlier assignments and shares; leftover baseline scopes grant no site access. On `MISSING_SCOPE`, `FORBIDDEN` or `*_PERMISSION_REQUIRED` do not retry or work around it: name the missing area; a team manager can change the template, or the user can reconnect and approve a scope they already have in the app.
-2. Call `describe_kaldrix_mcp` unless the canonical startup workflow is loaded.
+2. On `/mcp/profiles/kbs` use `tools/list` and the KBS workflow only. This optional external profile exposes just `inspect_project`, `search_operations`, `describe_operation`, `preview_operation` and `execute_operation` or fewer with restricted access. Skip workspace diagnostics and discovery. On `/mcp` call `describe_kaldrix_mcp` unless the canonical startup workflow is loaded.
 3. Take domains and exact tool names from the runtime tool list and, with resource support, `kaldrix://mcp/service-catalog`. Never invent tools, IDs or input fields; unknown (also nested) fields are rejected — fix the input against the current schema.
-4. One complete `workspace` catalog on `/mcp` (alias `/mcp/profiles/workspace`); no profile selection or switching is needed. `tools/list` shows only usable tools (person's current scopes granted to this connector, company modules, company type); `list_tool_profiles` gives diagnostics.
+4. The default `workspace` catalog is on `/mcp` (alias `/mcp/profiles/workspace`). `tools/list` shows only usable tools (person's current scopes granted to this connector, company modules, company type). Only the workspace catalog offers `list_tool_profiles` and `describe_kaldrix_mcp`.
 5. Read `structuredContent.result` for annotation-based payloads; text content may be empty.
 6. Inspect objects before changing them; after a mutation read back the smallest relevant object. Use compact navigation tools before editing existing projects.
 7. Use each tool's declared scope: delete tools need the delete scope; irreversible process decisions can need a write scope. Set `confirm=true` only after an explicit user request for the operation.
 8. Client house quote: start with `create_quick_house` (model + priced estimate in one call).
 9. One building is the default scope; a garage or another house is a separate building in the same project. Floors inherit the building outline; override only when the real footprint differs.
-10. `MODULE_DISABLED`: check `list_tool_profiles.unavailableToolGroups` — the owner can enable an included feature; `MODULE_NOT_IN_PLAN` needs plan review. `PROJECT_PART_DISABLED`: the project lacks that part (`activeParts`); ask the user before `set_project_parts`.
+10. `MODULE_DISABLED`: on the workspace connection check `list_tool_profiles.unavailableToolGroups` — the owner can enable an included feature; `MODULE_NOT_IN_PLAN` needs plan review. `PROJECT_PART_DISABLED`: the project lacks that part (`activeParts`); ask the user before `set_project_parts` if available.
 
 ## Contacts terminology
 
@@ -25,7 +25,7 @@ For `openWorldHint=true`, identify the recipient, data and delivery method befor
 
 ## Clients with cached tools or no resource support
 
-`describe_kaldrix_mcp` returns the guide or catalogue chosen by `resourceUri` (from its input enum) directly, incl. installation point kinds, framing kinds, roof recipes, build-up templates, document policy and upload constraints; JSON stays JSON text. `resources/read` is not required. A missing tool: call `list_tool_profiles`, read the barrier in `unavailableToolGroups`, compare `activeToolNames` with the client catalog and refresh it if stale. Scopes, modules and company-type limits still apply. Never claim a model or estimate exists without a successful tool result.
+On the workspace connection `describe_kaldrix_mcp` returns the guide or catalogue chosen by `resourceUri` (from its input enum) directly, incl. installation point kinds, framing kinds, roof recipes, build-up templates, document policy and upload constraints; JSON stays JSON text. `resources/read` is not required. A missing tool: call `list_tool_profiles`, read the barrier in `unavailableToolGroups`, compare `activeToolNames` with the client catalog and refresh it if stale. Scopes, modules and company-type limits still apply. Never claim a model or estimate exists without a successful tool result.
 
 ## Service Domains
 
@@ -55,7 +55,11 @@ Signing, completing, a paper signature and contract cancellation need the respon
 
 Use `create_quick_house` for a new standard house with a priced estimate. For a custom model or a supported edit, prefer KBS. Inspect the project with `inspect_project`, then use `search_operations` and `describe_operation`. Check contract version 1. Send one `kbs 1` document in `source` to `preview_operation` with the inspected `expectedModelVersion`. For one editable sketch length use `sketchBuildingId`, `parameter` and absolute `value` with units instead. Present the `READY` result. Only after explicit approval of that exact preview call `execute_operation` with the same project and version, `previewId`, a stable `idempotencyKey` and `confirm=true`. Inspect the saved result. Never bypass a refusal. Read the review workflow in `kaldrix://mcp/agent-workflow`.
 
-Use the relevant steps below only for tasks outside KBS:
+For supported changes send the full `.kbs` text as `source`, never a path or code. In one versioned
+`change building` group saved-wall `door` and `window` steps with unique aliases, quoted wall UUIDs
+and literal lengths. A separate document may group `takeoff` steps on distinct floor and kind pairs.
+Do not mix groups or add other steps. Preview and approve the whole change once. Never split a failed
+proposal into separate writes. Use the relevant steps below only for tasks outside KBS:
 
 1. `get_projects` / `get_project_detail`, or `create_project` (needs `project-settings.write`, as in the app).
 2. Reuse `created.buildingId` or a building from `get_project_detail`; edit via `save_project_building` with that ID. Create another building only when requested, not because this list names the save tool.

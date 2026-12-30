@@ -26,6 +26,10 @@ https://api.kaldrix.pl/mcp
 
 If you don’t see the estimate, check the project, company and your access to prices. [Check the connection](#before-you-start) · [Update the plugin](https://code.claude.com/docs/en/discover-plugins)
 
+For a manual connection limited to building scripts, you can choose `https://api.kaldrix.pl/mcp/profiles/kbs`.
+It offers up to five KBS tools for inspecting a project, finding and describing commands, previewing a plan
+and saving it after approval. Use the default address above for estimates and other tasks.
+
 We’re working on an official directory listing. If automatic updates are off, refresh the marketplace and update the plugin when a new version is available.
 
 ## What you can do
@@ -120,6 +124,10 @@ https://api.kaldrix.pl/mcp
 > Ile kosztuje dach w projekcie Dom przy Dębowej? Podaj też nazwę kosztorysu, z którego bierzesz kwotę. Niczego nie zmieniaj.
 
 Jeśli Claude nie widzi kosztorysu, sprawdź nazwę projektu, wybraną firmę i dostęp do cen. [Jak sprawdzić połączenie](#zanim-zaczniesz) · [Jak zaktualizować wtyczkę](https://code.claude.com/docs/en/discover-plugins)
+
+Przy ręcznym połączeniu tylko do skryptów budowlanych możesz wybrać `https://api.kaldrix.pl/mcp/profiles/kbs`.
+W zależności od uprawnień masz do pięciu narzędzi KBS do odczytu projektu, wyszukiwania i sprawdzania
+poleceń, podglądu planu oraz zapisu po akceptacji. Do kosztorysów i innych zadań użyj domyślnego adresu powyżej.
 
 Pracujemy nad dodaniem Kaldrix do oficjalnego katalogu. Jeśli automatyczne aktualizacje są wyłączone, po ukazaniu się nowej wersji odśwież katalog i zaktualizuj wtyczkę.
 

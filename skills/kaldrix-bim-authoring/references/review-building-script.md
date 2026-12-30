@@ -7,7 +7,11 @@ In Kaldrix project chat, a message starting with `kbs 1` followed on the next li
 `change` or `rule` can use a compact tool list. When all five KBS tools are available, the worker
 keeps those tools and the granted helpers for the guide, floor details, estimate comparison,
 scene placement and optional Bonsai preview. Use a separate plain-language request for other work.
-External MCP clients may show a different list. Check the tools and permissions in this session.
+External MCP clients use `/mcp` by default. For KBS-only work an external client can opt in to
+`/mcp/profiles/kbs` instead. Use `tools/list` there. It exposes only `inspect_project`,
+`search_operations`, `describe_operation`, `preview_operation` and `execute_operation`, or fewer
+depending on access. There is no `list_tool_profiles`, `describe_kaldrix_mcp` or other tool.
+This profile is separate from the compact list in project chat. Check access before acting.
 
 1. Use `inspect_project` with `projects.read`. Pin `project.modelVersion` as `expectedModelVersion`.
    Inspect by `kind` and `elementId` together, including IDs beyond the 25 buildings, floors or free lines
@@ -18,12 +22,14 @@ External MCP clients may show a different list. Check the tools and permissions 
    alternatives does not authorize the requested command. Follow the returned syntax and units.
    The full sketch, labels, foundations, roofs, rafters, chimneys and `surface` presets also require
    `projects.delete`. Check enabled modules and parts. Never bypass a refusal through another tool.
-3. Call `preview_operation` with the inspected version. Supply one `source` or the three adjustment
-   fields below. Leave IFC references read-only.
+3. Use one KBS document for the requested change. Send the complete `.kbs` text as `source` to
+   `preview_operation` with the inspected version. Never send a file path or executable code.
+   For a sketch adjustment use the three fields below instead. Leave IFC references read-only.
 4. Check `result.plan`. For `INVALID`, fix the issue at its location and recheck. For `BLOCKED`, explain
    the rules. For `READY`, show version, affected elements, opening hosts, room areas, roof and framing
    warnings. Check `totalRoomChanges` against `rooms` and identify omitted details. Stop here for
-   preview-only requests.
+   preview-only requests. If any step fails, correct the proposal and preview the whole document
+   again. Never split a failed plan into separate writes.
 5. For a requested save send `execute_operation` with the same project, version, `previewId` and a fresh
    `idempotencyKey`. In private chat omit `confirm` and wait for owner approval in Kaldrix.
    In an external MCP client use `confirm=true` only after explicit acceptance of that preview.
@@ -53,19 +59,22 @@ names. Declare length bindings with `let split = 4m` before steps and use `$spli
 - **Existing building, ordered steps.** Use `change building "UUID" version 7 {` with the inspected UUID
   and model version. Use a single storey for `partition`, openings on that new partition or `label`.
   For a saved wall, inspect `kind: "WALL"` by `elementId` and match its `floorId` to the building.
-  The wall identifies the storey. Insert one opening as the only step, for example
+  The wall identifies the storey. For new openings on saved walls, use only `door` and `window`
+  steps in one change, for example
   `window O2 on "474a636a-a421-4d70-ab3e-a59560230606" center 5m width 120cm height 140cm sill 90cm`.
-  Quote the inspected wall UUID, use literal lengths without bindings and choose an unused alias in the
-  whole sketch. A duplicate alias can yield `KBS_SKETCH_ADJUST_REQUIRED`. Stop on `IFC_OPENING_READ_ONLY`
+  Quote each inspected wall UUID and use literal lengths without bindings. Choose a unique unused alias
+  for each opening across the plan and the whole sketch. A duplicate alias can yield
+  `KBS_SKETCH_ADJUST_REQUIRED`. Stop on `IFC_OPENING_READ_ONLY`
   for an IFC-derived sketch or on a missing target or conflict. For a door omit the sill. Check the
-  centre from the start of the wall axis and verify one added `OPENING` before approval.
+  centre from the start of each wall axis and verify the added `OPENING` count before approval.
 - **Saved sketch parameter.** For one editable length use `sketchBuildingId`, `parameter` and absolute
   `value` with units instead of `source` and `emptyBuildingId`. This requires the full construction scope.
 - **Room-area condition.** Send up to 32 separate documents in `rules`. Each starts with `kbs 1` and a
   `rule KitchenMinimum error {` block containing `require room "Kitchen" area >= 30m2`. Match one room
   by exact name. A new `error` violation blocks saving. A `warning` stays visible.
 
-Per document use at most 16,384 UTF-16 units, 512 per line, 32 `let` declarations and 64 steps.
+Per document use at most 16,384 UTF-16 units, 512 per line, 32 `let` declarations and 64 steps
+in total. Check the live limits and sketch capacity before proposing a group.
 
 ## Heights and wall axes
 
@@ -80,17 +89,19 @@ Draw each shared partition once between axis points. For a new rectangular build
 also use `Edge0` through `Edge3` on their current floor. These exterior axes run in order +X, +Y,
 −X, −Y. Measure the opening centre from the start of its host axis.
 
-## Standalone changes
+## Changes on saved elements
 
-Use one step in `change building` for each of the following. Inspect the saved target first. Never
-combine these steps or replace a missing draft with guessed settings.
+Inspect each target first. In `change building`, use one step for each operation below except
+grouped `takeoff`. Never mix saved-wall openings, takeoff changes or other steps in one document.
+Never replace a missing draft with guessed settings.
 
 - `surface` applies a supported preset to the entire managed floor or ceiling, including its layers.
 - `takeoff` changes only whether the shared floor or ceiling counts in quantities. Inspect the
   `FLOOR` and confirm its building, UUID and version. Choose `FLOOR` or `CEILING` and `include` or
   `exclude` as requested. This needs `projects.read` and `projects.write` without `projects.delete`.
   Keep the geometry and layers intact. Review the quantity impact and check affected estimate
-  sources separately. See the [example](kbs-forms.md#change-the-quantity-takeoff).
+  sources separately. Group only `takeoff` steps with distinct pairs of floor UUID and kind.
+  See the [example](kbs-forms.md#change-the-quantity-takeoff).
 - `rafters` and `chimney` use the selected floor's `raftersSource` or `chimneySource` where available.
   Verify all proposed values, the roof and the system identity. Review `plan.raftersChange` or
   `plan.chimneyChange`. Quantities and presets do not establish structural or safety compliance.
@@ -98,7 +109,7 @@ combine these steps or replace a missing draft with guessed settings.
   on the same wall face. Keep the board position and both heights on update. Check the route.
 - For `installation`, match `project.installationLines`, the floor, building and current length.
   Change only the length of a free straight line. Keep its start, direction and elevation.
-- `route`, `cladding`, `roof` and an opening on a saved wall each need their own preview.
+- `route`, `cladding` and `roof` each need their own preview.
 
 For [targeted changes](kbs-changes.md), read the matching section for an opening, foundation,
 installation, roof or facade patch. It also covers comparing an estimate before saving.

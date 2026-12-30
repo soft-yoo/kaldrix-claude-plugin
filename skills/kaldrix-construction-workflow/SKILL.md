@@ -15,7 +15,9 @@ When the user asks how their company works, use `search_approved_memory` if avai
 
 ## Start with the smallest relevant reference
 
-Without loaded session guidance, call `describe_kaldrix_mcp` without arguments for the compact startup contract. Read the live schema before calling: it gives current tool names, fields, units, side effects and confirmation requirements. Replacing saved data needs user review before `confirm=true`; contract, warranty, crew assignment, time entry, task and invoice due-date/stage updates (also first assignments) need write and delete scopes of their area — see [permissions](references/permissions.md).
+For the optional external `/mcp/profiles/kbs` connection, use the [KBS workflow](../kaldrix-bim-authoring/references/review-building-script.md) only. Check `tools/list` and stop if a requested operation is unavailable.
+
+On the default `/mcp` connection, without loaded session guidance, call `describe_kaldrix_mcp` without arguments for the compact startup contract. Read the live schema before calling: it gives current tool names, fields, units, side effects and confirmation requirements. Replacing saved data needs user review before `confirm=true`; contract, warranty, crew assignment, time entry, task and invoice due-date/stage updates (also first assignments) need write and delete scopes of their area — see [permissions](references/permissions.md).
 
 Pick one row and read only its files; open another reference when the task reaches that stage or data exposes a dependency.
 

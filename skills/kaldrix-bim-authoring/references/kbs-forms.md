@@ -90,16 +90,31 @@ change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
 }
 ```
 
-## Change the quantity takeoff
+## Insert openings on a saved wall
 
-“Wyłącz sufit parteru z obmiaru.” Inspect the storey and replace the example UUIDs and version.
-Preview this single step. The shared ceiling remains in place. Check its quantity status and
-any affected estimate after saving. To include the shared floor instead, use
-`takeoff FLOOR on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" include` in its own proposal.
+“Dodaj drzwi i okno na tej ścianie.” Inspect the wall and its floor. Check both aliases against
+the current sketch. Substitute the inspected building, wall and version. Preview the two openings
+together. Check the host, both centres and sizes, and two added openings. Ask for one decision.
 
 ```kbs
 kbs 1
 change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
+    door D2 on "474a636a-a421-4d70-ab3e-a59560230606" center 2m width 90cm height 210cm
+    window O2 on "474a636a-a421-4d70-ab3e-a59560230606" center 5m width 120cm height 140cm sill 90cm
+}
+```
+
+## Change the quantity takeoff
+
+“Włącz podłogę i wyłącz sufit parteru z obmiaru.” Inspect the storey and replace the example
+UUIDs and version. Verify that both settings need to change. Each floor and kind pair occurs
+once. Preview the whole change. Both surfaces remain in place. Check their quantity status and
+any affected estimate after saving.
+
+```kbs
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
+    takeoff FLOOR on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" include
     takeoff CEILING on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" exclude
 }
 ```

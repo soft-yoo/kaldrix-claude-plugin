@@ -28,7 +28,7 @@ For a clear-height request use the dedicated floor tool below.
 
 ## Editing and ownership
 
-Envelope: `set_building_outline` / `set_floor_outline`. Internal partition or permitted envelope properties: `update_wall`; `remove_wall` (confirmation, delete scope) removes an internal partition. Rules: [editing and ownership](house-building-workflow-04-editing-and-ownership.md).
+Envelope: `set_building_outline` / `set_floor_outline`. To edit wall properties or remove an internal partition use [a geometry batch](geometry-batch-example.md). Rules: [editing and ownership](house-building-workflow-04-editing-and-ownership.md).
 
 ## More than one building
 

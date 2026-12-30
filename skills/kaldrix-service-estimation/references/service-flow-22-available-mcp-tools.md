@@ -1,6 +1,6 @@
 ## Available MCP Tools
 
-All tools are in the single `workspace` catalog; permissions, company modules and company type decide which a
+Estimate tools are in the default `workspace` catalog. Permissions, company modules and company type decide which a
 connection can use. Lower-level tools give finer control than the simple position flow.
 
 Read:

@@ -4,7 +4,9 @@
   `tools/list` and `list_tool_profiles`, so those diagnostics cannot run. Ask the account owner to check
   **Subscription → Your subscription**; if AI is included in the current access, enable it in
   **Subscription → Features**. Do not retry automatically.
-- Otherwise call `list_tool_profiles`: `activeToolNames` (the same names as `tools/list`), `hiddenToolCount`, and
+- With `/mcp/profiles/kbs` check `tools/list`. The profile has no diagnostics tool. Explain which
+  operation is unavailable and stop. Never switch profiles to bypass a restriction.
+- On the default workspace connection call `list_tool_profiles`: `activeToolNames` (the same names as `tools/list`), `hiddenToolCount`, and
   `unavailableToolGroups` with the hidden names, exact requirement and next step. Diagnostics expose metadata only and
   do not enable hidden tools.
 - `MODULE_NOT_IN_PLAN`: the current entitlement excludes the module; the owner reviews

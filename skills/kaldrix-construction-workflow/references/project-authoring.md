@@ -16,7 +16,7 @@ Use only the relevant steps below. Do not repeat work already saved through KBS.
 5. `get_floor_detail`: the floor outline is the outer wall faces; each wall summary has exact `axis` points and `envelopeEdgeIndex`.
 6. Use `create_partition` for a polyline or another wall type. Keep every segment within the floor outline.
 7. Inspect generated rooms. Use `label_room` for functions or a separate ceiling height.
-8. Use `add_openings_by_intent` for cut-outs or grouped placement, and `update_opening` for an existing opening outside the saved sketch workflow.
+8. Use `add_openings_by_intent` for cut-outs or placement by room or style outside KBS, and `update_opening` for an existing opening outside the saved sketch workflow.
 9. Use `create_roof` for custom geometry on the highest floor. For the default on a saved building, prefer KBS `roof default` when available.
 
 No independent room polygons or duplicate shared walls. For proportional building resizing use [KBS `resize`](../../kaldrix-bim-authoring/references/review-building-script.md#resizing-a-building). Send the reviewed `modelVersion` as `expectedModelVersion` to physical writes; re-read after intervening edits.

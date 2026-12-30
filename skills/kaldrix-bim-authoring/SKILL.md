@@ -13,7 +13,8 @@ quantities. This skill explains the workflow; it never grants access or replaces
 
 Prefer the [reviewed KBS workflow](references/review-building-script.md) whenever the live catalog supports the task.
 For a rectangular house, preview the outline, storeys, straight partitions, room labels and openings together.
-For edits, distinguish a new step from an adjustment to a saved sketch. Read [worked examples](references/kbs-forms.md).
+For edits, distinguish a change document from an adjustment to a saved sketch. Read [worked examples](references/kbs-forms.md).
+Send the complete `.kbs` text as `source`. Keep supported steps together for one preview and approval.
 Inspect first. Show the exact preview and request approval before saving. Keep specialist tools for cases outside KBS.
 
 ## Confirmation and scopes
@@ -29,8 +30,9 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
   `set_building_outline`, `update_structural_member`.
 - `set_project_location`: `project-settings.write`, `project-settings.delete` and confirmation.
 - Saved viewpoints and texture removal: `graphics.write` and `graphics.delete`.
-- Batches: labels need `projects.delete` and confirmation, wall/slab updates confirmation, add-only batches only
-  write access ([batch example](references/geometry-batch-example.md)).
+- Use `apply_geometry_batch` for wall changes, standalone slabs and wall or slab removal.
+  Labels and removals require `projects.delete` and confirmation, wall/slab updates require
+  confirmation and add-only batches need write access ([batch example](references/geometry-batch-example.md)).
 - Geometry validation returns `availableActions[].nextTools` with the tool that executes each action and
   `toolArguments` with its arguments: `actionId` and any required selector for an `execute_*_action` tool, or target IDs for a plain removal or
   roof-fit tool. Send the action's `modelVersion` as `expectedModelVersion`; every such repair needs `projects.delete`

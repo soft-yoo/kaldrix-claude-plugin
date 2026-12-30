@@ -42,7 +42,7 @@ thickness to the sum of layers. Build-ups are in PROJECTS; only `get_wall_frame`
    - Joists (`JOIST`) span the shorter direction (edge direction with smallest extent; `directionDeg` previews
      another) at layer spacing, first line 5 cm from the edge, bearing `min(0.15 m, wall thickness)` into walls of the
      same floor or the floor below (ends without a wall stay free → warning).
-   - A slab opening (`add_slab_opening` kind STAIRWELL / HOLE, or `create_slab` holesJson) gets `TRIMMER` joists on
+   - A slab opening (`add_slab_opening` kind STAIRWELL / HOLE, or `apply_geometry_batch` with `createSlabs[].holes`) gets `TRIMMER` joists on
      both sides (`doubleTrimmers=true` previews doubles), `HEADER` members across it and shortened joists on the headers.
    - Batten layers below run perpendicular to the layer above, interrupted at holes. Steel CD profiles
      (`STEEL_FRAME`) are not generated. Layers are placed top → bottom from the slab top (`baseElevation`). `buildUpId`
