@@ -17,7 +17,7 @@ A missing command or failed preview never authorizes a different write.
 2. With `projects.read` and `projects.write`, call `search_operations` with a short Polish or English
    `query`. Send the exact command `name` to `describe_operation`. Check `operation` itself. A list of
    alternatives does not authorize the requested command. Follow the returned syntax and units.
-   The full sketch, labels, foundations, roofs, rafters, chimneys, `surface` presets, `buildUp` and `pointUpdate` also require
+   The full sketch, labels, `footing`, `raft`, `foundationOutline`, `foundationWallRemove`, roofs, rafters, chimneys, `surface` presets, `buildUp` and `pointUpdate` also require
    `projects.delete`. Check enabled modules and parts. Never bypass a refusal through another tool.
 3. Use one KBS document for the requested change. Send the complete `.kbs` text as `source` to
    `preview_operation` with the inspected version. Never send a file path or executable code.

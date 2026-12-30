@@ -77,7 +77,7 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - Show stairs/chimney `preview_construction_system` → `create_construction_system` with its `modelVersion`.
   Managed systems: `list_construction_systems` → `update_construction_system` by `systemId`.
 - Steel: `get_project_reinforcement` → `set_project_reinforcement`. Omit `elementId` only for project defaults.
-- Foundation walls and bands: `get_foundation` or `add_foundation_wall`. Lowest walls: `get_floor_detail`.
+- Foundation walls and bands: `get_foundation`, then [KBS `foundationWall`](kbs-saved-edits.md). Lowest walls: `get_floor_detail`.
   Check `FOUNDATION_OUTSIDE_WALLS`. Ground floor templates: `list_build_ups`.
 
 ## Installations

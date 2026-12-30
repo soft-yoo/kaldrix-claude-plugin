@@ -8,9 +8,9 @@ removed by the backend from building technology and geometry — never create th
    (STRIP_FOOTING / RAFT / NONE; RAFT gives a managed RAFT_FOUNDATION), `groundLevel`. Once the lowest storey has floor slabs,
    [KBS `groundFloor preset auto`](review-building-script.md#building-shell-changes) applies the matching build-up
    on grade or on raft. Review the layers if the project already uses that template.
-   - Foundation outline: footings / raft follow the building outline by default. `set_foundation_outline` sets an own
-     outline (perimeter footings along its edges, raft = outline + overhang); omit the outline argument, rather than sending null, to follow the building outline again.
-   - Foundation wall: `update_construction_system` on STRIP_FOOTING with `params.footing.wallHeight` (from footing top;
+   - Read `get_foundation` first. Group [KBS foundation edits](kbs-saved-edits.md#review-a-group-of-foundation-changes).
+     Use `foundationOutline path` for a separate boundary or `foundationOutline linked on` to follow the building again.
+   - For a strip footing set `foundationSection wallHeight` (from footing top,
      default up to level 0) and `wallMaterial` (CONCRETE_BLOCK default, EXPANDED_CLAY_BLOCK — block count in pcs plus
      mortar; MONOLITHIC_CONCRETE — concrete m³ plus two-sided formwork). Summary: `wallCourses`, `blockCount`.
 2. Prefer [KBS](review-building-script.md) for supported outlines, floors, partitions and openings.
@@ -62,4 +62,4 @@ removed by the backend from building technology and geometry — never create th
    Check the returned rates and version. If the model changed, read and review it again before writing.
 4. Project changes preserve local overrides. To restore inheritance on a building's slabs, use
    `set_building_construction` with `slabReinforcementRatioAuto=true` after user confirmation. For its raft, use
-   `update_foundation` with `automatic: ["RAFT_REINFORCEMENT_RATIO"]`.
+   KBS `foundationSection automatic "RAFT_REINFORCEMENT_RATIO"`.

@@ -29,8 +29,8 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
   `update_framing_member`, `transform_structural_members`,
   `set_floor_plan_underlay`. The same scopes and confirmation: `create_building_floor` (an upper floor can move and
   rebuild an existing roof) and `fit_roof_to_wall_plates`.
-- For polyline walls, spacing, layers, opening placement and installation points, read
-  [saved model edits](references/kbs-saved-edits.md). KBS `buildUp` and `pointUpdate` need `projects.delete`
+- For polyline walls, spacing, layers, opening placement, foundations and installation points, read
+  [saved model edits](references/kbs-saved-edits.md). KBS `buildUp`, `pointUpdate`, `foundationOutline` and `foundationWallRemove` need `projects.delete`
   in addition to `projects.read` and `projects.write`.
 - For installation deletions use [KBS point or circuit removal](references/kbs-changes.md), one floor and kind at a time.
 - For existing wall openings use KBS `opening update` or `opening remove` in a reviewed change plan.
