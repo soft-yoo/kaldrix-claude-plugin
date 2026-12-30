@@ -1,9 +1,13 @@
 ## Manual examples
 
-Individual gas endpoint (`add_installation_points`):
+For one gas endpoint, use a [reviewed KBS change](review-building-script.md) with the verified building,
+version and floor. Confirm that the point is in the requested room and check the snapped coordinates.
 
-```json
-{"projectId":"<project>","floorId":"<floor>","points":[{"kind":"GAS_POINT","planX":2.0,"planY":1.0,"height":0.5,"label":"Cooker"}],"idempotencyKey":"qa-installation-authoring-1","expectedModelVersion":7}
+```kbs
+kbs 1
+change building "9f624a51-e0ce-4f2c-8284-45eaa178a376" version 7 {
+    pointAdd on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" kind GAS_POINT x 2m y 1m height 50cm label "Cooker"
+}
 ```
 
 Heating source to a manifold (`create_installation_circuit`; obtain both point IDs first):

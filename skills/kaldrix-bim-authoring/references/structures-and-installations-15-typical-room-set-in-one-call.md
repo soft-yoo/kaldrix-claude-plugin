@@ -15,5 +15,5 @@ complete rooms are skipped. Read the returned presets, counts and `rooms[].point
 in `list_installation_points` for full point details. Over 200 points in total → call again
 with `presets` for smaller room groups. Focused workflow: set `system` (ELECTRICAL, WATER, DRAINAGE, HEATING, GAS or
 VENTILATION) and the rooms in `presets`; only matching point kinds are planned and saved. Presets do not guarantee
-equipment for every branch in every room: use `add_installation_points` for individual equipment (e.g. gas
+equipment for every branch in every room: use KBS `pointAdd` for individual equipment (e.g. gas
 appliances). Then read the returned modelVersion and plan circuits from the saved source and receiver IDs.

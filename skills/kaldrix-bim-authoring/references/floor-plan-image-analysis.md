@@ -52,7 +52,7 @@ detached structure or a tracing error.
   copies for each room.
 - A partial partition inside one room need not split it: trace a contained standalone wall (`containingSpaceId` = the
   room, not in `boundedByWallIds`, both faces in that room's interior-finish quantities). If one endpoint reaches a
-  same-type boundary wall, keep both walls and create one shared T-junction with `create_partition`.
+  same-type boundary wall, keep both walls and create one shared T-junction with KBS `wallPath`.
 - Labels and published areas constrain the review of derived clear room outlines but do not define geometry. Detect
   rooms from closed usable areas bounded by structural walls; a room without a readable
   label must not disappear from the model.
@@ -94,8 +94,8 @@ image-analysis DTOs (not active MCP inputs). Then:
    different drawn footprint).
 2. For a supported rectangular layout, preview the outline, storeys, partitions, labels and openings
    together with [KBS](review-building-script.md). Ask for approval before saving. For a polyline use
-   `create_partition`. Draw each internal axis once.
-3. Use `add_openings_by_intent` for grouped placement outside KBS. Each opening belongs to one physical wall.
+   KBS `wallPath`. Draw each internal axis once.
+3. Group KBS `openingIntent` steps for placement on one floor. Each opening belongs to one physical wall.
 4. Configure the existing shared floor and ceiling surfaces; no slab per room.
 5. Compare with the source via `validate_floor_geometry`, `validate_project_geometry` and `render_floor_svg`; keep
    the reference image beside the BIM preview when the client supports it.

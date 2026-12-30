@@ -26,9 +26,12 @@ Review changes with the user before setting `confirm=true`. Ask before `approve_
 For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-workflow/references/data-sharing.md) first. Explain the audience, selected layers and any permission to copy hidden layers.
 
 - `projects.write` + `projects.delete` + confirmation, also on a first save: `set_floor_outline`, `label_room`,
-  `assign_build_up`, `update_framing_member`, `update_installation_point`, `transform_structural_members`,
+  `update_framing_member`, `transform_structural_members`,
   `set_floor_plan_underlay`. The same scopes and confirmation: `create_building_floor` (an upper floor can move and
   rebuild an existing roof) and `fit_roof_to_wall_plates`.
+- For polyline walls, spacing, layers, opening placement and installation points, read
+  [saved model edits](references/kbs-saved-edits.md). KBS `buildUp` and `pointUpdate` need `projects.delete`
+  in addition to `projects.read` and `projects.write`.
 - For installation deletions use [KBS point or circuit removal](references/kbs-changes.md), one floor and kind at a time.
 - For existing wall openings use KBS `opening update` or `opening remove` in a reviewed change plan.
 - `projects.write` + confirmation: `update_build_up`, `copy_to_floor`. Only `projects.write`:

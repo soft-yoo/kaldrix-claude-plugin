@@ -14,8 +14,8 @@ thickness to the sum of layers. Build-ups are in PROJECTS; only `get_wall_frame`
    (room side) → outside; slabs and roofs top → bottom. 1..15 layers, each 1 mm–1 m (membranes from 0.1 mm), total
    ≤ 1.5 m. A `FRAME` layer (studs, joists, rafters, battens) needs `frameRole`, `frameWidth`, `frameSpacing`
    (0.2–1.2 m) and usually `frameFill` (e.g. `MINERAL_WOOL`).
-3. `assign_build_up` with `elementType` `WALL` (WALL build-ups, no virtual walls) or `SLAB` (ROOF build-ups → ROOF
-   slabs, SLAB → other slabs) and element ids; omit `buildUpId` to unassign (thickness stays). If a thicker wall
+3. KBS `buildUp type WALL` (WALL build-ups, no virtual walls) or `buildUp type SLAB` (ROOF build-ups → ROOF
+   slabs, SLAB → other slabs). Send the quoted UUID list after `ids` and the build-up UUID after `preset`. Use `preset none` to unassign and retain thickness. If a thicker wall
    creates new geometry errors the change is rejected (`BIM_MODEL_INVARIANT_VIOLATION`).
 4. `update_build_up` with a full new layer list re-thicknesses every assigned wall/slab; `remove_build_up`
    (`confirm=true`) unassigns everywhere, keeping thickness. Editing a wall/slab thickness by hand detaches the build-up.
@@ -30,7 +30,7 @@ thickness to the sum of layers. Build-ups are in PROJECTS; only `get_wall_frame`
    - `STUD` at layer spacing from the wall start plus end studs, a pair at polyline bends, one next to the end stud at L corners, a pair at T junctions;
    - per opening `KING_STUD` ×2, `TRIMMER` ×2 under a `HEADER` (120/160/200/240 mm for openings ≤ 1.0/1.8/2.4/wider m; `doubleHeader=true` previews doubles); windows a `SILL` with `CRIPPLE` studs under it; `CRIPPLE` studs above every header (stud grid). Regular studs inside openings are dropped.
    Read `warnings` (opening closer than 2 studs to a wall end, no room for a header) and `notes`. `buildUpId` with
-   `wallId` previews another build-up before `assign_build_up`. The frame follows wall and opening edits automatically.
+   `wallId` previews another build-up before KBS `buildUp`. The frame follows wall and opening edits automatically.
 7. Frame estimate: `WALL` + `WALL_FRAME_ROLE_LENGTH` (`MB`) / `WALL_FRAME_ROLE_VOLUME` (`M3`) / `WALL_FRAME_ROLE_COUNT`
    (`PCS`) with `elementSubtypes` = roles (at least one; WallType names may narrow walls), e.g. headers `["HEADER"]`, C24
    frame without headers `["STUD","BOTTOM_PLATE","TOP_PLATE","KING_STUD","TRIMMER","SILL","CRIPPLE"]`, bottom plate

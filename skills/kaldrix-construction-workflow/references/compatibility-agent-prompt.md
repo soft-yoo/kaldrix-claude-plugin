@@ -61,17 +61,17 @@ and literal lengths. A separate document may group `takeoff` steps on distinct f
 For an existing building, use a separate group of `groundFloor`, `lintel` and `attic` steps with
 `projects.read` and `projects.write`. Inspect the target floors and opening IDs first.
 Do not mix groups or add other steps. Preview and approve the whole change once. Never split a failed
-proposal into separate writes. Use the relevant steps below only for tasks outside KBS:
+proposal into separate writes. Choose the relevant steps below. Use specialist tools only for work outside KBS.
 
 1. `get_projects` / `get_project_detail`, or `create_project` (needs `project-settings.write`, as in the app).
 2. Reuse `created.buildingId` or a building from `get_project_detail`; edit via `save_project_building` with that ID. Create another building only when requested, not because this list names the save tool.
 3. For a polygon use `set_building_outline` with the outer-face `outline` and positive `wallThickness` in metres.
 4. For a separate storey use `create_building_floor` with that building UUID and absolute elevation in project metres.
-5. From `get_floor_detail` read wall `axis` points and `envelopeEdgeIndex` (0 is valid). For a polyline use `create_partition` with axes entirely within the outline and connected to existing axes. Use `label_room` for a room function.
+5. From `get_floor_detail` read wall `axis` points and `envelopeEdgeIndex` (0 is valid). For a polyline use KBS `wallPath` with axes entirely within the outline and connected to existing axes. Use `label_room` for a room function.
 6. For quantities on the shared floor or ceiling, use KBS `takeoff` as a separate reviewed proposal.
-7. Use `add_openings_by_intent` for groups or cut-outs on physical walls.
+7. Use KBS `openingIntent` for groups or cut-outs on physical walls. Keep each command kind in its own reviewed plan, including `wallDistance` for parallel wall spacing, `buildUp` for layers and `pointAdd` or `pointUpdate` for installation points.
 8. Use `create_roof` for custom requirements on the building's highest floor.
-9. Structures and installations via typed tools. With INSTALLATION_DESIGN: `plan_floor_installations` at the reviewed floor version, needed trades, SOURCE → POINTS → CONNECT; points or room presets (INSTALLATIONS); preview `suggest_installation_circuits` before `apply_installation_circuit_suggestions`, or `create_installation_circuit` for a deliberate manual route. Re-read the plan after saving.
+9. Use `plan_floor_installations` with INSTALLATION_DESIGN at the reviewed floor version for the requested trades. Follow SOURCE → POINTS → CONNECT. Use INSTALLATIONS for points or room presets. Preview `suggest_installation_circuits` before `apply_installation_circuit_suggestions`, or `create_installation_circuit` for a deliberate manual route. Re-read the plan after saving.
 10. `validate_project_geometry` for the project; `render_floor_svg` per floor.
 
 Use each write's returned model version in the next write; never guess IDs or overwrite a stale model. Room create/delete/merge/split and wall join/repair tools are retired: partitions determine rooms. A room label creates no physical elements. Shared partitions exist once. Outline-managed floor surfaces exist even when excluded from quantities; rooms use calculated portions. `buildUps` are reusable layer definitions for walls and slabs, not buildings or floors.

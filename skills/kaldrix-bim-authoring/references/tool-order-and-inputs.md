@@ -20,11 +20,11 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 
 - Envelope walls (axes, types) only via `set_building_outline` / `set_floor_outline`.
 - Use `get_floor_detail` for axes, `envelopeEdgeIndex` and wall IDs. Prefer KBS `partition` and
-  `label` for straight divisions and names. Use `create_partition` for a polyline or another wall
-  type. Reread room IDs before `label_room` for room functions or separate ceiling heights.
-- Preview new openings on saved walls in one KBS change with only `door` and `window` steps.
+  `label` for straight divisions and names. Use KBS `wallPath` for a polyline or another wall
+  type and `wallDistance` for spacing between parallel walls. Reread room IDs before `label_room` for room functions or separate ceiling heights.
+- For centres on saved wall axes group `door` and `window` steps. Use a separate KBS `openingIntent` plan for style or room selectors.
 - For mixed edits outside KBS use `apply_geometry_batch` (`kaldrix://projects/geometry-batch-example`). `labelRooms` =
-  `label_room`, `updateSlabs` = part of `update_slab`, `createPartitions` = `create_partition`.
+  `label_room`, `updateSlabs` = part of `update_slab`, `createPartitions` defines new partition axes.
   Use `updateWalls` for wall changes, `createSlabs` for standalone slabs and `removals` for WALL and SLAB.
   For INSTALLATION_POINT and INSTALLATION_CIRCUIT use [KBS removal plans](kbs-changes.md).
   For STRUCTURAL_MEMBER use `remove_structural_members` and for FRAMING_SYSTEM use `remove_framing_system`.
@@ -70,9 +70,9 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - `update_framing_member`: ids and `modelVersion` from `get_framing_members` (never preview ids or list indices);
   reread afterwards. All physical timber incl. battens: `get_timber_schedule`; unsaved system:
   `preview_framing_system`. Removed sources show as SOURCE_REMOVED in `review_estimate_against_model`.
-- Timber-frame house: `set_technology_build_ups` (or `create_build_up_from_template` + `assign_build_up`) →
+- Timber-frame house: `set_technology_build_ups` (or `create_build_up_from_template` + KBS `buildUp`) →
   `get_wall_frame` / `get_slab_frame`. Templates: `list_build_ups` `includeTemplates=true` or
-  `kaldrix://projects/build-up-templates`. Openings via `add_openings_by_intent`; the wall frame follows. Joist section,
+  `kaldrix://projects/build-up-templates`. Openings via KBS `openingIntent`; the wall frame follows. Joist section,
   spacing, direction: `create_framing_system` for the floor or a room.
 - Show stairs/chimney `preview_construction_system` → `create_construction_system` with its `modelVersion`.
   Managed systems: `list_construction_systems` → `update_construction_system` by `systemId`.
@@ -85,8 +85,8 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - Point sets: `add_installation_point_presets_for_floor` with `presets: [{spaceId}]` for one room,
   a nonempty list for selected rooms, or omit `presets` for every room. Verify `rooms[].pointIds` with
   `list_installation_points`;
-  adjust with `update_installation_point` or remove with KBS `point remove`. Default mount/height per kind:
-  `kaldrix://projects/installation-point-kinds`. Trade guide intents: PLACE_POINT = `add_installation_points`,
+  adjust with KBS `pointUpdate` or remove with KBS `point remove`. Default mount/height per kind:
+  `kaldrix://projects/installation-point-kinds`. Trade guide intents: PLACE_POINT = KBS `pointAdd`,
   PROPOSE_CIRCUITS = `suggest_installation_circuits`.
 - Add source points (DISTRIBUTION_BOARD, WATER_METER, WATER_MANIFOLD, DRAIN_STACK, HEAT_SOURCE, UFH_MANIFOLD,
   GAS_METER…) before `suggest_installation_circuits`. `missingSources`: add a `missingSources.suggestedPointKind`

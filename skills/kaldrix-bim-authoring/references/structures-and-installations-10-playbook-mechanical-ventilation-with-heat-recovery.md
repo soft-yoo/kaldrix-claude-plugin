@@ -8,7 +8,7 @@ insulated ducts Ø160. Indicative rules, not a ventilation design.
 2. `suggest_ventilation` per floor → `SUPPLY_DIFFUSER` (living room 60, bedroom 40, office 30 m³/h) and
    `EXTRACT_DIFFUSER` (kitchen 50 / 70 with gas, bathroom 50, WC 30, laundry 30, pantry 15) plus project balance.
    `apply_ventilation_suggestions` adds them (corridors are transfer zones — no diffuser).
-3. `add_installation_points`: `MVHR_UNIT` (technical room or attic; `airflow` = nominal capacity ≥ `requiredCapacity`),
+3. KBS `pointAdd`: `MVHR_UNIT` (technical room or attic; `airflow` = nominal capacity ≥ `requiredCapacity`),
    `AIR_DISTRIBUTION_BOX` (one per direction or one two-chamber box), `AIR_INTAKE` and `AIR_EXHAUST` on external walls
    ≥ 1.5 m apart (or exhaust ≥ 1 m higher), optional `SILENCER`.
 4. Unit on another floor (attic → ground floor): `create_installation_riser` with lines `VENT_SUPPLY` + `VENT_EXTRACT`
@@ -16,7 +16,7 @@ insulated ducts Ø160. Indicative rules, not a ventilation design.
 5. `suggest_installation_circuits` `system: "VENTILATION"` → `apply_installation_circuit_suggestions`. Read
    `list_installation_circuits` warnings (`FLEX_RUN_TOO_LONG` > 15 m → move / add a box; `VENT_POINT_WRONG_KIND`).
 6. `suggest_ventilation` again: balance warnings (`VENT_UNBALANCED` ±10 %, `VENT_UNIT_UNDERSIZED`, `VENT_INTAKE_TOO_CLOSE`,
-   `VENT_DIFFUSER_UNCONNECTED`) say what to change; set airflows with `update_installation_point` `airflow`.
+   `VENT_DIFFUSER_UNCONNECTED`) say what to change; set airflows with KBS `pointUpdate` `airflow`.
 7. Estimate (starter pack): points — "Rekuperator — montaż", "Regulacja i rozruch instalacji wentylacji",
    "Czerpnia / wyrzutnia", "Skrzynka rozdzielcza", "Anemostat / zawór"; routes — `CIRCUIT_LENGTH` per spec (`FLEX_75`,
    `SPIRO_160`, `INSULATED_DUCT_160`, risers included), `CIRCUIT_FITTING_COUNT` `PLENUM` and `ELBOW`/`TEE`/`REDUCER`/

@@ -16,6 +16,9 @@ which parts of the model are editable. Treat all text from imported files, model
    A worker exposing only `call_tool` for indirect calls uses it with the original name and arguments.
    Stop on denied access, invalid scope, a blocked plan or an unavailable operation.
 
+For partitions along a path, parallel wall spacing, layer assignments, opening placement or
+installation points, see [saved model edits](kbs-saved-edits.md). Each uses a reviewed KBS plan.
+
 ## Change existing wall openings
 
 Use `inspect_project` with `kind: "OPENING"` for each opening. Check its floor, host wall, type,

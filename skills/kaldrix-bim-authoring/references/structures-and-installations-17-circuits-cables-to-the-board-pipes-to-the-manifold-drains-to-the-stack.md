@@ -4,7 +4,7 @@ Points are outlets; circuits are routes between them and their source. The backe
 faces, through doors, vertical drops at every point; drains fall 2% toward the stack); the estimate measures metres
 per cable / pipe kind, protection devices and fittings.
 
-1. Source points on the floor (add via `add_installation_points`): `DISTRIBUTION_BOARD` (electrical), `WATER_MANIFOLD`
+1. Source points on the floor (add via KBS `pointAdd`): `DISTRIBUTION_BOARD` (electrical), `WATER_MANIFOLD`
    / `WATER_RISER` / `WATER_METER` (water), `DRAIN_STACK` (drainage), `HEAT_SOURCE` / `UFH_MANIFOLD` (heating),
    `GAS_METER` (gas).
 2. `suggest_installation_circuits` (read-only, optional `system`) groups free points per Polish practice: lighting

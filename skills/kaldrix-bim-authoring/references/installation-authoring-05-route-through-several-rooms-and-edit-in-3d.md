@@ -12,11 +12,11 @@ Real junction: read the physical layout, send nodeEdit.ADD with segmentIndex and
 
 - MOVE (nodeId/position) moves a shared junction and every incident endpoint.
 - CONNECT (nodeId/targetPointId) attaches an endpoint; add its ID to addPointIds in the same update if not yet a member.
-- `add_installation_points` with circuitId/nodeId creates a compatible endpoint and connects it atomically.
+- KBS `pointAdd` with `circuit` and `node` creates a compatible endpoint and connects it atomically.
 - EDIT_EDGE replaces the full intermediate bend list; linked fixtures do not move.
 - REMOVE requires canRemove=true; reconnect a branching junction first.
 - DRAIN uses the same nodeEdit operations; backend fits free heights and keeps fixture heights. Legacy waypoints3D are rejected. An impossible slope rejects the edit atomically.
-- `update_installation_point` moves one fixture; routes follow. Riser-owned points move via `update_installation_riser`.
+- KBS `pointUpdate` moves a fixture; routes follow. Riser-owned points move via `update_installation_riser`.
 - `update_installation_circuit` with translation `{x:-0.30,y:0.10,z:0}` moves all member points and the manual route, source fixed. Exclusive intent: no other edits in that call. Shared member points or invalid placement reject the whole move.
 - clearRouteOverrides=true restores automatic routing and discards manual controls/network; inspect the result.
 - Flexible ventilation `FLEX_RUN_TOO_LONG` measures the full physical path source → each endpoint across all

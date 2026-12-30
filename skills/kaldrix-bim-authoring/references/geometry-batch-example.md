@@ -25,7 +25,7 @@ Read the current tool schema for each entry. Example arguments:
 }
 ```
 
-`operationsJson` is no longer accepted; unknown fields are rejected. Raw installation routes, room dimensions and appearance changes are not batch operations: use the individual `update_installation_point` and `update_structural_member` for those elements.
+`operationsJson` is no longer accepted; unknown fields are rejected. Keep raw installation routes, room dimensions and appearance changes out of this batch. Use a reviewed KBS `pointUpdate` for fixture changes. For a structural member use `update_structural_member`.
 
 Removals accept only WALL, SLAB, INSTALLATION_POINT, STRUCTURAL_MEMBER, FRAMING_SYSTEM and INSTALLATION_CIRCUIT. Each entry takes `elementType` and `elementId`. Inspect the dependencies and obtain approval for the complete effect. Require `projects.write`, `projects.delete` and `confirm=true`.
 

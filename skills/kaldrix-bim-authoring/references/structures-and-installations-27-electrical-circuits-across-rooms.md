@@ -75,7 +75,7 @@ Control branching without converting to plain lines:
    endpoint's incoming edge, not a second supply. CONNECT selects an unlinked junction node, not a socket or source node.
 4. A target outside the circuit must be eligible: attach with `addPointIds`, reread layout/version, then preview
    CONNECT (node preview accepts only nodeEdit, so it cannot preview an unattached target with addPointIds; saving
-   both in one update works when no preview is needed). Or `add_installation_points` with `circuitId` and `nodeId`
+   both in one update works when no preview is needed). Or KBS `pointAdd` with `circuit` and `node`
    places a new endpoint and connects its branch atomically.
 5. `MOVE` the shared junction, or `EDIT_EDGE` with the complete 3D `controls` list to shape one edge through rooms.
    Empty controls make the edge straight (no automatic wall routing). Preview first and inspect warnings. Editing only
