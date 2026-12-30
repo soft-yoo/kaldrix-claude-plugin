@@ -5,10 +5,9 @@ description: Use when the user wants to find a Kaldrix construction project, rev
 
 # Review a Kaldrix project
 
-Use the connected Kaldrix MCP server and its actual tool schemas. The steps below use the default workspace
-catalog. On the optional KBS profile use only the permitted inspection described below. Never switch profiles
-to bypass a restriction. The authenticated connection selects the company and permitted operations: never ask for
-tenantId, invent IDs or suggest bypassing missing permissions.
+Use the connected Kaldrix MCP server and its actual tool schemas. The authenticated connection selects the company
+and permitted operations. Never ask for tenantId, invent IDs or suggest bypassing missing permissions.
+For other tools, fetch the exact schema with `search_tools` in this session. Call direct tools by name. For `direct:false`, follow `invokeWith` with `name` and `arguments`. See [discovery](../kaldrix-construction-workflow/references/startup-and-discovery.md).
 
 1. Resolve the project with `get_projects`, sending the user's name query (`exactName=true` for an exact name). Keep
    pages small; follow the cursor only when needed. Several matches need a user choice; none need clarification, never

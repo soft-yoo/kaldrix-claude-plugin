@@ -7,11 +7,9 @@ In Kaldrix project chat, a message starting with `kbs 1` followed on the next li
 `change` or `rule` can use a compact tool list. When all five KBS tools are available, the worker
 keeps those tools and the granted helpers for the guide, floor details, estimate comparison,
 scene placement and optional Bonsai preview. Use a separate plain-language request for other work.
-External MCP clients use `/mcp` by default. For KBS-only work an external client can opt in to
-`/mcp/profiles/kbs` instead. Use `tools/list` there. It exposes only `inspect_project`,
-`search_operations`, `describe_operation`, `preview_operation` and `execute_operation`, or fewer
-depending on access. There is no `list_tool_profiles`, `describe_kaldrix_mcp` or other tool.
-This profile is separate from the compact list in project chat. Check access before acting.
+External clients use `/mcp`. The permitted KBS tools are available directly in the initial `tools/list`.
+For specialist tasks outside KBS, follow [tool discovery](../../kaldrix-construction-workflow/references/startup-and-discovery.md).
+A missing command or failed preview never authorizes a different write.
 
 1. Use `inspect_project` with `projects.read`. Pin `project.modelVersion` as `expectedModelVersion`.
    Inspect by `kind` and `elementId` together, including IDs beyond the 25 buildings, floors or free lines

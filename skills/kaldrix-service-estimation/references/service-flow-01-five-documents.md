@@ -20,7 +20,7 @@
 
 Mongo collection names remain unchanged for storage compatibility.
 
-If MCP resources are unavailable, call `describe_kaldrix_mcp` with a `resourceUri` from its input schema,
+If MCP resources are unavailable, look up `describe_kaldrix_mcp` by exact name with `search_tools`, then use a `resourceUri` from its input schema,
 e.g. `kaldrix://estimation/quantity-rules`, `kaldrix://estimation/catalog-categories` or
 `kaldrix://estimation/markup-rules`; it returns the registered reference as text. Do not guess quantity-rule
 or enum values from translated UI labels.

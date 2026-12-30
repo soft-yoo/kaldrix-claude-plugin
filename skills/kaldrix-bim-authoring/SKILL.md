@@ -8,6 +8,7 @@ description: Use for detailed Kaldrix BIM model authoring, floor geometry, build
 The connected MCP server owns current schemas, identities, permissions, available operations, geometry, routing and
 quantities. This skill explains the workflow; it never grants access or replaces backend rules. Read
 [plan and module access](references/plan-and-module-access.md) before choosing specialist tools.
+For other tools, fetch the exact schema with `search_tools` in this session. Call direct tools by name. For `direct:false`, follow `invokeWith` with `name` and `arguments`. See [discovery](../kaldrix-construction-workflow/references/startup-and-discovery.md).
 
 ## Reviewed building scripts
 
