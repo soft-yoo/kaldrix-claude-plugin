@@ -12,7 +12,7 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - Preview [KBS `resize`](review-building-script.md#resizing-a-building) for building dimensions.
 - Supply the building ID. `set_floor_outline` changes one storey's footprint.
   See [heights](geometry-guide.md#floor-and-room-heights) for `create_building_floor`, `update_floor`
-  and `label_room` AUTO/own ceiling. Use [KBS `attic`](review-building-script.md#building-shell-changes) for knee walls and `update_roof` for specialist roof edits.
+  and `label_room` AUTO/own ceiling. Use [KBS `attic`](review-building-script.md#building-shell-changes) for knee walls and [`roofEdit`](kbs-saved-edits.md#edit-a-roof-on-a-saved-building) for roof geometry.
 - After `set_building_outline` or `move_building` read `get_project_detail` (source of `buildingId`). Project parts:
   `get_project_part_catalog` + `get_project_detail` `activeParts` + `set_project_parts`.
 
@@ -29,10 +29,10 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
   For INSTALLATION_POINT and INSTALLATION_CIRCUIT use [KBS removal plans](kbs-changes.md).
   For STRUCTURAL_MEMBER use `remove_structural_members` and for FRAMING_SYSTEM use `remove_framing_system`.
 - `add_balcony`: slab, railing and balcony door on an external wall in one write.
-- Prefer KBS `roof` and `chimney` where supported. For a custom roof use `create_roof`. For individual
+- Prefer KBS `roof` and `chimney` where supported. For individual
   roof windows, chimney holes or stairwells use `add_slab_opening`; their ids for
   `update_slab_opening` / `remove_slab_openings` from `list_elements` kind SLAB_OPENING. A roof slab
-  goes only with its roof via `remove_roof`.
+  goes only with its roof via `roofEdit` action REMOVE.
 - Use KBS `takeoff` for one or more distinct shared floor or ceiling settings. Geometry stays fixed.
 - Opening styles and ranges per type: `get_opening_catalog` for placement and edits. For saved wall openings use KBS
   `opening update` or `opening remove` with opening, floor and wall IDs. Use a separate `lintel` plan for lintels.
@@ -45,7 +45,8 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - `validate_floor_geometry` after geometry changes; finish with `validate_project_geometry`.
 - Use the action's `nextTools` and copy all `toolArguments` unchanged. For `execute_geometry_action` include
   `kind` and `actionId`. For plain tools include the returned target IDs and flags. Send the action's
-  `modelVersion` as `expectedModelVersion`.
+  `modelVersion` as `expectedModelVersion`. For `REMOVE_ROOF` or `FIT_ROOF_TO_WALL_PLATES` use
+  [the returned KBS preview](kbs-saved-edits.md#review-each-affected-roof) with `projectId`.
 
 ## Structures and framing
 
@@ -56,7 +57,7 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 - Never delete and recreate an estimated plasterboard ceiling to bypass the estimate conversion check; show
   `suggestion.reason` and warnings.
 - Ids: `systemId`, `memberIds` from `list_structures` (or `create_framing_system`); `spaceId` from `get_floor_detail`;
-  `roofAssemblyId` from `create_roof` or `list_structures`. Kind defaults: `kaldrix://projects/framing-system-kinds`;
+  `roofAssemblyId` from `list_structures`. Kind defaults: `kaldrix://projects/framing-system-kinds`;
   roof recipes: `kaldrix://projects/roof-construction-recipes`; member roles:
   `kaldrix://projects/structural-member-roles`.
 - Single members: `add_structural_members`; beam on two walls: `add_beam_between_walls`; post under a beam:

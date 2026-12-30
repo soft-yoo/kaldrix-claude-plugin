@@ -28,7 +28,9 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
 - `projects.write` + `projects.delete` + confirmation, also on a first save: `set_floor_outline`, `label_room`,
   `update_framing_member`, `transform_structural_members`,
   `set_floor_plan_underlay`. The same scopes and confirmation: `create_building_floor` (an upper floor can move and
-  rebuild an existing roof) and `fit_roof_to_wall_plates`.
+  rebuild an existing roof).
+- For roof geometry on saved floors use [KBS `roofEdit`](references/kbs-saved-edits.md#edit-a-roof-on-a-saved-building).
+  CREATE needs `projects.read` and `projects.write`. UPDATE, FIT and REMOVE also need `projects.delete`.
 - For polyline walls, spacing, layers, opening placement, foundations and installation points, read
   [saved model edits](references/kbs-saved-edits.md). KBS `buildUp`, `pointUpdate`, `foundationOutline` and `foundationWallRemove` need `projects.delete`
   in addition to `projects.read` and `projects.write`.
@@ -41,10 +43,11 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
 - Use `apply_geometry_batch` for wall changes, standalone slabs and wall or slab removal.
   Labels and removals require `projects.delete` and confirmation, wall/slab updates require
   confirmation and add-only batches need write access ([batch example](references/geometry-batch-example.md)).
-- Geometry validation returns `availableActions[].nextTools` with the tool that executes each action and
-  `toolArguments` with its arguments: `kind` and `actionId` for `execute_geometry_action`, or target IDs for a plain removal or
-  roof-fit tool. Send the action's `modelVersion` as `expectedModelVersion`; every such repair needs `projects.delete`
-  and user confirmation. Only use a repair offered for this floor and version.
+- Use only repairs offered in `availableActions[]` for this floor and version. Follow `nextTools` and `toolArguments`.
+  For `execute_geometry_action` keep the exact `kind` and `actionId`. For `REMOVE_ROOF` and `FIT_ROOF_TO_WALL_PLATES`
+  send the returned `source` and `expectedModelVersion` with `projectId` to `preview_operation`.
+  Review [affected elements](references/kbs-saved-edits.md#review-each-affected-roof) and obtain explicit
+  approval for the READY preview before `execute_operation`. These repairs require `projects.delete`.
 
 ## Choose the reference
 

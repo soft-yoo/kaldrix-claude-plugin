@@ -10,7 +10,7 @@ for the specialist tools below when a task falls outside KBS.
 
 - Create floors with `create_building_floor` (`confirm=true`, `projects.write` + `projects.delete`: an upper storey can move and rebuild an existing roof) and the height rules below.
 - For a saved floor, draw each shared partition once with KBS `wallPath`. Inspect the derived rooms before using `label_room` for room functions.
-- Call `create_roof` on the highest building floor. Its footprint is the effective floor outline; room divisions do not define it. Roof heights are floor-local.
+- For a saved floor use [KBS `roofEdit`](kbs-saved-edits.md#edit-a-roof-on-a-saved-building) with CREATE. Its footprint is the effective floor outline; room divisions do not define it. Roof heights are floor-local.
 - Configure the existing shared floor and ceiling surfaces; never create a slab per room.
 - Finish with `validate_project_geometry`; `render_floor_svg` when useful.
 

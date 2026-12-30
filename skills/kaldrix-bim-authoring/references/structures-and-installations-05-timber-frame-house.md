@@ -16,7 +16,7 @@
    outline that system, elsewhere the timber floor assumed from the slab build-up (template section and spacing,
    `assumedFramingSystemIds` in `get_slab_frame`; INFO `SLAB_FRAME_JOISTS_IN_FRAMING_SYSTEM`). To change section,
    spacing or direction of all joists of a slab: `create_framing_system` `TIMBER_FLOOR_JOISTS` for the whole floor (no spaceId/outline).
-7. Roof: check `list_structures` first (an attic may already have its default roof); else `create_roof` →
+7. Roof: check `list_structures` first (an attic may already have its default roof); otherwise review and save a KBS `roofEdit` with CREATE, then use
    `preview_framing_system` `kind: "ROOF_RAFTERS"`. Backend picks section and spacing from span and covering — read
    them, never assume a fixed rafter section. Counter battens and battens are on by default. Send the reviewed
    preview version to `create_framing_system`, then describe it with `get_framing_drawing`.

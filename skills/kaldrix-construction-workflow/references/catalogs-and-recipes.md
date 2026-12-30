@@ -4,7 +4,7 @@ Kaldrix BIM-lite element kinds (`ElementType`): floors, spaces, walls, openings,
 points, circuits and risers, structural members, framing systems, build-ups, construction systems (footings, ring
 beams, lintels, stairs, chimney…) and measurements. `list_elements` / `get_element` read any kind; `get_floor_detail`
 lists a floor's rooms, walls, slabs and measurements. There is no Revit-style family/type registry. A roof is modeled
-from the top storey outline (`create_roof`).
+from a storey outline (KBS `roofEdit` with CREATE).
 
 Two independent switches limit changes: company modules (INSTALLATIONS, STRUCTURES, ESTIMATES…) return
 `MODULE_DISABLED` when off; project parts (`activeParts` in `get_project_detail`) are chosen per project, and changing

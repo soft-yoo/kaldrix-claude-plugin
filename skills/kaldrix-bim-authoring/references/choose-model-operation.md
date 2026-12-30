@@ -42,6 +42,9 @@ For a suggested validation repair use the returned `nextTools` and `toolArgument
 
 ## Edit the existing roof
 
+For geometry, removal or wall-plate alignment use [`roofEdit`](kbs-saved-edits.md#edit-a-roof-on-a-saved-building).
+For covering and accessories only, use the separate plan below.
+
 Inspect with `kind: "FLOOR"` and the floor UUID as `elementId`. Match one `roofOptions` entry by
 `roofId`. Check `roofCount` before assuming the list is complete. Keep the outline and framing intact.
 Use the inspected building, floor, roof and version in place of every example value below.

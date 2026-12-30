@@ -10,10 +10,10 @@ project → building → outline → floors → partitions → room labels. Step
 - For a custom rectangular model, create an empty project and keep `created.buildingId`. Use the
   [reviewed KBS workflow](review-building-script.md) for supported outlines, floors, partitions, labels
   and openings. Draw each partition once. Rooms are derived. Each opening belongs to one wall.
-- For a saved building, prefer KBS `roof default` for the default roof. For specialist geometry use
-  `create_roof` on the highest building floor. Set `roofType` and, for a pitched
-  roof, at most one of `pitchDegrees` (simplest), `ridgeHeight` or `ridgeElevation` override it. Its footprint is the
-  effective floor outline; room divisions do not define it. Roof heights are floor-local.
+- For a saved building use KBS `roof default` for the default roof. For custom geometry use
+  [`roofEdit`](kbs-saved-edits.md#edit-a-roof-on-a-saved-building) with CREATE. Set `kind` and, for a pitched
+  roof, at most one of `pitch`, `ridgeHeight` or `ridgeElevation`. The effective floor outline determines
+  the footprint. Heights are floor-local.
 - Configure the existing shared floor and ceiling surfaces; `buildUps` are layered definitions for walls and slabs,
   not buildings or floors. Finish with `validate_project_geometry`.
 

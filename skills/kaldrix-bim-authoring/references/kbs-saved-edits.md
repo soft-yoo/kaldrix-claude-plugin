@@ -8,7 +8,7 @@ from the project. Use literal measurements. Use one command kind for walls, open
 
 For a verified site use `change site "siteFloorUUID" version 7` instead of the building header.
 Every target must belong to that site. Repeat its UUID after `on` when present.
-`openingIntent` and foundation steps require a building. Leave IFC references read-only.
+`openingIntent`, `roofEdit` and foundation steps require a building. Leave IFC references read-only.
 
 ## Draw one wall path
 
@@ -134,3 +134,82 @@ change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 9 {
     foundationSection raftThickness 30cm automatic "RAFT_REINFORCEMENT_RATIO"
 }
 ```
+
+## Edit a roof on a saved building
+
+Use `inspect_project` with FLOOR and the current version. Read `project.selected.roofOptions[]`.
+Match `roofId`, `scopeType`, `recipe` and `secondPitchDegrees`. Check `framingSystemIds` against
+`framingSystemCount` for FIT. A storey can already have a roof after an attic change.
+Check [sketch bindings](kbs-changes.md#changing-a-roof) before editing a saved sketch.
+Keep `roofCovering` and `roofAccessories` in a separate plan when only those settings change.
+
+Check `describe_operation` for `roofEdit`. Use one step per floor, up to 16 different floors of one building
+at the same version, and no other commands or bindings. Each step needs the floor UUID after `on`.
+All actions need `projects.read` and `projects.write`. UPDATE, REMOVE and FIT also need `projects.delete`.
+
+### Create from the floor outline
+
+Use `action CREATE` without a roof ID. Omit shape fields to request the default. For a pitched roof,
+provide at most one of `pitch` in degrees, `ridgeHeight` above the base or floor-local `ridgeElevation`.
+Use `baseElevation` for a floor-local base. Supply units and keep the field order from the catalog.
+
+```kbs
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
+    roofEdit on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" action CREATE kind GABLE pitch 35deg secondPitch 42deg ridgeDirection X eavesOverhang 45cm
+}
+```
+
+### Update an outline-based roof
+
+Use `action UPDATE` and the inspected assembly UUID after `roof`. Omit unrelated settings.
+For an asymmetric GABLE, setting `pitch`, `ridgeElevation` or `ridgeHeight` alone restores symmetry.
+Include `secondPitch` with its verified angle to preserve asymmetry. This example changes the first
+pitch and eaves while retaining a verified 42-degree second pitch.
+
+```kbs
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 8 {
+    roofEdit on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" action UPDATE roof "474a636a-a421-4d70-ab3e-a59560230606" pitch 38deg secondPitch 42deg eavesOverhang 55cm
+}
+```
+
+### Fit the roof to its wall plates
+
+Use `action FIT` with the inspected `ROOF_RAFTERS` framing system UUID after `system`.
+Check that the framing system belongs to this roof and STRUCTURES is available. Omit all shape fields.
+`KBS_ROOF_FIT_UNCHANGED` means the plates are already aligned. No save is needed.
+
+```kbs
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 9 {
+    roofEdit on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" action FIT system "47820272-f245-4860-9e45-37ea5207a106"
+}
+```
+
+### Remove the entire assembly
+
+Use `action REMOVE` only for explicit removal of the selected roof. Never delete and recreate
+a roof to work around a rejected edit. Use the assembly UUID and omit all shape fields.
+
+```kbs
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 10 {
+    roofEdit on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" action REMOVE roof "474a636a-a421-4d70-ab3e-a59560230606"
+}
+```
+
+### Review each affected roof
+
+For a validation action `REMOVE_ROOF` or `FIT_ROOF_TO_WALL_PLATES` that offers `preview_operation`,
+use its `toolArguments` directly. Verify the target and version, then send the unchanged `source`
+and `expectedModelVersion` with the same `projectId` to `preview_operation`. Never reconstruct the
+suggestion from its label.
+
+For every `roofEdit`, inspect `plan.roofEdits` before approval. Match each floor and roof, compare
+kind, areas in m² and face IDs, and explain `removedOpeningIds`, `removedWallIds` and
+`removedFramingIds`. Review `KBS_ROOF_SYMMETRY_RESTORED` and any other warnings. Check affected
+estimate links. If any removal was unintended, stop. Retain the reviewed IDs before saving. The
+SAVED receipt confirms the new version without repeating the full list of changes.
+For a requested save, obtain approval for the exact READY preview, use `execute_operation` once,
+then verify the saved version, roof and framing. A validation suggestion is not approval.

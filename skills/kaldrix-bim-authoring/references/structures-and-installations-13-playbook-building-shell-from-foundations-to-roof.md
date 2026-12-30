@@ -37,12 +37,12 @@ removed by the backend from building technology and geometry — never create th
    A later knee wall change can rebuild a roof created from the outline. Stop on
    `ROOF_SPACE_ROOF_EXISTS` for a hand-drawn roof. You can group `attic`, `groundFloor` and
    `lintel` in one versioned change. Review the full preview before asking for approval.
-6. Use KBS `roof` for supported roofs and `create_roof` for custom geometry. A lower floor may get
-   its own roof over the part not covered by a higher storey.
+6. Use KBS `roof` for new builds. For a saved floor, check for an existing roof before proposing
+   [`roofEdit`](kbs-saved-edits.md#edit-a-roof-on-a-saved-building). A lower floor may have a roof over its exposed part.
 7. Prefer KBS `rafters` for a supported system. For specialist framing use `preview_framing_system`
    → `create_framing_system` with `ROOF_RAFTERS`. Warning
-   `framing.warning.roofSupportHeights` → `fit_roof_to_wall_plates` (rebuilds the roof onto the wall crown;
-   `projects.write`, `projects.delete` and user-approved `confirm=true`).
+   `framing.warning.roofSupportHeights` may suggest `FIT_ROOF_TO_WALL_PLATES`. Review the
+   [returned KBS plan](kbs-saved-edits.md#review-each-affected-roof) and obtain approval before saving.
 8. `validate_project_geometry` — `CONSTRUCTION_*` warnings (e.g. `CONSTRUCTION_STOREYS_WITHOUT_STAIRS`).
 9. Estimate: `install_construction_starter_pack`, services with a part role (`CONSTRUCTION_*` rules), then
    `review_estimate_against_model` → `uncoveredShellSystems` = shell systems without a position.

@@ -3,21 +3,21 @@
 Detailed framing previews and authoring, including ROOF_RAFTERS, require STRUCTURES. Basic roof geometry and takeoff
 stay available with project access; saved framing reads retain existing model data ([plan and module access](plan-and-module-access.md)).
 
-Prefer [KBS](review-building-script.md) for supported roofs and rafter systems. For custom
-settings such as asymmetric pitch or manual framing, use the specialist tools below.
+Prefer [KBS](review-building-script.md) for supported roofs and rafter systems.
+For manual framing, use the specialist tools below.
 
-1. Read the project, keep its `modelVersion`; set the building outline and create storeys first. `create_roof` on the
-   highest building storey with the reviewed version and an idempotency key: `FLAT`, `SHED`, `GABLE`, `HIP`,
-   `HALF_HIP` or `MANSARD`; the effective storey outline is the footprint (rooms do not define the roof).
-   - Rectangular outline only: `HALF_HIP` takes `halfHipDepth` (omit for default); `GABLE` takes `secondPitchDegrees`
-     for an asymmetric roof (`pitchDegrees` alone in `update_roof` makes it symmetric again).
-   - `MANSARD`: `mansardLowerPitchDegrees` (45-80, default 60), `mansardBreakHeight` (break above the wall line,
-     default 2.2 m); `pitchDegrees` is the gentler upper pitch. Eaves overhang may drop at most 0.5 m (0.28 m at 60°;
-     default follows the lower pitch). No rafters generated (warning); framing counts only counter battens, battens
-     and fascia boards.
+1. Inspect the saved storey and its roofs at the current `modelVersion`.
+   Use [`roofEdit`](kbs-saved-edits.md#edit-a-roof-on-a-saved-building) with CREATE for a new roof
+   from the effective storey outline or UPDATE for an existing outline-based assembly.
+   Choose `FLAT`, `SHED`, `GABLE`, `HIP`, `HALF_HIP` or `MANSARD`.
+   - On rectangular outlines use `halfHipDepth` for `HALF_HIP` or `secondPitch` for an asymmetric `GABLE`.
+     Changing `pitch`, `ridgeHeight` or `ridgeElevation` alone restores symmetry. Include the verified second angle to keep it.
+   - For `MANSARD` use `mansardLowerPitch` (45deg to 80deg, default 60deg), `mansardBreakHeight`
+     (break above the wall line, default 2.2m) and `pitch` for the upper slope. Check the eaves drop,
+     framing and support warnings before relying on any quantity.
    - `FLAT` may take `parapetHeight` (0.3-1.5 m above the roof top; 0 removes it): outer walls rise above the roof,
      slab between them, eaves overhang must be 0. Other kinds refuse it (`BIM_ROOF_PARAPET_*`). A raised wall keeps
-     its height (`BIM_ROOF_PARAPET_WALL_LOCKED`): change `parapetHeight` with `update_roof`.
+     its height (`BIM_ROOF_PARAPET_WALL_LOCKED`): change `parapetHeight` with `roofEdit` action UPDATE.
    - Keep `roofAssemblyId` (`list_structures` lists roof assemblies too). Never remove a wall created/adjusted by a
      roof on its own, even with the ROOF part disabled: `BIM_ROOF_WALL_MANAGED_BY_ASSEMBLY` requires removing the whole roof first.
 2. `preview_framing_system` `kind = ROOF_RAFTERS` (+ `roofAssemblyId` when the floor has several roofs). Read current

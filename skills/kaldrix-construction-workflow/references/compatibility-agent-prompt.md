@@ -70,7 +70,7 @@ proposal into separate writes. Choose the relevant steps below. Use specialist t
 5. From `get_floor_detail` read wall `axis` points and `envelopeEdgeIndex` (0 is valid). For a polyline use KBS `wallPath` with axes entirely within the outline and connected to existing axes. Use `label_room` for a room function.
 6. For quantities on the shared floor or ceiling, use KBS `takeoff` as a separate reviewed proposal.
 7. Use KBS `openingIntent` for groups or cut-outs on physical walls. Keep each command kind in its own reviewed plan, including `wallDistance` for parallel wall spacing, `buildUp` for layers and `pointAdd` or `pointUpdate` for installation points.
-8. Use `create_roof` for custom requirements on the building's highest floor.
+8. For saved roof geometry, use KBS `roofEdit` with CREATE, UPDATE, FIT or REMOVE. Review `plan.roofEdits` for lost openings, framing and walls before requesting approval.
 9. Use `plan_floor_installations` with INSTALLATION_DESIGN at the reviewed floor version for the requested trades. Follow SOURCE → POINTS → CONNECT. Use INSTALLATIONS for points or room presets. Preview `suggest_installation_circuits` before `apply_installation_circuit_suggestions`, or `create_installation_circuit` for a deliberate manual route. Re-read the plan after saving.
 10. `validate_project_geometry` for the project; `render_floor_svg` per floor.
 

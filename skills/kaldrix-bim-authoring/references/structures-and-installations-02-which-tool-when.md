@@ -13,7 +13,7 @@
 | timber-frame walls (studs, plates, headers) | wall build-up: `create_build_up_from_template` + KBS `buildUp`, read `get_wall_frame` | `add_structural_members` stud by stud |
 | timber floor / ceiling joists | slab build-up + `get_slab_frame` **or** framing system `TIMBER_FLOOR_JOISTS` — one of them | both on the same spot |
 | suspended GK / batten ceiling | framing system `CEILING_GK_SINGLE` / `CEILING_GK_DOUBLE` / `CEILING_TIMBER` | |
-| roof framing with battens | framing system `ROOF_RAFTERS` on a roof from `create_roof` | rafters one by one |
+| roof framing with battens | framing system `ROOF_RAFTERS` on a roof from the reviewed KBS plan | rafters one by one |
 | gazebo, carport, cabin skeleton of posts and girts | framing system `TIMBER_POST_FRAME` | `add_post_under_member` per post |
 | beam resting on two walls | `add_beam_between_walls` | `add_structural_members` with hand-computed ends |
 | post under an existing beam | `add_post_under_member` | |

@@ -78,21 +78,25 @@ of a lower one. Stop on `BIM_ROOF_DEFAULT_UNAVAILABLE`.
 Check the live `roof` description for `roof default on "floorUUID"`. Use the inspected floor UUID
 in quotes as the only argument. Send this as the sole step of `change building`, without pitch,
 ridge, eaves or parapet. Review the resolved roof before seeking approval. For explicit settings
-use `roof create`. Never replace an existing roof with defaults.
+use [`roofEdit` with CREATE](kbs-saved-edits.md#edit-a-roof-on-a-saved-building). Never replace an existing roof with defaults.
 
 For “Zmień kąt dachu na 35° i wysuń okap do 55 cm”, resolve the project and storey. Inspect the
-chosen `FLOOR` at the pinned version and check the `roof` syntax. A missing draft cannot prove absence.
+chosen `FLOOR` at the pinned version and read its roof assembly and sketch links. A missing draft cannot prove absence.
+
+- For an outline-based roof outside a saved sketch, use [`roofEdit` with UPDATE](kbs-saved-edits.md#update-an-outline-based-roof).
+  Set `pitch 35deg` and `eavesOverhang 55cm`. Include the inspected `secondPitch` to keep an asymmetric
+  GABLE. If the second pitch is unknown, stop. Review `plan.roofEdits` and identify all removals.
 
 - For “Zwiększ okap do 55 cm”, match roof and floor in `sketch.targets`, then step and `eaves` in
   `sketch.usages`. For an editable binding send `sketchBuildingId`, the actual `parameter` and
   `value: "55cm"` without `source`. Use the same procedure for a parapet.
-- For pitch, ridge or combined changes copy the full `project.selected.roofReplacementSource` into
+- For a saved sketch with pitch, ridge or combined changes copy the full `project.selected.roofReplacementSource` into
   `source`. Keep its single `roof replace` command, IDs and all unrequested values. Here set `pitch`
   to `35deg` and `eaves` to `55cm`. Stop if no lossless draft is available.
 - Bound eaves and parapet changes require explicit lengths on editable single-use bindings.
   Shared, derived or invalid bindings and bound fields set to `auto` can return
   `KBS_SKETCH_ADJUST_REQUIRED`. Stop and explain. Never split writes or reset to defaults.
-- Compare kind, pitch, ridge, eaves, covering area and signed area difference in m² from
+- For `roof replace` compare kind, pitch, ridge, eaves, covering area and signed area difference in m² from
   `plan.roofChange`. Omit unknown measurements. Equal areas can hide a ridge change.
 
 ## Changing facade boards on one wall

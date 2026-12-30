@@ -19,6 +19,6 @@ Use only the relevant steps below. Do not repeat work already saved through KBS.
 6. Use KBS `wallPath` for a polyline or another wall type. Set the gap between parallel walls with `wallDistance`. Keep every segment within the floor outline.
 7. Inspect generated rooms. Use `label_room` for functions or a separate ceiling height.
 8. Use KBS `openingIntent` for cut-outs or placement by room or style. For existing wall openings use a reviewed KBS plan with `opening update` or `opening remove`.
-9. Use `create_roof` for custom geometry on the highest floor. For the default on a saved building, prefer KBS `roof default` when available.
+9. For custom geometry on a saved floor use [KBS `roofEdit`](../../kaldrix-bim-authoring/references/kbs-saved-edits.md#edit-a-roof-on-a-saved-building) with CREATE. For the default on a saved building, prefer KBS `roof default` when available.
 
 No independent room polygons or duplicate shared walls. For proportional building resizing use [KBS `resize`](../../kaldrix-bim-authoring/references/review-building-script.md#resizing-a-building). Send the reviewed `modelVersion` as `expectedModelVersion` to physical writes; re-read after intervening edits.
