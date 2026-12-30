@@ -9,6 +9,13 @@ The connected MCP server owns current schemas, identities, permissions, availabl
 quantities. This skill explains the workflow; it never grants access or replaces backend rules. Read
 [plan and module access](references/plan-and-module-access.md) before choosing specialist tools.
 
+## Reviewed building scripts
+
+Prefer the [reviewed KBS workflow](references/review-building-script.md) whenever the live catalog supports the task.
+For a rectangular house, preview the outline, storeys, straight partitions, room labels and openings together.
+For edits, distinguish a new step from an adjustment to a saved sketch. Read [worked examples](references/kbs-forms.md).
+Inspect first. Show the exact preview and request approval before saving. Keep specialist tools for cases outside KBS.
+
 ## Confirmation and scopes
 
 Review changes with the user before setting `confirm=true`. Ask before `approve_project_design` locks model editing or `reopen_project_design` re-enables it. Neither takes a `confirm` argument.
@@ -25,7 +32,7 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
 - Batches: labels need `projects.delete` and confirmation, wall/slab updates confirmation, add-only batches only
   write access ([batch example](references/geometry-batch-example.md)).
 - Geometry validation returns `availableActions[].nextTools` with the tool that executes each action and
-  `toolArguments` with its arguments: `actionId` for an `execute_*_action` tool, or target IDs for a plain removal or
+  `toolArguments` with its arguments: `actionId` and any required selector for an `execute_*_action` tool, or target IDs for a plain removal or
   roof-fit tool. Send the action's `modelVersion` as `expectedModelVersion`; every such repair needs `projects.delete`
   and user confirmation. There is no generic action executor.
 
@@ -51,7 +58,7 @@ so read the matching fragment, not the whole collection.
 
 ## Rules
 
-- Canonical sequence: project → building → outline → floors → partitions → room labels.
+- Resolve the project and building before planning geometry. Keep a single KBS proposal together.
 - Use IDs, `expectedModelVersion`, units and stable retry keys from actual tool contracts and reviewed state. A
   preview is not a saved operation.
 - Overwrites need the tool's explicit confirmation, even when reversible. Roof replacement and inputs that may remove

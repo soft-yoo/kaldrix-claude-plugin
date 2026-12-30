@@ -12,8 +12,8 @@ removed by the backend from building technology and geometry — never create th
    - Foundation wall: `update_construction_system` on STRIP_FOOTING with `params.footing.wallHeight` (from footing top;
      default up to level 0) and `wallMaterial` (CONCRETE_BLOCK default, EXPANDED_CLAY_BLOCK — block count in pcs plus
      mortar; MONOLITHIC_CONCRETE — concrete m³ plus two-sided formwork). Summary: `wallCourses`, `blockCount`.
-2. Outline, floors and partitions per `kaldrix://projects/house-building-workflow` (`set_building_outline`,
-   `create_building_floor`, openings with `add_openings_by_intent`).
+2. Prefer [KBS](review-building-script.md) for supported outlines, floors, partitions and openings.
+   Check whether the approved plan already contains the foundation or roof before adding either.
 3. `list_construction_systems` per floor — managed systems appear on their own; adjust with
    `update_construction_system` (`params`, per-wall `overrides`, `enabled=false`). Single lintel: `set_opening_lintel`.
 4. Stairs / chimney / railings: `preview_construction_system` → `create_construction_system` (keep `createOpenings`
@@ -33,8 +33,10 @@ removed by the backend from building technology and geometry — never create th
      opening is allowed). Flashing is counted once per chimney (part `CHIMNEY_FLASHING`), not per roof opening.
 5. Attic: `set_floor_roof_space` (USABLE / NON_USABLE, `kneeWallHeight`) **before** `create_roof`; changing it later
    rebuilds a roof created from the outline (a hand-drawn roof → `ROOF_SPACE_ROOF_EXISTS`).
-6. `create_roof` on the highest floor; a lower floor may get its own roof over the part not covered by a higher storey.
-7. Roof framing (`preview_framing_system` → `create_framing_system` `ROOF_RAFTERS`). Warning
+6. Use KBS `roof` for supported roofs and `create_roof` for custom geometry. A lower floor may get
+   its own roof over the part not covered by a higher storey.
+7. Prefer KBS `rafters` for a supported system. For specialist framing use `preview_framing_system`
+   → `create_framing_system` with `ROOF_RAFTERS`. Warning
    `framing.warning.roofSupportHeights` → `fit_roof_to_wall_plates` (rebuilds the roof onto the wall crown;
    `projects.write`, `projects.delete` and user-approved `confirm=true`).
 8. `validate_project_geometry` — `CONSTRUCTION_*` warnings (e.g. `CONSTRUCTION_STOREYS_WITHOUT_STAIRS`).

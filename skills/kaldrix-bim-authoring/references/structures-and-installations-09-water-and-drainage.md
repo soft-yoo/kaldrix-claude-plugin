@@ -1,6 +1,6 @@
 ## Playbook: Woda i kanalizacja
 
-1. Kitchen/bathroom presets (`add_installation_point_preset` per room or `add_installation_point_presets_for_floor`).
+1. Use `add_installation_point_presets_for_floor` with one entry in `presets` per selected kitchen or bathroom.
 2. Sources via `add_installation_points`: water `WATER_MANIFOLD` (else `WATER_RISER` / `WATER_METER`), drains
    `DRAIN_STACK` (near the bathroom), heating `HEAT_SOURCE` / `UFH_MANIFOLD`, gas `GAS_METER`.
 3. `suggest_installation_circuits` `system: "WATER"` then `"DRAINAGE"` → cold + hot per fixture to the manifold,

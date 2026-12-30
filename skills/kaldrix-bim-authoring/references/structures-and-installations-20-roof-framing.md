@@ -3,6 +3,9 @@
 Detailed framing previews and authoring, including ROOF_RAFTERS, require STRUCTURES. Basic roof geometry and takeoff
 stay available with project access; saved framing reads retain existing model data ([plan and module access](plan-and-module-access.md)).
 
+Prefer [KBS](review-building-script.md) for supported roofs and rafter systems. For custom
+settings such as asymmetric pitch or manual framing, use the specialist tools below.
+
 1. Read the project, keep its `modelVersion`; set the building outline and create storeys first. `create_roof` on the
    highest building storey with the reviewed version and an idempotency key: `FLAT`, `SHED`, `GABLE`, `HIP`,
    `HALF_HIP` or `MANSARD`; the effective storey outline is the footprint (rooms do not define the roof).

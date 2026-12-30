@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | plan all intended trades on one floor from one model snapshot | `plan_floor_installations` — optional `systems` filter, per-trade source → points → connections, canonical actions, next tools | adding an unneeded trade just to complete every guide |
 | next step in one trade (source → points → connections) | `get_installation_trade_guide` — current step, done/count per step, tool intents; a gas boiler (`HEAT_SOURCE` with `heatSourceType: GAS_BOILER`) is also the gas appliance | guessing the order or placing a second gas point next to the boiler |
-| typical sockets / water / light in a room or whole floor | `add_installation_point_preset` / `add_installation_point_presets_for_floor` | dozens of `add_installation_points` calls |
+| typical sockets / water / light in a room or whole floor | `add_installation_point_presets_for_floor`, with one entry in `presets` for one room or omitted for every room | dozens of `add_installation_points` calls |
 | one specific point (board, stack, manifold, extra socket) | `add_installation_points` | |
 | cables / pipes for the whole floor | `suggest_installation_circuits` → `apply_installation_circuit_suggestions` | `create_installation_circuit` per circuit |
 | one hand-picked circuit | `create_installation_circuit` | |

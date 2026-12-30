@@ -1,35 +1,39 @@
-# Tool order and input sources: building model
+# Building model tool order
 
-Tool descriptions say what each tool does; this page says where inputs come from and what comes next. Live schemas,
-`nextTools` and `fixTools` in results stay authoritative.
+Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS](review-building-script.md).
 
 ## Project, buildings and floors
 
-- `create_project` without an initial outline → `set_building_outline` (footprint), `create_building_floor`
-  (storeys), `save_project_building` (rename/add buildings), later `set_project_parts`. `PROJECT_CREATE_FORBIDDEN` is
-  final; do not retry.
-- `duplicate_project`: check `get_projects` first for a unique copy name.
-- Floors: outline first, send the intended building id; `set_floor_outline` changes a storey's footprint. Height
-  intents (`create_building_floor` / `update_floor`) and `label_room` AUTO/own ceiling:
-  [geometry guide](geometry-guide.md#floor-and-room-heights). Attic: `update_roof`, `set_floor_roof_space`.
+- For a custom rectangular model, create the project without an outline and use its sole empty building
+  for one KBS preview. Stop on `PROJECT_CREATE_FORBIDDEN`. For a polygon use `set_building_outline`
+  with positive `wallThickness` in metres, then `create_building_floor`.
+  Add or rename buildings with `save_project_building`.
+- Check name uniqueness via `get_projects` before `duplicate_project`.
+- Preview [KBS `resize`](review-building-script.md#resizing-a-building) for building dimensions.
+- Supply the building ID. `set_floor_outline` changes one storey's footprint.
+  See [heights](geometry-guide.md#floor-and-room-heights) for `create_building_floor`, `update_floor`
+  and `label_room` AUTO/own ceiling. Attic tools include `update_roof` and `set_floor_roof_space`.
 - After `set_building_outline` or `move_building` read `get_project_detail` (source of `buildingId`). Project parts:
   `get_project_part_catalog` + `get_project_detail` `activeParts` + `set_project_parts`.
 
 ## Walls, rooms, slabs and openings
 
 - Envelope walls (axes, types) only via `set_building_outline` / `set_floor_outline`.
-- `create_partition`: read `get_floor_detail` first (exact wall axes, `envelopeEdgeIndex`), reread it for current
-  room ids, then `label_room`. Room division changes only with `create_partition`.
-- Wall ids (`add_beam_between_walls` etc.): `get_floor_detail` or `inspect_floor_bim_model`.
-- Multi-element edits: `apply_geometry_batch` (`kaldrix://projects/geometry-batch-example`). `labelRooms` =
+- Use `get_floor_detail` for axes, `envelopeEdgeIndex` and wall IDs. Prefer KBS `partition` and
+  `label` for straight divisions and names. Use `create_partition` for a polyline or another wall
+  type. Reread room IDs before `label_room` for room functions or separate ceiling heights.
+- For one new door or window on a saved wall, preview KBS `door` or `window` with its quoted UUID.
+- For mixed edits outside KBS use `apply_geometry_batch` (`kaldrix://projects/geometry-batch-example`). `labelRooms` =
   `label_room`, `updateWalls` = `update_wall`, `updateSlabs` = part of `update_slab`, `createPartitions` =
   `create_partition`, `createSlabs` = `create_slab`. Removals: WALL = `remove_wall`, SLAB = `remove_slab`,
   INSTALLATION_POINT = `remove_installation_points`, STRUCTURAL_MEMBER = `remove_structural_members`, FRAMING_SYSTEM
   = `remove_framing_system`, INSTALLATION_CIRCUIT = `remove_installation_circuits`.
 - `add_balcony`: slab, railing and balcony door on an external wall in one write.
-- Roofs via `create_roof`; roof windows, chimneys, stairwells via `add_slab_opening`; their ids for
-  `update_slab_opening` / `remove_slab_openings` from `list_elements` kind SLAB_OPENING. Exclude managed FLOOR/CEILING
-  surfaces with `set_floor_surface_usage`; a roof slab goes only with its roof via `remove_roof`.
+- Prefer KBS `roof` and `chimney` where supported. For a custom roof use `create_roof`. For individual
+  roof windows, chimney holes or stairwells use `add_slab_opening`; their ids for
+  `update_slab_opening` / `remove_slab_openings` from `list_elements` kind SLAB_OPENING. A roof slab
+  goes only with its roof via `remove_roof`.
+- Use KBS `takeoff` to include or exclude the shared floor or ceiling from quantities. Geometry stays fixed.
 - Opening styles and ranges per type: `get_opening_catalog` (for `add_openings_by_intent`, `update_opening`). Single
   lintels: `set_opening_lintel`.
 - `copy_to_floor` sources: `list_installation_points` (points), `list_structures` (members), `get_floor_detail` (walls).
@@ -39,9 +43,9 @@ Tool descriptions say what each tool does; this page says where inputs come from
 ## Validation
 
 - `validate_floor_geometry` after geometry changes; finish with `validate_project_geometry`.
-- Run the tool named in the action's `nextTools` with its `toolArguments` (`actionId` for `execute_*_action`, target
-  IDs for `remove_wall`, `remove_roof`, `remove_slab`, `remove_opening`, `fit_roof_to_wall_plates`) and the action's
-  `modelVersion` as `expectedModelVersion`; the tool fixes the action kind.
+- Use the action's `nextTools` and copy all `toolArguments` unchanged. For `execute_*_action` include `actionId`
+  and any selector. For plain tools include the returned target IDs and flags. Send the action's
+  `modelVersion` as `expectedModelVersion`.
 
 ## Structures and framing
 
@@ -78,7 +82,9 @@ Tool descriptions say what each tool does; this page says where inputs come from
 
 ## Installations
 
-- Point sets: `add_installation_point_preset` (one room) or `add_installation_point_presets_for_floor` (every room);
+- Point sets: `add_installation_point_presets_for_floor` with `presets: [{spaceId}]` for one room,
+  a nonempty list for selected rooms, or omit `presets` for every room. Verify `rooms[].pointIds` with
+  `list_installation_points`;
   adjust with `update_installation_point` / `remove_installation_points`. Default mount/height per kind:
   `kaldrix://projects/installation-point-kinds`. Trade guide intents: PLACE_POINT = `add_installation_points`,
   PROPOSE_CIRCUITS = `suggest_installation_circuits`.
@@ -117,14 +123,9 @@ Tool descriptions say what each tool does; this page says where inputs come from
 
 ## Roofs, quick house and site
 
-- `create_quick_house` does not divide rooms: continue with `create_partition`, `label_room`, openings via
-  `add_openings_by_intent` (styles, sizes, ranges from `get_opening_catalog`), then `review_estimate_against_model`.
-- `create_roof`: building or floor outline first; editable starting parameters in
-  `kaldrix://projects/roof-construction-recipes`. Framing: `preview_framing_system` kind ROOF_RAFTERS with the
-  returned `roofAssemblyId` → `create_framing_system`; keep it parametric for adjustment in the app.
-- Change a roof with `update_roof`, not `remove_roof` + `create_roof` (deletes its framing). `validate_project_geometry`
-  reports a covering below its minimum pitch (BIM_ROOF_PITCH_BELOW_COVERING_MINIMUM). `roofAssemblyId`: `create_roof`,
-  `update_roof` or `list_structures` (`roofAssemblies[].id`).
+- After `create_quick_house` use KBS for supported edits, then `review_estimate_against_model`.
+- Prefer KBS `roof` and `rafters`. For specialist cases see [roof framing](structures-and-installations-20-roof-framing.md).
+  Check covering pitch with `validate_project_geometry`. Read `roofAssemblies[].id` with `list_structures`.
 - Choose a pitched roof covering with `set_roof_covering` (omit `coveringType` for the default). It also sets the
   framing's covering (empty spacing follows it); each covering has its own service. Shingle, standing seam and slate
   lie on full OSB decking. A flat roof or slopes with a build-up are refused: change the build-up's covering layer.

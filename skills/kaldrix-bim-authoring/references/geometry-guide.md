@@ -4,8 +4,9 @@ A project contains independent buildings, each with a stable UUID, name, descrip
 
 ## Required order
 
-Canonical sequence: project → building → outline → floors → partitions → room labels. Step details,
-examples and inputs: [required order](house-building-workflow-03-required-order.md).
+Prefer a [reviewed KBS plan](review-building-script.md) for supported geometry. Keep the outline,
+floors, partitions and room labels in one preview. See [required order](house-building-workflow-03-required-order.md)
+for the specialist tools below when a task falls outside KBS.
 
 - Create floors with `create_building_floor` (`confirm=true`, `projects.write` + `projects.delete`: an upper storey can move and rebuild an existing roof) and the height rules below.
 - Draw each shared partition once with `create_partition`; rooms are derived. Name them with `label_room`.
@@ -14,6 +15,10 @@ examples and inputs: [required order](house-building-workflow-03-required-order.
 - Finish with `validate_project_geometry`; `render_floor_svg` when useful.
 
 ## Floor and room heights
+
+In KBS, use `floor` with floor-to-floor height. Only for a single storey without a structural top slab,
+append `ceiling surface`. A partition can take a positive literal height after its thickness.
+For a clear-height request use the dedicated floor tool below.
 
 - Floor `height` is floor-to-floor, including the ceiling slab; `clearHeight` is the alternative clear ceiling height for a regular storey. Send one, never both: creation requires one, an update can omit both. The backend converts the intent and returns `height`, `clearHeight`, `ceilingThickness` and `ceilingThicknessSource`; read that result instead of calculating or adding slab thickness yourself. There is no MCP floor-height preview tool (the separate GraphQL preview serves the app).
 - Send `ceilingThickness` only when the user explicitly changes the managed ceiling slab's thickness; omission keeps its existing raw value or assumed profile. `DEFAULT_PROFILE` is an assumption to review, not a value to copy into a write: the backend leaves raw thickness unset. `BUILD_UP` means assigned layers control thickness; edit those layers instead of overriding thickness through the floor.

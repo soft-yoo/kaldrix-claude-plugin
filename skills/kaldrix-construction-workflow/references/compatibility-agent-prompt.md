@@ -53,16 +53,18 @@ Signing, completing, a paper signature and contract cancellation need the respon
 
 ## Building Flow
 
-Outline workflow: project → stable building → outer outline → building floors → partitions → room labels. For a new house prefer `create_quick_house`; by hand:
+Use `create_quick_house` for a new standard house with a priced estimate. For a custom model or a supported edit, prefer KBS. Inspect the project with `inspect_project`, then use `search_operations` and `describe_operation`. Check contract version 1. Send one `kbs 1` document in `source` to `preview_operation` with the inspected `expectedModelVersion`. For one editable sketch length use `sketchBuildingId`, `parameter` and absolute `value` with units instead. Present the `READY` result. Only after explicit approval of that exact preview call `execute_operation` with the same project and version, `previewId`, a stable `idempotencyKey` and `confirm=true`. Inspect the saved result. Never bypass a refusal. Read the review workflow in `kaldrix://mcp/agent-workflow`.
+
+Use the relevant steps below only for tasks outside KBS:
 
 1. `get_projects` / `get_project_detail`, or `create_project` (needs `project-settings.write`, as in the app).
 2. Reuse `created.buildingId` or a building from `get_project_detail`; edit via `save_project_building` with that ID. Create another building only when requested, not because this list names the save tool.
-3. `set_building_outline`: outer-face polygon in metres.
-4. `create_building_floor` with that building UUID and absolute elevation in project metres.
-5. From `get_floor_detail` read wall `axis` points and `envelopeEdgeIndex` (0 is valid). `create_partition` axes entirely within the outline (outer wall face), connected to existing axes; outside paths are rejected, not clipped. T/cross joints are valid. Name derived rooms with `label_room`.
-6. `set_floor_surface_usage` for existing shared floor/ceiling surfaces.
-7. `add_openings_by_intent` on physical walls.
-8. `create_roof` on the building's highest floor (`roof: {}` = app default; `roofType`, `pitchDegrees` etc. override).
+3. For a polygon use `set_building_outline` with the outer-face `outline` and positive `wallThickness` in metres.
+4. For a separate storey use `create_building_floor` with that building UUID and absolute elevation in project metres.
+5. From `get_floor_detail` read wall `axis` points and `envelopeEdgeIndex` (0 is valid). For a polyline use `create_partition` with axes entirely within the outline and connected to existing axes. Use `label_room` for a room function.
+6. For quantities on the shared floor or ceiling, use KBS `takeoff` as a separate reviewed proposal.
+7. Use `add_openings_by_intent` for groups or cut-outs on physical walls.
+8. Use `create_roof` for custom requirements on the building's highest floor.
 9. Structures and installations via typed tools. With INSTALLATION_DESIGN: `plan_floor_installations` at the reviewed floor version, needed trades, SOURCE → POINTS → CONNECT; points or room presets (INSTALLATIONS); preview `suggest_installation_circuits` before `apply_installation_circuit_suggestions`, or `create_installation_circuit` for a deliberate manual route. Re-read the plan after saving.
 10. `validate_project_geometry` for the project; `render_floor_svg` per floor.
 

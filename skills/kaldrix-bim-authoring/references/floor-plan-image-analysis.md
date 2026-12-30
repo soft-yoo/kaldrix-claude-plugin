@@ -37,7 +37,7 @@ dimension anchors.
 1. Trace the outside face (or one consistent reference line) around the whole building as one closed loop.
 2. Keep real recesses, projections and attached volumes; never simplify them into detached room rectangles.
 3. Check: no self-intersections, overall dimensions match within the evidence tolerance.
-4. Save the outer-face polygon with `set_building_outline`; `set_floor_outline` only for a differing storey.
+4. Use `set_building_outline` with the outer-face `outline` polygon and positive `wallThickness` in metres. Use `set_floor_outline` for a differing storey.
 
 A building floor normally has one connected envelope; a second closed component is another building, an intentional
 detached structure or a tracing error.
@@ -92,8 +92,10 @@ image-analysis DTOs (not active MCP inputs). Then:
 
 1. Project and stable building metadata, outer-face building outline, floors of that building (overrides only for a
    different drawn footprint).
-2. Internal wall axes once with `create_partition`; name the derived rooms with `label_room`.
-3. Doors and windows on one physical wall each with `add_openings_by_intent`.
+2. For a supported rectangular layout, preview the outline, storeys, partitions, labels and openings
+   together with [KBS](review-building-script.md). Ask for approval before saving. For a polyline use
+   `create_partition`. Draw each internal axis once.
+3. Use `add_openings_by_intent` for grouped placement outside KBS. Each opening belongs to one physical wall.
 4. Configure the existing shared floor and ceiling surfaces; no slab per room.
 5. Compare with the source via `validate_floor_geometry`, `validate_project_geometry` and `render_floor_svg`; keep
    the reference image beside the BIM preview when the client supports it.

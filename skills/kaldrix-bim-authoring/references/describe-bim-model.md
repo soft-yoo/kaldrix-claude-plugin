@@ -7,10 +7,11 @@ A project contains independent buildings, each with a stable UUID, name, descrip
 project → building → outline → floors → partitions → room labels. Steps, inputs and examples:
 [required order](house-building-workflow-03-required-order.md); heights: [geometry guide](geometry-guide.md#floor-and-room-heights).
 
-- `create_project` creates one building; keep `created.buildingId`. Outline with `set_building_outline`, then
-  `create_building_floor` (`confirm=true`). Partitions once with `create_partition`; rooms are derived, named with
-  `label_room`; never build room rectangles. Openings via `add_openings_by_intent` belong to their wall.
-- `create_roof` on the highest building floor: `roof: {}` gives the app's default roof; `roofType` and, for a pitched
+- For a custom rectangular model, create an empty project and keep `created.buildingId`. Use the
+  [reviewed KBS workflow](review-building-script.md) for supported outlines, floors, partitions, labels
+  and openings. Draw each partition once. Rooms are derived. Each opening belongs to one wall.
+- For a saved building, prefer KBS `roof default` for the default roof. For specialist geometry use
+  `create_roof` on the highest building floor. Set `roofType` and, for a pitched
   roof, at most one of `pitchDegrees` (simplest), `ridgeHeight` or `ridgeElevation` override it. Its footprint is the
   effective floor outline; room divisions do not define it. Roof heights are floor-local.
 - Configure the existing shared floor and ceiling surfaces; `buildUps` are layered definitions for walls and slabs,
