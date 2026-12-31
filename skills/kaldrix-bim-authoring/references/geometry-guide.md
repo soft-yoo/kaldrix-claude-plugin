@@ -18,6 +18,8 @@ for the specialist tools below when a task falls outside KBS.
 
 In KBS, use `floor` with floor-to-floor height. Only for a single storey without a structural top slab,
 append `ceiling surface`. A partition can take a positive literal height after its thickness.
+For a shifted rectangle, append `origin 2.89m -2.77m` to `outline 12m 9m wall 24cm`.
+Use plan coordinates for partitions and labels. Keep opening centers relative to the wall start.
 For a new attic, use `floor Top "Attic" height 2.8m attic USABLE knee 1m` on the last floor only.
 Use `NON_USABLE` for an unoccupied roof space. In a new model, put
 `roof create on Top kind auto pitch auto ridge auto eaves auto parapet auto` after the floor blocks
