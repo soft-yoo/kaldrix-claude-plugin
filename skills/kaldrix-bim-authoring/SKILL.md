@@ -17,6 +17,7 @@ For other tools, fetch the exact schema with `search_tools` in this session. Cal
 Prefer the [reviewed KBS workflow](references/review-building-script.md) whenever the live catalog supports the task.
 For a rectangular house, preview the outline, storeys, straight partitions, room labels and openings together.
 For edits, distinguish a change document from an adjustment to a saved sketch. Read [worked examples](references/kbs-forms.md).
+For a complete IFC or KBS file read [building files](references/building-files.md).
 Send the complete `.kbs` text as `source`. Keep supported steps together for one preview and approval.
 Inspect first. Show the exact preview and request approval before saving. Keep specialist tools for cases outside KBS.
 

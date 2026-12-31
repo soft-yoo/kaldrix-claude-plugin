@@ -5,7 +5,7 @@
    - Projects and access: `get_projects` and `list_tool_profiles`.
    - Discovery and execution: `search_tools`, `read_tool`, `call_tool` and `call_external_tool`.
 2. For model changes prefer the [reviewed KBS workflow](../../kaldrix-bim-authoring/references/review-building-script.md). Use `search_operations` for a project command and `describe_operation` for its syntax. Preview the complete script together and obtain approval before saving.
-3. For other tasks, use `search_tools` with `{"query":"project estimates"}` to find up to five permitted tools. Use a short Polish or English phrase and optionally filter by `group`.
+3. For other tasks, use `search_tools` with `{"query":"project estimates"}` to find up to five permitted tools. Use a short Polish or English phrase and optionally filter by `group`. If nothing fits, send only `{"group":"estimates"}` to list every permitted tool in that group before saying that a feature is missing.
 4. Send the exact tool name to `search_tools` in the same session, for example `{"query":"list_project_estimates"}`. Read `description`, `inputSchema`, `group`, `direct`, `invokeWith`, any `internalWhen` and the annotations. Use the actual field names, types and units. Stop if the tool is unavailable.
 5. For `direct:true`, call the named tool directly. Older clients can call registered tools by name using their schemas. For `direct:false`, use `invokeWith` after retrieving the schema in this session. Send the original tool name and arguments, for example to `read_tool`:
    `{"name":"list_project_estimates","arguments":{"projectId":"<resolved project UUID>"}}`.
