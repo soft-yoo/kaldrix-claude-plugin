@@ -32,6 +32,6 @@ footprint; physical sections and device dimensions stay fixed. Re-read the full 
 
 Changing roof geometry, spacing, recipe or openings may produce different axes. An unmatched stored override stays
 inactive with a warning and never transfers to another member by proximity or list index: read again, explicitly reset
-old IDs, then customize the intended new axes. `explode_framing_system` only when manual endpoints or other
+old IDs, then customize the intended new axes. KBS `structure` with EXPLODE only when manual endpoints or other
 independent member properties are needed; section customization needs no explode. A successful geometry update implies
 no structural capacity approval.

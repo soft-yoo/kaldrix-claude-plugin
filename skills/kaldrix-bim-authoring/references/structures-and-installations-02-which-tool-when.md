@@ -21,13 +21,13 @@
 | copy / move / rotate / mirror drawn members | `transform_structural_members` | re-adding members |
 | same section, role or height for several drawn members | `update_structural_member` with `memberIds` | one call per member |
 | same members or points on another storey | `copy_to_floor` | re-adding them there |
-| change spacing, sections, height of a system | `update_framing_system` | `explode_framing_system` |
-| change a generated roof member's section, rafter end extension, removal or collar height | `get_framing_members` → `update_framing_member` | `explode_framing_system` |
+| change spacing, sections, height of a system | `update_framing_system` | KBS `structure` with EXPLODE |
+| change a generated roof member's section, rafter end extension, removal or collar height | `get_framing_members` → `update_framing_member` | KBS `structure` with EXPLODE |
 | edit generated purlins, posts or wall plates | `get_roof_support_plan` → `update_roof_support_plan` | drawing replacements over generated supports |
-| unsupported free editing as independent members, explicitly requested by the user | `explode_framing_system` (destructive, loses FRAMING_* quantities) | exploding for an edit already supported parametrically |
+| unsupported free editing as independent members, explicitly requested by the user | KBS `structure` with EXPLODE (destructive, loses FRAMING_* quantities) | exploding for an edit already supported parametrically |
 
 For points and circuits preview [one KBS removal plan](kbs-changes.md) per kind and floor.
-These specialist actions also need approval, `confirm=true` and `projects.delete`: `remove_installation_risers`, `remove_structural_members`, `remove_framing_system`, `explode_framing_system`, `explode_installation_circuit`, `remove_build_up`.
+These specialist actions also need approval, `confirm=true` and `projects.delete`: `remove_installation_risers`, `remove_structural_members`, `explode_installation_circuit`, `remove_build_up`.
 
 Need `confirm=true` after user approval: `apply_installation_circuit_suggestions`, `update_installation_circuit`, `create_underfloor_heating`, `update_framing_system`, `update_build_up`, `copy_to_floor`, `update_installation_riser`, `update_construction_system`.
 Also need `projects.delete`: KBS `pointUpdate`, `update_framing_member`, `transform_structural_members`, KBS `buildUp`, `set_building_construction`, KBS `foundationOutline` and `foundationWallRemove`, `set_floor_outline`; `update_installation_riser` when it changes `lines`, `fromFloorId` or `toFloorId`; `update_construction_system` when it changes `params`, `placement` or `stairsEdit`.

@@ -21,7 +21,7 @@ Defaults:
 (a corner post serves as the jamb at a corner). Openings outside the edge, overlapping or narrower than 0.3 m fail
 with `FRAMING_PARAMS_INVALID` and an English MCP message.
 
-Roles (layout and `explode_framing_system`): `POST`, `GIRT` (Rygiel), `STRUT` (Miecz), `BOTTOM_PLATE` (Podwalina),
+Roles (layout and KBS `structure` with EXPLODE): `POST`, `GIRT` (Rygiel), `STRUT` (Miecz), `BOTTOM_PLATE` (Podwalina),
 `TOP_PLATE` (Oczep). BOM: posts `FRAMING_MAIN_LENGTH`; girts and braces `FRAMING_SECONDARY_LENGTH`; plates
 `FRAMING_PERIMETER_LENGTH`; sill anchors (or one post base per post without a sill) `FRAMING_FIXING_COUNT`; angle
 brackets at post feet / heads, girt and brace ends `FRAMING_CONNECTOR_COUNT`; pieces = members (no stock bars);

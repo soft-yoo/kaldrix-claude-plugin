@@ -27,7 +27,7 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
   `label_room`, `updateSlabs` = part of `update_slab`, `createPartitions` defines new partition axes.
   Use `updateWalls` for wall changes, `createSlabs` for standalone slabs and `removals` for WALL and SLAB.
   For INSTALLATION_POINT and INSTALLATION_CIRCUIT use [KBS removal plans](kbs-changes.md).
-  For STRUCTURAL_MEMBER use `remove_structural_members` and for FRAMING_SYSTEM use `remove_framing_system`.
+  For STRUCTURAL_MEMBER use `remove_structural_members` and for FRAMING_SYSTEM use KBS `structure` with REMOVE.
 - `add_balcony`: slab, railing and balcony door on an external wall in one write.
 - Prefer KBS `roof` and `chimney` where supported. For individual
   roof windows, chimney holes or stairwells use `add_slab_opening`; their ids for
@@ -52,7 +52,7 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
 
 - New system: `preview_framing_system` → `create_framing_system` (same intent, returned `modelVersion`). Saved
   system: `preview_framing_system` with `sourceSystemId` → `update_framing_system` (also spacing, sections, height,
-  openings). Prefer it to `explode_framing_system`; explode only for single-member editing (then
+  openings). Prefer it to KBS `structure` with EXPLODE; explode only for single-member editing (then
   `transform_structural_members` / `update_structural_member`).
 - Never delete and recreate an estimated plasterboard ceiling to bypass the estimate conversion check; show
   `suggestion.reason` and warnings.

@@ -52,9 +52,9 @@ For manual framing, use the specialist tools below.
    goes where from its `description`. Also works for ceilings and joists (section across main members: hangers, main
    and secondary CD profiles, UD profile, plasterboard, ceiling height, profile spacing).
 
-Use `explode_framing_system` only when the user explicitly requests conversion to individually editable members: it
+Use KBS `structure` with EXPLODE only when the user explicitly requests conversion to individually editable members: it
 turns the system into plain structural members and removes the system and its fixings, connectors, boards and
-FRAMING_* quantities, so it needs `confirm=true` and `projects.delete`. `remove_framing_system` deletes the system.
+FRAMING_* quantities, so it needs `confirm=true` and `projects.delete`. KBS `structure` with REMOVE deletes the system.
 
 `get_element` framing references may target `ROOF_ASSEMBLY` metadata, not a kind accepted by `list_elements`; inspect
 roof assemblies with `list_structures`. Missing purlin or wall-plate faces remain flagged settings: review and correct
