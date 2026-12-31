@@ -1,5 +1,22 @@
 ## Roof framing edits: support plan
 
+Use `describe_operation` for `rafters` and inspect the saved storey before a change. For a rectangular gable roof with enough space, the following example creates two purlin rows per slope and saves the automatic support plan. Substitute the current building, storey and roof IDs and model version.
+
+```kbs
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
+    rafters create on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" roof "474a636a-a421-4d70-ab3e-a59560230606" {
+        set spacing 80cm width 8cm height 18cm decking 22mm layers 1
+        set purlins ON purlinRows 2
+        supports mode MATERIALIZE
+    }
+}
+```
+
+For an existing frame, use the same block with `rafters update "<systemId>"` in place of `rafters create`. Include only the requested changes. Use `member id "K1" lateral 2cm` with the exact ID returned by `get_framing_members`. Use `beam purlin "P1" width 14cm height 24cm` with a supported purlin ID. Read the complete plan before `supports mode REPLACE`. Use `purlin`, `post` and `plate` rows for all retained and changed supports. Omit the support mode to keep the current plan. `AUTO` clears the saved plan.
+
+Review `plan.raftersChange` before approval. Show the change in timber and decking, member counts, `correctedMemberIds`, `removedMemberIds`, `changedSupportIds`, `lostSupportIds`, `addedBeamIds` and `warningCodes`. If a corrected member cannot be matched after changing spacing, ask the owner to identify the intended member. Use a single preview and approval for a framing block.
+
 `ROOF_RAFTERS` purlins (`purlins` on/auto) with their posts, and wall plates (`wallPlates`, role `WALL_PLATE`, on the
 eaves / high edge of a shed roof) come from a support plan: automatic (`planMode = AUTO`, what the generator would
 pick today) or saved and editable (`planMode = CUSTOM`).

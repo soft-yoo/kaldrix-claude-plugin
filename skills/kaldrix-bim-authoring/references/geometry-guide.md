@@ -18,6 +18,10 @@ for the specialist tools below when a task falls outside KBS.
 
 In KBS, use `floor` with floor-to-floor height. Only for a single storey without a structural top slab,
 append `ceiling surface`. A partition can take a positive literal height after its thickness.
+For a new attic, use `floor Top "Attic" height 2.8m attic USABLE knee 1m` on the last floor only.
+Use `NON_USABLE` for an unoccupied roof space. In a new model, put
+`roof create on Top kind auto pitch auto ridge auto eaves auto parapet auto` after the floor blocks
+to retain the outline-based roof choice. Check the resolved roof and knee wall in the preview.
 For a clear-height request use the dedicated floor tool below.
 
 - Floor `height` is floor-to-floor, including the ceiling slab; `clearHeight` is the alternative clear ceiling height for a regular storey. Send one, never both: creation requires one, an update can omit both. The backend converts the intent and returns `height`, `clearHeight`, `ceilingThickness` and `ceilingThicknessSource`; read that result instead of calculating or adding slab thickness yourself. There is no MCP floor-height preview tool (the separate GraphQL preview serves the app).

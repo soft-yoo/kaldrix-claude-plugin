@@ -104,6 +104,7 @@ by building, one per floor. Use one step per plan for the remaining operations b
 - `rafters` and `chimney` use the selected floor's `raftersSource` or `chimneySource` where available.
   Verify all proposed values, the roof and the system identity. Review `plan.raftersChange` or
   `plan.chimneyChange`. Quantities and presets do not establish structural or safety compliance.
+  Show support losses, member changes and warnings.
 - `outlet` creates one distribution board and one socket with a POWER circuit, or moves that socket
   on the same wall face. Keep the board position and both heights on update. Check the route.
 - For `installation`, match `project.installationLines`, the floor, building and current length.

@@ -13,7 +13,7 @@
 | timber-frame walls (studs, plates, headers) | wall build-up: `create_build_up_from_template` + KBS `buildUp`, read `get_wall_frame` | `add_structural_members` stud by stud |
 | timber floor / ceiling joists | slab build-up + `get_slab_frame` **or** framing system `TIMBER_FLOOR_JOISTS` — one of them | both on the same spot |
 | suspended GK / batten ceiling | framing system `CEILING_GK_SINGLE` / `CEILING_GK_DOUBLE` / `CEILING_TIMBER` | |
-| roof framing with battens | framing system `ROOF_RAFTERS` on a roof from the reviewed KBS plan | rafters one by one |
+| roof framing with battens | KBS `rafters` on a supported roof with `set battens on` | rafters one by one |
 | gazebo, carport, cabin skeleton of posts and girts | framing system `TIMBER_POST_FRAME` | `add_post_under_member` per post |
 | beam resting on two walls | `add_beam_between_walls` | `add_structural_members` with hand-computed ends |
 | post under an existing beam | `add_post_under_member` | |
@@ -22,8 +22,8 @@
 | same section, role or height for several drawn members | `update_structural_member` with `memberIds` | one call per member |
 | same members or points on another storey | `copy_to_floor` | re-adding them there |
 | change spacing, sections, height of a system | `update_framing_system` | KBS `structure` with EXPLODE |
-| change a generated roof member's section, rafter end extension, removal or collar height | `get_framing_members` → `update_framing_member` | KBS `structure` with EXPLODE |
-| edit generated purlins, posts or wall plates | `get_roof_support_plan` → `update_roof_support_plan` | drawing replacements over generated supports |
+| change a generated roof member's section, rafter end extension, removal or collar height | `get_framing_members` → KBS `rafters` with `member` | KBS `structure` with EXPLODE |
+| edit generated purlins, posts or wall plates | `get_roof_support_plan` → KBS `rafters` with `supports mode REPLACE` | drawing replacements over generated supports |
 | unsupported free editing as independent members, explicitly requested by the user | KBS `structure` with EXPLODE (destructive, loses FRAMING_* quantities) | exploding for an edit already supported parametrically |
 
 For points and circuits preview [one KBS removal plan](kbs-changes.md) per kind and floor.
