@@ -35,7 +35,8 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
 - For roof geometry on saved floors use [KBS `roofEdit`](references/kbs-saved-edits.md#edit-a-roof-on-a-saved-building).
   CREATE needs `projects.read` and `projects.write`. UPDATE, FIT and REMOVE also need `projects.delete`.
 - For polyline walls, spacing, layers, opening placement, foundations and installation points, read
-  [saved model edits](references/kbs-saved-edits.md). KBS `buildUp`, `pointUpdate`, `foundationOutline` and `foundationWallRemove` need `projects.delete`
+  [saved model edits](references/kbs-saved-edits.md). For a renovation or flat without a
+  drawing use [rooms by dimensions](references/kbs-rooms-by-dimensions.md). KBS `buildUp`, `pointUpdate`, `foundationOutline` and `foundationWallRemove` need `projects.delete`
   in addition to `projects.read` and `projects.write`.
 - For installation deletions use [KBS point or circuit removal](references/kbs-changes.md), one floor and kind at a time.
 - For existing wall openings use KBS `opening update` or `opening remove` in a reviewed change plan.
