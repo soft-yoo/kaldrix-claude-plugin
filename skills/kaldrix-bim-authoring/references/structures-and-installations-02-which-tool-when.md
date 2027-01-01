@@ -7,8 +7,8 @@
 | typical sockets / water / light in a room or whole floor | `add_installation_point_presets_for_floor`, with one entry in `presets` for one room or omitted for every room | manually placing each `pointAdd` step |
 | one specific point (board, stack, manifold, extra socket) | KBS `pointAdd` | |
 | cables / pipes for the whole floor | `suggest_installation_circuits` → `apply_installation_circuit_suggestions` | `create_installation_circuit` per circuit |
-| one hand-picked circuit | `create_installation_circuit` | |
-| stack / riser / shaft through floors (drain, water, heating, gas, feeder, ventilation ducts) | `create_installation_riser` (`list_installation_risers`, `update_installation_riser`) | a `DRAIN_STACK` point on every floor and vertical metres by hand |
+| one hand-picked circuit | [KBS `circuitAdd`](kbs-installations.md) | |
+| stack / riser / shaft through floors (drain, water, heating, gas, feeder, ventilation ducts) | KBS `riserAdd` or `riserEdit`, with IDs from `list_installation_risers` | a `DRAIN_STACK` point on every floor and vertical metres by hand |
 | heat-recovery ventilation (rekuperacja) | `suggest_ventilation` → `apply_ventilation_suggestions` → `suggest_installation_circuits` `system: "VENTILATION"` | hand-placed diffusers without airflows |
 | timber-frame walls (studs, plates, headers) | wall build-up: `create_build_up_from_template` + KBS `buildUp`, read `get_wall_frame` | `add_structural_members` stud by stud |
 | timber floor / ceiling joists | slab build-up + `get_slab_frame` **or** framing system `TIMBER_FLOOR_JOISTS` — one of them | both on the same spot |

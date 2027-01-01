@@ -72,8 +72,9 @@ names. Declare length bindings with `let split = 4m` before steps and use `$spli
   `rule KitchenMinimum error {` block containing `require room "Kitchen" area >= 30m2`. Match one room
   by exact name. A new `error` violation blocks saving. A `warning` stays visible.
 
-Usual limits are 16,384 UTF-16 units, 512 per line, 32 `let` declarations and 64 steps.
-Check live limits for [saved model edits](kbs-saved-edits.md) with longer lists.
+Limits: 16,384 UTF-16 units, 512 per line, 32 `let`, 64 steps.
+New buildings allow 32,768 and 256 steps.
+Check live limits for [saved edits](kbs-saved-edits.md).
 
 ## Heights and wall axes
 

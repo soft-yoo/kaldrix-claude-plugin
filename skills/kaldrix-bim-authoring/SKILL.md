@@ -31,6 +31,7 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
   `set_floor_plan_underlay`. The same scopes and confirmation: `create_building_floor` (an upper floor can move and
   rebuild an existing roof).
 - Use [KBS structure](references/kbs-structure.md) for joists, post frames, suspended ceilings and independent beams or posts. For a saved framing system use REMOVE or EXPLODE only with explicit approval.
+- Use [KBS installations](references/kbs-installations.md) for circuits, routed lines, risers and room underfloor heating.
 - For roof geometry on saved floors use [KBS `roofEdit`](references/kbs-saved-edits.md#edit-a-roof-on-a-saved-building).
   CREATE needs `projects.read` and `projects.write`. UPDATE, FIT and REMOVE also need `projects.delete`.
 - For polyline walls, spacing, layers, opening placement, foundations and installation points, read

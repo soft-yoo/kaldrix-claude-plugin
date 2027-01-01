@@ -35,6 +35,33 @@ change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
 }
 ```
 
+## Change, add or remove saved elements
+
+Group one of these commands on one storey, each element once. Keep `storey*` commands single.
+Omitted fields stay unchanged. Every `*Remove`, `roomEdit`, `stairsEdit` and `railingEdit` requires
+`projects.delete`. Delete only on explicit request. List the doors and windows lost with `openings on`.
+
+- `wallEdit on FLOOR wall WALL [type T] [thickness L] [height L] [name N]`
+- `wallRemove on FLOOR wall WALL [openings on]`, `slabRemove on FLOOR slab SLAB`
+- `roomEdit on FLOOR room SPACE [name N] [type T] [height L|auto]`
+- `storeyAdd kind STOREY|ATTIC|BASEMENT name N [height L]`, plus `knee L` for `ATTIC`
+- `storeyEdit on FLOOR [name N] [height L] [elevation L]`, `storeyRemove on FLOOR [models on]`
+- `slabOpeningEdit on FLOOR opening ID [x L y L] [width L] [length L]`, `slabOpeningRemove on FLOOR opening ID`
+- `dormerAdd on FLOOR slab SLAB x L y L width L [roofKind GABLE|SHED]`
+- `slabAdd on FLOOR type PAVING name N thickness L path P`, `slabEdit on FLOOR slab SLAB [thickness L]`
+- `balconyAdd on FLOOR wall WALL center L width L depth L [door DOOR_TERRACE]`
+- `stairsAdd on FLOOR x L y L [shape U_LANDING] [width L]`, `stairsEdit on FLOOR system ID [width L]`
+- `railingAdd on FLOOR path P|slab ID|stairs ID|stairwell ID [height L]`, `railingEdit on FLOOR system ID [height L]`
+- `constructionRemove on FLOOR system ID`
+
+```kbs
+kbs 1
+change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
+    wallEdit on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" wall "474a636a-a421-4d70-ab3e-a59560230606" thickness 15cm
+    wallEdit on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" wall "a62da729-c73b-490b-866d-235cf2f72daa" name "Kitchen"
+}
+```
+
 ## Assign layers to walls or slabs
 
 Find a compatible preset with `list_build_ups`. Use one `WALL` or `SLAB` command for up to
