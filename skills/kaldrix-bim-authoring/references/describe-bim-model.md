@@ -19,7 +19,7 @@ project → building → outline → floors → partitions → room labels. Step
 
 ## Editing and ownership
 
-Envelope: outline tools only. Use `apply_geometry_batch` for wall changes or partition removal. No room create/remove/merge/split tools; a room label moves nothing and a room is not a deletable physical element. Send current `modelVersion`; on conflict reread and replan. Details: [editing and ownership](house-building-workflow-04-editing-and-ownership.md).
+Envelope: outline tools only. Use KBS `wallEdit` and `wallRemove` for walls, `apply_geometry_batch` only for a new wall path or sloped top. No room create/remove/merge/split tools; a room label moves nothing and a room is not a deletable physical element. Send current `modelVersion`; on conflict reread and replan. Details: [editing and ownership](house-building-workflow-04-editing-and-ownership.md).
 
 ## More than one building
 

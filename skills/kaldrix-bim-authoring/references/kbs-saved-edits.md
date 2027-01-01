@@ -106,7 +106,7 @@ change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
 Read `list_installation_points` and verify the IDs. Apply one shared change to up to 200 distinct
 points on the same floor. Keep unrelated fields untouched. This also requires `projects.delete`.
 Use a single ID for a move, wall change, location in a room or switch controls.
-For disconnection only, use `update_installation_circuit` with `removePointIds`.
+To unlink only, use [`circuitEdit` with `removePoints`](kbs-installations.md).
 
 ```kbs
 kbs 1

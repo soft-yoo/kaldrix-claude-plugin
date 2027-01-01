@@ -1,6 +1,6 @@
 # Batch editing
 
-`apply_geometry_batch` accepts a typed `operations` object and edits one floor atomically. Use it even for a single wall change, a standalone slab or a wall or slab removal.
+For one kind of change use KBS first: `wallEdit`, `wallRemove`, `slabAdd`, `slabEdit`, `slabRemove` or `roomEdit`. `apply_geometry_batch` accepts a typed `operations` object and edits one floor atomically. Use it for what KBS does not cover: a new wall path, base elevation or vertical profile, a 3D slab surface, or different edits that must be saved together.
 
 - `updateWalls` takes `wallId` and only the requested fields from `name`, `type`, `path`, `height`, `thickness`, `baseElevation` and `verticalProfile`. Use `{x,y}` points for the path or profile. Appearance is separate.
 - `createSlabs` takes `name`, `type` and a 3D `surface` of `{x,y,z}` points. Optional fields include `thickness`, `baseElevation` and `holes` as arrays of plan points. Read the resulting `createdSlabIds`.

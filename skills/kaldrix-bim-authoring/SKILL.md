@@ -44,7 +44,9 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
   `set_building_outline`, `update_structural_member`.
 - `set_project_location`: `project-settings.write`, `project-settings.delete` and confirmation.
 - Saved viewpoints and texture removal: `graphics.write` and `graphics.delete`.
-- Use `apply_geometry_batch` for wall changes, standalone slabs and wall or slab removal.
+- Use KBS `wallEdit`, `wallRemove`, `slabAdd`, `slabEdit` and `slabRemove` for saved walls and slabs, one command kind per plan
+  ([saved model edits](references/kbs-saved-edits.md)). Keep `apply_geometry_batch` for a new wall path, base elevation or
+  sloped top, for a 3D slab surface and for different edits that must be saved together.
   Labels and removals require `projects.delete` and confirmation, wall/slab updates require
   confirmation and add-only batches need write access ([batch example](references/geometry-batch-example.md)).
 - Use only repairs offered in `availableActions[]` for this floor and version. Follow `nextTools` and `toolArguments`.

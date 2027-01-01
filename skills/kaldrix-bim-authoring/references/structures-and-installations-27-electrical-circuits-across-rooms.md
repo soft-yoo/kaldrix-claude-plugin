@@ -51,7 +51,7 @@ returned version before the second:
 
 Versions 42/43 are illustrative; use real returned versions. Omitted spec/protection uses backend defaults; explicit
 choices must come from the catalogue. A point already in another same-medium circuit cannot be added directly. To
-regroup, detach just those IDs with `update_installation_circuit(removePointIds: [...])`, reread selection and attach
+regroup, detach just those IDs with KBS `circuitEdit` and `removePoints`, reread selection and attach
 them to the chosen circuit; outlets stay, inspect the old circuit for empty membership.
 
 ### Route through the corridor or a chosen junction

@@ -15,7 +15,7 @@ project → building → outline → floors → partitions → room labels; step
 
 ## Editing and ownership
 
-- Envelope geometry: `set_building_outline` or `set_floor_outline`. Use `apply_geometry_batch` for wall changes and partition removal. Removing a partition recalculates room division. Re-read IDs after splits and merges.
+- Envelope geometry: `set_building_outline` or `set_floor_outline`. Use KBS `wallEdit` and `wallRemove` for walls and `slabAdd`, `slabEdit` or `slabRemove` for slabs. Use `apply_geometry_batch` for a new wall path or a 3D slab surface. Removing a partition recalculates room division. Re-read IDs after splits and merges.
 - There are no room creation/removal, room merge/split, wall joining, boundary repair or legacy blueprint-build tools. Shared partitions exist once. A room label does not move walls, installations or slabs; a room cannot be deleted as a physical element.
 - Send the current `modelVersion` on every versioned mutation; on a conflict read the model and plan again. Inspect results for the current version, created IDs and validation feedback.
 

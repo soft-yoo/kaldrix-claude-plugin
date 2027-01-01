@@ -25,8 +25,8 @@ per cable / pipe kind, protection devices and fittings.
 4. `list_installation_circuits` / `get_installation_circuit_layout`: `routeLength`, `totalLength` (with reserve;
    radiator supply/return × 2, underfloor loops once), fittings, warnings (`SOURCE_MISSING`, `POINT_UNREACHABLE`,
    `DRAIN_DEPTH_EXCEEDED`…).
-   - Fix with `update_installation_circuit` (`addPointIds`, `removePointIds`, `routingLevel`, `levelOffset`,
-     `faceOffset`, `slope`, `reserveFactor`). To delete a circuit and keep its points use an approved KBS `circuit remove` plan.
+   - Fix with KBS [`circuitEdit`](kbs-installations.md) (`addPoints`, `removePoints`, `level`, `levelOffset`,
+     `faceOffset`, `slope`, `reserve`). The typed tool is `update_installation_circuit`. To delete a circuit and keep its points use an approved KBS `circuit remove` plan.
    - Removing a member leaves the physical point. KBS `point remove` removes the point plus its circuit
      memberships and branch waypoints. `sourcePointId` changes the source; `clearSource=true` leaves none.
    - `routeOverrides: [{targetPointId, waypoints:[{x,y}]}]` adjusts branches in plan metres; each entry replaces its

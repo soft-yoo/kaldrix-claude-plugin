@@ -23,9 +23,10 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
   `label` for straight divisions and names. Use KBS `wallPath` for a polyline or another wall
   type and `wallDistance` for spacing between parallel walls. Reread room IDs before `label_room` for room functions or separate ceiling heights.
 - For centres on saved wall axes group `door` and `window` steps. Use a separate KBS `openingIntent` plan for style or room selectors.
-- For mixed edits outside KBS use `apply_geometry_batch` (`kaldrix://projects/geometry-batch-example`). `labelRooms` =
-  `label_room`, `updateSlabs` = part of `update_slab`, `createPartitions` defines new partition axes.
-  Use `updateWalls` for wall changes, `createSlabs` for standalone slabs and `removals` for WALL and SLAB.
+- For saved walls, slabs and rooms use KBS `wallEdit`, `wallRemove`, `slabAdd`, `slabEdit`, `slabRemove` and `roomEdit`.
+- For mixed edits outside KBS use `apply_geometry_batch` (`kaldrix://projects/geometry-batch-example`). `createPartitions`
+  defines new partition axes.
+  Use `updateWalls` for a wall path, base elevation or vertical profile and `createSlabs` for a 3D slab surface.
   For INSTALLATION_POINT and INSTALLATION_CIRCUIT use [KBS removal plans](kbs-changes.md).
   For STRUCTURAL_MEMBER use `remove_structural_members` and for FRAMING_SYSTEM use KBS `structure` with REMOVE.
 - `add_balcony`: slab, railing and balcony door on an external wall in one write.
@@ -94,7 +95,7 @@ Follow live schemas, `nextTools` and `fixTools`. For supported changes use [KBS]
   point and suggest again; `missingSources.medium`: add that line with `update_installation_riser` or a compatible
   source. Save via `apply_installation_circuit_suggestions` with the returned `modelVersion`, same system filter and
   language.
-- Manual circuits: `get_installation_circuit_selection` → its `modelVersion` in `create_installation_circuit` /
+- Manual circuits: prefer [KBS circuits](kbs-installations.md). Typed path: `get_installation_circuit_selection` → its `modelVersion` in `create_installation_circuit` /
   `update_installation_circuit`; point ids from `list_installation_points`; `spec` from
   `get_installation_conduit_catalog` `allowedSpecs`. Whole floor: prefer suggest + apply. Adding points to an existing
   circuit: selection with `editingCircuitId`. Shared junctions and 3D edges: `update_installation_circuit`

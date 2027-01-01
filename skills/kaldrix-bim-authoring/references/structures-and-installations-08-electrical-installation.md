@@ -10,6 +10,6 @@
    local MVHR unit feeds risers even when it also serves local diffusers.
 4. `apply_installation_circuit_suggestions` with the same `system`.
 5. `list_installation_circuits` → metres per cable (`totalLength` with reserve), fittings, warnings; fix with
-   `update_installation_circuit`.
+   KBS [`circuitEdit` or `circuitRoute`](kbs-installations.md).
 6. Estimate: `INSTALLATION_POINT_COUNT` per point kind + `CIRCUIT_LENGTH` per cable spec + `CIRCUIT_COUNT` per
    protection (B10/B16) + `CIRCUIT_FITTING_COUNT` (`BOX`).
