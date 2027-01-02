@@ -2,8 +2,8 @@
 
 Use these commands inside KBS. If `search_tools` suggests `search_operations` for a former tool,
 look up the command below and check `describe_operation`. Follow the [review workflow](review-building-script.md).
-Each example is a separate proposal. Substitute the current building, floor, target UUIDs and version
-from the project. Use literal measurements. Use one command kind for walls, openings, layers and installation points. Foundation steps can be grouped together. Show the complete
+Each example works alone or as a part of a [combined plan](kbs-combined-plan.md). Substitute the current building, floor, target UUIDs and version
+from the project. Use literal measurements. Show the complete
 `preview_operation` result and obtain approval before `execute_operation`.
 
 For a verified site use `change site "siteFloorUUID" version 7` instead of the building header.
@@ -121,7 +121,7 @@ Read `get_foundation` for the target building. Verify the current kind, version,
 quantities, warnings and wall IDs. If a sketch controls the requested dimension, use the
 [bound parameter](kbs-changes.md) and its reviewed value. Leave imported IFC copies read-only.
 Use up to 32 foundation steps for one existing building. Apply them in order. Include at most
-one section, one outline and one edit per existing wall. Do not mix in other commands or bindings.
+one section, one outline and one edit per existing wall. Do not use bindings.
 A failed step cancels the group. Present the full preview for approval and save it once.
 Read `get_foundation` again to verify quantities and the IDs of newly drawn walls.
 
@@ -168,10 +168,10 @@ Use `inspect_project` with FLOOR and the current version. Read `project.selected
 Match `roofId`, `scopeType`, `recipe` and `secondPitchDegrees`. Check `framingSystemIds` against
 `framingSystemCount` for FIT. A storey can already have a roof after an attic change.
 Check [sketch bindings](kbs-changes.md#changing-a-roof) before editing a saved sketch.
-Keep `roofCovering` and `roofAccessories` in a separate plan when only those settings change.
+Use `roofCovering` and `roofAccessories` when only those settings change.
 
 Check `describe_operation` for `roofEdit`. Use one step per floor, up to 16 different floors of one building
-at the same version, and no other commands or bindings. Each step needs the floor UUID after `on`.
+at the same version, without bindings. Each step needs the floor UUID after `on`.
 All actions need `projects.read` and `projects.write`. UPDATE, REMOVE and FIT also need `projects.delete`.
 
 ### Create from the floor outline

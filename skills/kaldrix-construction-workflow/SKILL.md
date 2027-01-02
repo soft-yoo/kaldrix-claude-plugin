@@ -1,6 +1,6 @@
 ---
 name: kaldrix-construction-workflow
-description: Use for multi-step Kaldrix construction work such as preparing a house quote, taking an accepted offer through delivery, authoring a project model, planning installation work, or recording existing invoices. Use focused project-review or estimate-review skills for a simple read-only review.
+description: Use for multi-step Kaldrix construction work such as preparing a house quote, taking an accepted offer through delivery, or recording existing invoices. For model or installation authoring alone use kaldrix-bim-authoring. For a simple read-only review use kaldrix-project-review or kaldrix-estimate-review.
 ---
 
 # Coordinate a construction workflow

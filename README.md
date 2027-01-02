@@ -96,12 +96,12 @@ Sign in to Kaldrix in your browser and choose the right company. The package con
   upload address that the Kaldrix server returns. Small files go through the MCP server.
 - Sign-in uses OAuth in Claude. The plugin sends no other data and stores no passwords or tokens.
 
-Privacy policy: [kaldrix.pl/app-privacy.html](https://kaldrix.pl/app-privacy.html).
+Privacy policy: [kaldrix.pl/app-privacy-en.html](https://kaldrix.pl/app-privacy-en.html).
 
 This repository is generated from the Kaldrix sources; changes made here are overwritten.
 
-Help: [kaldrix.pl/integracje.html](https://kaldrix.pl/integracje.html) ·
-[Privacy](https://kaldrix.pl/app-privacy.html) · [Terms](https://kaldrix.pl/app-terms.html)
+Help: [kaldrix.pl/integrations.html](https://kaldrix.pl/integrations.html) ·
+[Privacy](https://kaldrix.pl/app-privacy-en.html) · [Terms](https://kaldrix.pl/app-terms-en.html)
 
 ---
 

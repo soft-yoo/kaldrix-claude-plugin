@@ -6,9 +6,9 @@
   "author": {
     "name": "Soft-Yoo Piotr Kosmala"
   },
-  "homepage": "https://kaldrix.pl/integracje.html",
+  "homepage": "https://kaldrix.pl/integrations.html",
   "repository": "https://github.com/soft-yoo/kaldrix-claude-plugin",
   "license": "MIT",
-  "privacyPolicyUrl": "https://kaldrix.pl/app-privacy.html",
+  "privacyPolicyUrl": "https://kaldrix.pl/app-privacy-en.html",
   "icon": "./.claude-plugin/icon.png"
 }

@@ -31,6 +31,7 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
   `set_floor_plan_underlay`. The same scopes and confirmation: `create_building_floor` (an upper floor can move and
   rebuild an existing roof).
 - Use [KBS structure](references/kbs-structure.md) for joists, post frames, suspended ceilings and independent beams or posts. For a saved framing system use REMOVE or EXPLODE only with explicit approval.
+- Use [KBS outlines and layers](references/kbs-outlines-and-layers.md) for polygon outlines, moving a building, copying a storey, layer sets and route groups.
 - Use [KBS installations](references/kbs-installations.md) for circuits, routed lines, risers and room underfloor heating.
 - For roof geometry on saved floors use [KBS `roofEdit`](references/kbs-saved-edits.md#edit-a-roof-on-a-saved-building).
   CREATE needs `projects.read` and `projects.write`. UPDATE, FIT and REMOVE also need `projects.delete`.
@@ -38,15 +39,15 @@ For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-wor
   [saved model edits](references/kbs-saved-edits.md). For a renovation or flat without a
   drawing use [rooms by dimensions](references/kbs-rooms-by-dimensions.md). KBS `buildUp`, `pointUpdate`, `foundationOutline` and `foundationWallRemove` need `projects.delete`
   in addition to `projects.read` and `projects.write`.
-- For installation deletions use [KBS point or circuit removal](references/kbs-changes.md), one floor and kind at a time.
+- For installation deletions use [KBS point or circuit removal](references/kbs-changes.md).
 - For existing wall openings use KBS `opening update` or `opening remove` in a reviewed change plan.
 - `projects.write` + confirmation: `update_build_up`, `copy_to_floor`. Only `projects.write`:
   `set_building_outline`, `update_structural_member`.
 - `set_project_location`: `project-settings.write`, `project-settings.delete` and confirmation.
 - Saved viewpoints and texture removal: `graphics.write` and `graphics.delete`.
-- Use KBS `wallEdit`, `wallRemove`, `slabAdd`, `slabEdit` and `slabRemove` for saved walls and slabs, one command kind per plan
-  ([saved model edits](references/kbs-saved-edits.md)). Keep `apply_geometry_batch` for a new wall path, base elevation or
-  sloped top, for a 3D slab surface and for different edits that must be saved together.
+- Use KBS `wallEdit`, `wallRemove`, `slabAdd`, `slabEdit` and `slabRemove` for saved walls and slabs. Combine different saved-building changes in one plan
+  ([saved model edits](references/kbs-combined-plan.md)). Keep `apply_geometry_batch` for moving a wall path,
+  base elevation or sloped top and for a 3D slab surface.
   Labels and removals require `projects.delete` and confirmation, wall/slab updates require
   confirmation and add-only batches need write access ([batch example](references/geometry-batch-example.md)).
 - Use only repairs offered in `availableActions[]` for this floor and version. Follow `nextTools` and `toolArguments`.

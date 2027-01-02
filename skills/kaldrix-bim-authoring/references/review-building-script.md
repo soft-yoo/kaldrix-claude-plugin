@@ -24,7 +24,8 @@ A missing command or failed preview never authorizes a different write.
    For a sketch adjustment use the three fields below instead. Leave IFC references read-only.
 4. Check `result.plan`. For `INVALID`, fix the issue at its location and recheck. For `BLOCKED`, explain
    the rules. For `READY`, show version, affected elements, opening hosts, room areas, roof and framing
-   warnings. Check `totalRoomChanges` against `rooms` and identify omitted details. Stop here for
+   warnings. Check `totalRoomChanges` against `rooms` and identify omitted details.
+   [Look at the drawing](kbs-combined-plan.md#look-before-you-ask) before asking for approval. Stop here for
    preview-only requests. If any step fails, correct the proposal and preview the whole document
    again. Never split a failed plan into separate writes.
 5. For a requested save send `execute_operation` with the same project, version, `previewId` and a fresh
@@ -58,8 +59,8 @@ names. Declare length bindings with `let split = 4m` before steps and use `$spli
 - **Existing building, ordered steps.** Use `change building "UUID" version 7 {` with the inspected UUID
   and model version. Use a single storey for `partition`, openings on that new partition or `label`.
   For a saved wall, inspect `kind: "WALL"` by `elementId` and match its `floorId` to the building.
-  The wall identifies the storey. For new openings with exact axis centres, use only `door` and `window`
-  steps in one change, for example
+  The wall identifies the storey. Different commands can [share one plan](kbs-combined-plan.md).
+  For new openings with exact axis centres use `door` and `window` steps, for example
   `window O2 on "474a636a-a421-4d70-ab3e-a59560230606" center 5m width 120cm height 140cm sill 90cm`.
   Quote each inspected wall UUID and use literal lengths without bindings. Choose a unique unused alias
   for each opening across the plan and the whole sketch. A duplicate alias can yield
@@ -91,17 +92,15 @@ also use `Edge0` through `Edge3` on their current floor. These exterior axes run
 
 ## Changes on saved elements
 
-Inspect each target. Keep each group in a versioned `change building` or supported `change site`.
-Group saved-wall openings together, group `takeoff` changes separately, or combine the
-[building shell commands](#building-shell-changes). Group [roof edits](kbs-saved-edits.md#edit-a-roof-on-a-saved-building)
-by building, one per floor. Use one step per plan for the remaining operations below. Never guess settings.
+Inspect each target and use a versioned `change building` or supported `change site`.
+[Combine commands](kbs-combined-plan.md) unless that page gives them their own plan. Never guess settings.
 
 - `surface` applies a supported preset to the entire managed floor or ceiling, including its layers.
 - `takeoff` changes only whether the shared floor or ceiling counts in quantities. Inspect the
   `FLOOR` and confirm its building, UUID and version. Choose `FLOOR` or `CEILING` and `include` or
   `exclude` as requested. This needs `projects.read` and `projects.write` without `projects.delete`.
   Keep the geometry and layers intact. Review the quantity impact and check affected estimate
-  sources separately. Group only `takeoff` steps with distinct pairs of floor UUID and kind.
+  sources separately. Use distinct pairs of floor UUID and kind.
   See the [example](kbs-forms.md#change-the-quantity-takeoff).
 - `rafters` and `chimney` use the selected floor's `raftersSource` or `chimneySource` where available.
   Verify all proposed values, the roof and the system identity. Review `plan.raftersChange` or
@@ -111,7 +110,6 @@ by building, one per floor. Use one step per plan for the remaining operations b
   on the same wall face. Keep the board position and both heights on update. Check the route.
 - For `installation`, match `project.installationLines`, the floor, building and current length.
   Change only the length of a free straight line. Keep its start, direction and elevation.
-- `route`, `cladding` and `roof` each need their own preview.
 
 For [targeted changes](kbs-changes.md), read the matching section for an opening, foundation,
 installation, roof or facade patch. It also covers comparing an estimate before saving.
@@ -119,10 +117,9 @@ installation, roof or facade patch. It also covers comparing an estimate before 
 ## Building shell changes
 
 Use `projects.read` and `projects.write`. Look up `groundFloor`, `lintel` and `attic` with
-`search_operations` and check each requested command with `describe_operation`. Combine only
-the requested shell steps for one existing building. Set the ground floor once, each lintel once
+`search_operations` and check each requested command with `describe_operation`. Combine
+only the requested steps for one existing building. Set the ground floor once, each lintel once
 per opening and the attic once per storey.
-Never mix saved-wall openings, takeoff changes or other steps into this group.
 Replace the sample IDs and version with inspected values.
 
 ```kbs

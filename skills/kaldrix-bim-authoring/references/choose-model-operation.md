@@ -36,14 +36,14 @@ change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
 Include only requested edits, once per opening. The update retains the opening UUID.
 Measure `offset` from the start of the wall axis to the near edge. To keep the center,
 subtract half the new width from the current center. Use `describe_operation` for field order.
-Keep insertions and other commands in separate plans. Preview the entire change, identify removals
+Other changes can share [this plan](kbs-combined-plan.md). Preview the entire change, identify removals
 and request approval once. Saving requires `projects.read`, `projects.write` and `projects.delete`.
 For a suggested validation repair use the returned `nextTools` and `toolArguments` instead.
 
 ## Edit the existing roof
 
 For geometry, removal or wall-plate alignment use [`roofEdit`](kbs-saved-edits.md#edit-a-roof-on-a-saved-building).
-For covering and accessories only, use the separate plan below.
+For covering and accessories only, use the plan below.
 
 Inspect with `kind: "FLOOR"` and the floor UUID as `elementId`. Match one `roofOptions` entry by
 `roofId`. Check `roofCount` before assuming the list is complete. Keep the outline and framing intact.
@@ -59,6 +59,6 @@ change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
 
 Include only the requested commands. Use `type auto` to restore the default covering. When changing
 accessories always include both flags, preserving saved values for flags the user did not mention.
-Omit optional fields to keep their current values. Keep other edits in a separate plan.
+Omit optional fields to keep their current values.
 Use `preview_operation` with the complete script as `source`. Show the changes and warnings.
 For a requested save, follow the approval rules for `execute_operation` and verify the resulting version.

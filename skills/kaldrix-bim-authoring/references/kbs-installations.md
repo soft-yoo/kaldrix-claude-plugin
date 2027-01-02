@@ -9,7 +9,7 @@ change building "0aebbcea-8c28-402e-a93a-7965035273b2" version 7 {
 }
 ```
 
-Replace the sample IDs and version. Repeat one command for different elements of one storey. Keep riser commands single. Write fields in this order:
+Replace the sample IDs and version. Different commands can share [one plan](kbs-combined-plan.md). Write fields in this order:
 
 - `circuitAdd on FLOOR medium M points "ID,ID" [source ID] [spec S] [protection P] [rcd R] [topology T] [level L] [reserve 0.1] [name N]`
 - `circuitEdit on FLOOR circuit ID [source ID] [addPoints "ID"] [removePoints "ID"] [spec S] [protection P] [name N]`. `points` replaces the whole list. `clearSource`, `clearProtection`, `clearRcd`, `clearTopology` and `clearRoute` take `on`.

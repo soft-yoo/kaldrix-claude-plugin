@@ -54,7 +54,7 @@ change site "88a770fa-0d83-44a4-85e8-1f72962655ee" version 12 {
 }
 ```
 
-Use one kind, one floor and distinct IDs per plan. To detach a member and keep both the circuit and
+On a site use one kind per plan. Use distinct IDs. To detach a member and keep both the circuit and
 the point, use KBS `circuitEdit` with `removePoints` ([installations](kbs-installations.md)). Never delete a riser point on its own.
 Review any affected routes and quantities before asking for approval. Use `preview_operation` with
 the complete text. Only after approval of a READY plan use `execute_operation` with the returned

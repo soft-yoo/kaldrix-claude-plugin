@@ -56,11 +56,10 @@ Signing, completing, a paper signature and contract cancellation need the respon
 Use `create_quick_house` for a new standard house with a priced estimate. For a custom model or a supported edit, prefer KBS. Inspect the project with `inspect_project`, then use `search_operations` and `describe_operation`. Check contract version 1. Send one `kbs 1` document in `source` to `preview_operation` with the inspected `expectedModelVersion`. For one editable sketch length use `sketchBuildingId`, `parameter` and absolute `value` with units instead. Present the `READY` result. Only after explicit approval of that exact preview call `execute_operation` with the same project and version, `previewId`, a stable `idempotencyKey` and `confirm=true`. Inspect the saved result. Never bypass a refusal. Read the review workflow in `kaldrix://mcp/agent-workflow`.
 
 For supported changes send the full `.kbs` text as `source`, never a path or code. In one versioned
-`change building` group saved-wall `door` and `window` steps with unique aliases, quoted wall UUIDs
-and literal lengths. A separate document may group `takeoff` steps on distinct floor and kind pairs.
-For an existing building, use a separate group of `groundFloor`, `lintel` and `attic` steps with
-`projects.read` and `projects.write`. Inspect the target floors and opening IDs first.
-Do not mix groups or add other steps. Preview and approve the whole change once. Never split a failed
+`change building` combine all requested changes of a saved building, in order, with quoted UUIDs and
+literal lengths. Each step sees the previous result and one error rejects the plan. Use the same
+command on an element once. Give `resize`, `footing`, `raft`, `roof`, `rafters`, `chimney`, `cladding`,
+`surface`, `installation`, `route` and `outlet` their own plan. Inspect the target IDs first. Preview and approve the whole change once. Never split a failed
 proposal into separate writes. Choose the relevant steps below. Use specialist tools only for work outside KBS.
 
 1. `get_projects` / `get_project_detail`, or `create_project` (needs `project-settings.write`, as in the app).
@@ -68,8 +67,8 @@ proposal into separate writes. Choose the relevant steps below. Use specialist t
 3. For a polygon use `set_building_outline` with the outer-face `outline` and positive `wallThickness` in metres.
 4. For a separate storey use `create_building_floor` with that building UUID and absolute elevation in project metres.
 5. From `get_floor_detail` read wall `axis` points and `envelopeEdgeIndex` (0 is valid). For a polyline use KBS `wallPath` with axes entirely within the outline and connected to existing axes. Use `label_room` for a room function.
-6. For quantities on the shared floor or ceiling, use KBS `takeoff` as a separate reviewed proposal.
-7. Use KBS `openingIntent` for groups or cut-outs on physical walls. Keep each command kind in its own reviewed plan, including `wallDistance` for parallel wall spacing, `buildUp` for layers and `pointAdd` or `pointUpdate` for installation points.
+6. For quantities on the shared floor or ceiling, use KBS `takeoff`.
+7. Use KBS `openingIntent` for groups or cut-outs on physical walls. Use `wallDistance` for parallel wall spacing, `buildUp` for layers and `pointAdd` or `pointUpdate` for installation points.
 8. For saved roof geometry, use KBS `roofEdit` with CREATE, UPDATE, FIT or REMOVE. Review `plan.roofEdits` for lost openings, framing and walls before requesting approval.
 9. Use `plan_floor_installations` with INSTALLATION_DESIGN at the reviewed floor version for the requested trades. Follow SOURCE → POINTS → CONNECT. Use INSTALLATIONS for points or room presets. Preview `suggest_installation_circuits` before `apply_installation_circuit_suggestions`, or `create_installation_circuit` for a deliberate manual route. Re-read the plan after saving.
 10. `validate_project_geometry` for the project; `render_floor_svg` per floor.
