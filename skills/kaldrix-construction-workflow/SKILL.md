@@ -1,6 +1,6 @@
 ---
 name: kaldrix-construction-workflow
-description: Use for multi-step Kaldrix construction work such as preparing a house quote, taking an accepted offer through delivery, authoring a project model, planning installation work, or recording existing invoices. Use focused project-review or estimate-review skills for a simple read-only review.
+description: Use for multi-step Kaldrix construction work such as preparing a house quote, taking an accepted offer through delivery, or recording existing invoices. For model or installation authoring alone use kaldrix-bim-authoring. For a simple read-only review use kaldrix-project-review or kaldrix-estimate-review.
 ---
 
 # Coordinate a construction workflow
@@ -15,7 +15,9 @@ When the user asks how their company works, use `search_approved_memory` if avai
 
 ## Start with the smallest relevant reference
 
-Without loaded session guidance, call `describe_kaldrix_mcp` without arguments for the compact startup contract. Read the live schema before calling: it gives current tool names, fields, units, side effects and confirmation requirements. Replacing saved data needs user review before `confirm=true`; contract, warranty, crew assignment, time entry, task and invoice due-date/stage updates (also first assignments) need write and delete scopes of their area — see [permissions](references/permissions.md).
+Use `/mcp` and the [startup and discovery rules](references/startup-and-discovery.md). For BIM prefer the [KBS workflow](../kaldrix-bim-authoring/references/review-building-script.md), starting with `search_operations` and `describe_operation` after inspection. For other tools, fetch the exact schema with `search_tools` in this session. Call direct tools by name. For `direct:false`, follow `invokeWith` with `name` and `arguments`. Check [data sharing](references/data-sharing.md) for `internalWhen`. If the agent only offers `call_tool` and omits `invokeWith`, use `call_tool` with the original checks.
+
+Read the live schema before calling. Replacing saved data needs user review before `confirm=true`; contract, warranty, crew assignment, time entry, task and invoice due-date/stage updates (also first assignments) need write and delete scopes of their area. See [permissions](references/permissions.md).
 
 Pick one row and read only its files; open another reference when the task reaches that stage or data exposes a dependency.
 

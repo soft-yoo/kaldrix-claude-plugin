@@ -83,7 +83,7 @@ shell); wall and slab services price build-up layers only; saved sources are ski
 priced by SHELL). New matching sources get complementary positions even for a used service.
 `review_estimate_against_model` lists `uncoveredInstallations` and `uncoveredFinishing` once the estimate prices
 an element of that stage; windows drawn later appear in `newElements`. New automatic FINISHING positions may
-also propose matching ordinary rooms, including one split off by `create_partition`, within their original work
+also propose matching ordinary rooms, including one split off by KBS `wallPath`, within their original work
 section; floor-local rules of older or manually scoped positions stay. New elements are never added by
 themselves: accept them with `apply_estimate_model_changes`, or explicitly repeat FINISHING to add missing
 sources as complementary positions without changing earlier rows. To deliberately change selected scopes:

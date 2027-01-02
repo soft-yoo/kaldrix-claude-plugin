@@ -17,7 +17,7 @@ Company modules:
 - **INSTALLATIONS**: simple installation points, plain installation lines/groups and their dedicated reads.
 - **INSTALLATION_DESIGN** (depends on INSTALLATIONS): circuits, risers, routed networks, planning guides, HVAC, automation.
 - **STRUCTURES**: structural authoring and previews, incl. roof framing (`ROOF_RAFTERS`, roof members), frame layouts (`get_wall_frame`, `get_slab_frame`), suspended ceilings, timber joists.
-- **PROJECTS**: basic roof geometry, roof takeoff and build-ups (`list_build_ups`, `create_build_up_from_template`, `assign_build_up`…).
+- **PROJECTS**: basic roof geometry, roof takeoff and build-ups (`list_build_ups`, `create_build_up_from_template`, KBS `buildUp`…).
 - **ESTIMATES**: estimate tools.
 
 Saved model inspection (`list_elements` / `get_element`, saved framing reads) grants no specialist authoring access; project visibility and read scopes still apply. See [plan and module access](plan-and-module-access.md) for current and legacy entitlements. On a module refusal inspect `list_tool_profiles.unavailableToolGroups`: the owner can enable an included module; an excluded module needs plan review. Never retry the refusal or bypass it with a generic batch.

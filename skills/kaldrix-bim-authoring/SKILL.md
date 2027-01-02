@@ -1,6 +1,6 @@
 ---
 name: kaldrix-bim-authoring
-description: Use for detailed Kaldrix BIM model authoring, floor geometry, building outlines, structural framing, installation circuits or risers, plan-image interpretation and scene graphics. For a complete client quote or project delivery, start with kaldrix-construction-workflow.
+description: Use for Kaldrix Building Script (KBS), BIM model authoring, floor geometry, building outlines, structural framing, installation circuits or risers, plan-image interpretation and scene graphics. For a complete client quote or project delivery, start with kaldrix-construction-workflow.
 ---
 
 # Author a Kaldrix model with focused guidance
@@ -8,6 +8,18 @@ description: Use for detailed Kaldrix BIM model authoring, floor geometry, build
 The connected MCP server owns current schemas, identities, permissions, available operations, geometry, routing and
 quantities. This skill explains the workflow; it never grants access or replaces backend rules. Read
 [plan and module access](references/plan-and-module-access.md) before choosing specialist tools.
+For other tools, fetch the exact schema with `search_tools` in this session. Call direct tools by name. For `direct:false`, follow `invokeWith` with `name` and `arguments`. See [discovery](../kaldrix-construction-workflow/references/startup-and-discovery.md).
+
+## Reviewed building scripts
+
+[Choose a model operation](references/choose-model-operation.md) for KBS, roof options and specialist tools.
+
+Prefer the [reviewed KBS workflow](references/review-building-script.md) whenever the live catalog supports the task.
+For a rectangular house, preview the outline, storeys, straight partitions, room labels and openings together.
+For edits, distinguish a change document from an adjustment to a saved sketch. Read [worked examples](references/kbs-forms.md).
+For a complete IFC or KBS file read [building files](references/building-files.md).
+Send the complete `.kbs` text as `source`. Keep supported steps together for one preview and approval.
+Inspect first. Show the exact preview and request approval before saving. Keep specialist tools for cases outside KBS.
 
 ## Confirmation and scopes
 
@@ -15,19 +27,34 @@ Review changes with the user before setting `confirm=true`. Ask before `approve_
 For parcel lookups or 3D links, check [data sharing](../kaldrix-construction-workflow/references/data-sharing.md) first. Explain the audience, selected layers and any permission to copy hidden layers.
 
 - `projects.write` + `projects.delete` + confirmation, also on a first save: `set_floor_outline`, `label_room`,
-  `assign_build_up`, `update_framing_member`, `update_installation_point`, `transform_structural_members`,
+  `update_framing_member`, `transform_structural_members`,
   `set_floor_plan_underlay`. The same scopes and confirmation: `create_building_floor` (an upper floor can move and
-  rebuild an existing roof), `fit_roof_to_wall_plates`, `update_opening`.
+  rebuild an existing roof).
+- Use [KBS structure](references/kbs-structure.md) for joists, post frames, suspended ceilings and independent beams or posts. For a saved framing system use REMOVE or EXPLODE only with explicit approval.
+- Use [KBS outlines and layers](references/kbs-outlines-and-layers.md) for polygon outlines, moving a building, copying a storey, layer sets and route groups.
+- Use [KBS installations](references/kbs-installations.md) for circuits, routed lines, risers and room underfloor heating.
+- For roof geometry on saved floors use [KBS `roofEdit`](references/kbs-saved-edits.md#edit-a-roof-on-a-saved-building).
+  CREATE needs `projects.read` and `projects.write`. UPDATE, FIT and REMOVE also need `projects.delete`.
+- For polyline walls, spacing, layers, opening placement, foundations and installation points, read
+  [saved model edits](references/kbs-saved-edits.md). For a renovation or flat without a
+  drawing use [rooms by dimensions](references/kbs-rooms-by-dimensions.md). KBS `buildUp`, `pointUpdate`, `foundationOutline` and `foundationWallRemove` need `projects.delete`
+  in addition to `projects.read` and `projects.write`.
+- For installation deletions use [KBS point or circuit removal](references/kbs-changes.md).
+- For existing wall openings use KBS `opening update` or `opening remove` in a reviewed change plan.
 - `projects.write` + confirmation: `update_build_up`, `copy_to_floor`. Only `projects.write`:
   `set_building_outline`, `update_structural_member`.
 - `set_project_location`: `project-settings.write`, `project-settings.delete` and confirmation.
 - Saved viewpoints and texture removal: `graphics.write` and `graphics.delete`.
-- Batches: labels need `projects.delete` and confirmation, wall/slab updates confirmation, add-only batches only
-  write access ([batch example](references/geometry-batch-example.md)).
-- Geometry validation returns `availableActions[].nextTools` with the tool that executes each action and
-  `toolArguments` with its arguments: `actionId` for an `execute_*_action` tool, or target IDs for a plain removal or
-  roof-fit tool. Send the action's `modelVersion` as `expectedModelVersion`; every such repair needs `projects.delete`
-  and user confirmation. There is no generic action executor.
+- Use KBS `wallEdit`, `wallRemove`, `slabAdd`, `slabEdit` and `slabRemove` for saved walls and slabs. Combine different saved-building changes in one plan
+  ([saved model edits](references/kbs-combined-plan.md)). Keep `apply_geometry_batch` for moving a wall path,
+  base elevation or sloped top and for a 3D slab surface.
+  Labels and removals require `projects.delete` and confirmation, wall/slab updates require
+  confirmation and add-only batches need write access ([batch example](references/geometry-batch-example.md)).
+- Use only repairs offered in `availableActions[]` for this floor and version. Follow `nextTools` and `toolArguments`.
+  For `execute_geometry_action` keep the exact `kind` and `actionId`. For `REMOVE_ROOF` and `FIT_ROOF_TO_WALL_PLATES`
+  send the returned `source` and `expectedModelVersion` with `projectId` to `preview_operation`.
+  Review [affected elements](references/kbs-saved-edits.md#review-each-affected-roof) and obtain explicit
+  approval for the READY preview before `execute_operation`. These repairs require `projects.delete`.
 
 ## Choose the reference
 
@@ -51,7 +78,7 @@ so read the matching fragment, not the whole collection.
 
 ## Rules
 
-- Canonical sequence: project → building → outline → floors → partitions → room labels.
+- Resolve the project and building before planning geometry. Keep a single KBS proposal together.
 - Use IDs, `expectedModelVersion`, units and stable retry keys from actual tool contracts and reviewed state. A
   preview is not a saved operation.
 - Overwrites need the tool's explicit confirmation, even when reversible. Roof replacement and inputs that may remove

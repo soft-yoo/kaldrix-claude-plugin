@@ -26,6 +26,12 @@ https://api.kaldrix.pl/mcp
 
 If you don’t see the estimate, check the project, company and your access to prices. [Check the connection](#before-you-start) · [Update the plugin](https://code.claude.com/docs/en/discover-plugins)
 
+Use the same address for building scripts, estimates and other tasks. Claude initially sees up to 11 tools.
+It can look up other tools as needed, within your permissions. For model changes, review the KBS preview before approving the save.
+Try “Preview metal sheet roofing and snow guards on the existing roof in one KBS plan. Keep the slopes. Do not save.”
+
+Before approving sharing, check who will get access and whether Claude will also send an email. Creating a client portal link alone sends no email.
+
 We’re working on an official directory listing. If automatic updates are off, refresh the marketplace and update the plugin when a new version is available.
 
 ## What you can do
@@ -90,12 +96,12 @@ Sign in to Kaldrix in your browser and choose the right company. The package con
   upload address that the Kaldrix server returns. Small files go through the MCP server.
 - Sign-in uses OAuth in Claude. The plugin sends no other data and stores no passwords or tokens.
 
-Privacy policy: [kaldrix.pl/app-privacy.html](https://kaldrix.pl/app-privacy.html).
+Privacy policy: [kaldrix.pl/app-privacy-en.html](https://kaldrix.pl/app-privacy-en.html).
 
 This repository is generated from the Kaldrix sources; changes made here are overwritten.
 
-Help: [kaldrix.pl/integracje.html](https://kaldrix.pl/integracje.html) ·
-[Privacy](https://kaldrix.pl/app-privacy.html) · [Terms](https://kaldrix.pl/app-terms.html)
+Help: [kaldrix.pl/integrations.html](https://kaldrix.pl/integrations.html) ·
+[Privacy](https://kaldrix.pl/app-privacy-en.html) · [Terms](https://kaldrix.pl/app-terms-en.html)
 
 ---
 
@@ -120,6 +126,12 @@ https://api.kaldrix.pl/mcp
 > Ile kosztuje dach w projekcie Dom przy Dębowej? Podaj też nazwę kosztorysu, z którego bierzesz kwotę. Niczego nie zmieniaj.
 
 Jeśli Claude nie widzi kosztorysu, sprawdź nazwę projektu, wybraną firmę i dostęp do cen. [Jak sprawdzić połączenie](#zanim-zaczniesz) · [Jak zaktualizować wtyczkę](https://code.claude.com/docs/en/discover-plugins)
+
+Ten sam adres służy do pracy ze skryptami budowlanymi, kosztorysami i innymi zadaniami. Na początku Claude widzi
+do 11 narzędzi. W razie potrzeby wyszukuje kolejne w ramach Twoich uprawnień. Przed zapisem zmian w modelu sprawdź podgląd planu KBS.
+Wypróbuj „Pokaż w KBS pokrycie z blachy i płotki śniegowe na istniejącym dachu. Zachowaj połacie. Nic nie zapisuj.”
+
+Przed zatwierdzeniem udostępnienia sprawdź, kto uzyska dostęp i czy Claude wyśle też e-mail. Samo utworzenie linku do portalu inwestora nie wysyła wiadomości.
 
 Pracujemy nad dodaniem Kaldrix do oficjalnego katalogu. Jeśli automatyczne aktualizacje są wyłączone, po ukazaniu się nowej wersji odśwież katalog i zaktualizuj wtyczkę.
 

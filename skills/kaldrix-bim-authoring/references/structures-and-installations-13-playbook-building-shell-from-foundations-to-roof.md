@@ -5,17 +5,19 @@ systems on a floor; the backend computes parts, quantities and warnings at read 
 removed by the backend from building technology and geometry — never create them; disable them instead.
 
 1. `set_building_construction` — `technology` (MASONRY / TIMBER_FRAME / REINFORCED_CONCRETE), `foundation`
-   (STRIP_FOOTING / RAFT / NONE; RAFT gives a managed RAFT_FOUNDATION), `groundLevel`. Once the outline exists,
-   `set_ground_floor_build_up` puts the matching ground-floor build-up (on grade or on raft) on the lowest floor slabs.
-   - Foundation outline: footings / raft follow the building outline by default. `set_foundation_outline` sets an own
-     outline (perimeter footings along its edges, raft = outline + overhang); omit the outline argument, rather than sending null, to follow the building outline again.
-   - Foundation wall: `update_construction_system` on STRIP_FOOTING with `params.footing.wallHeight` (from footing top;
+   (STRIP_FOOTING / RAFT / NONE; RAFT gives a managed RAFT_FOUNDATION), `groundLevel`. Once the lowest storey has floor slabs,
+   [KBS `groundFloor preset auto`](review-building-script.md#building-shell-changes) applies the matching build-up
+   on grade or on raft. Review the layers if the project already uses that template.
+   - Read `get_foundation` first. Group [KBS foundation edits](kbs-saved-edits.md#review-a-group-of-foundation-changes).
+     Use `foundationOutline path` for a separate boundary or `foundationOutline linked on` to follow the building again.
+   - For a strip footing set `foundationSection wallHeight` (from footing top,
      default up to level 0) and `wallMaterial` (CONCRETE_BLOCK default, EXPANDED_CLAY_BLOCK — block count in pcs plus
      mortar; MONOLITHIC_CONCRETE — concrete m³ plus two-sided formwork). Summary: `wallCourses`, `blockCount`.
-2. Outline, floors and partitions per `kaldrix://projects/house-building-workflow` (`set_building_outline`,
-   `create_building_floor`, openings with `add_openings_by_intent`).
+2. Prefer [KBS](review-building-script.md) for supported outlines, floors, partitions and openings.
+   Check whether the approved plan already contains the foundation or roof before adding either.
 3. `list_construction_systems` per floor — managed systems appear on their own; adjust with
-   `update_construction_system` (`params`, per-wall `overrides`, `enabled=false`). Single lintel: `set_opening_lintel`.
+   `update_construction_system` (`params`, per-wall `overrides`, `enabled=false`). For a single lintel,
+   use KBS `lintel` with the floor and opening UUIDs.
 4. Stairs / chimney / railings: `preview_construction_system` → `create_construction_system` (keep `createOpenings`
    true: stairwell in the ceiling and floor above, chimney openings through slabs and roof planes). Warning
    `fix = CUT_OPENINGS` = missing stairwell/chimney opening: add with `add_slab_opening` (kind STAIRWELL or CHIMNEY).
@@ -31,12 +33,16 @@ removed by the backend from building technology and geometry — never create th
    - Chimney slab openings belong to it (`ownerSystemId`): move/resize the chimney, not the opening
      (`SLAB_OPENING_OWNED_BY_SYSTEM`; same for a stairwell cut by stairs — update/remove the stairs; renaming the
      opening is allowed). Flashing is counted once per chimney (part `CHIMNEY_FLASHING`), not per roof opening.
-5. Attic: `set_floor_roof_space` (USABLE / NON_USABLE, `kneeWallHeight`) **before** `create_roof`; changing it later
-   rebuilds a roof created from the outline (a hand-drawn roof → `ROOF_SPACE_ROOF_EXISTS`).
-6. `create_roof` on the highest floor; a lower floor may get its own roof over the part not covered by a higher storey.
-7. Roof framing (`preview_framing_system` → `create_framing_system` `ROOF_RAFTERS`). Warning
-   `framing.warning.roofSupportHeights` → `fit_roof_to_wall_plates` (rebuilds the roof onto the wall crown;
-   `projects.write`, `projects.delete` and user-approved `confirm=true`).
+5. Set the top storey's `attic` usage and knee wall height in KBS before creating the roof.
+   A later knee wall change can rebuild a roof created from the outline. Stop on
+   `ROOF_SPACE_ROOF_EXISTS` for a hand-drawn roof. You can group `attic`, `groundFloor` and
+   `lintel` in one versioned change. Review the full preview before asking for approval.
+6. Use KBS `roof` for new builds. For a saved floor, check for an existing roof before proposing
+   [`roofEdit`](kbs-saved-edits.md#edit-a-roof-on-a-saved-building). A lower floor may have a roof over its exposed part.
+7. Prefer KBS `rafters` for a supported system. For specialist framing use `preview_framing_system`
+   → `create_framing_system` with `ROOF_RAFTERS`. Warning
+   `framing.warning.roofSupportHeights` may suggest `FIT_ROOF_TO_WALL_PLATES`. Review the
+   [returned KBS plan](kbs-saved-edits.md#review-each-affected-roof) and obtain approval before saving.
 8. `validate_project_geometry` — `CONSTRUCTION_*` warnings (e.g. `CONSTRUCTION_STOREYS_WITHOUT_STAIRS`).
 9. Estimate: `install_construction_starter_pack`, services with a part role (`CONSTRUCTION_*` rules), then
    `review_estimate_against_model` → `uncoveredShellSystems` = shell systems without a position.
@@ -56,4 +62,4 @@ removed by the backend from building technology and geometry — never create th
    Check the returned rates and version. If the model changed, read and review it again before writing.
 4. Project changes preserve local overrides. To restore inheritance on a building's slabs, use
    `set_building_construction` with `slabReinforcementRatioAuto=true` after user confirmation. For its raft, use
-   `update_foundation` with `automatic: ["RAFT_REINFORCEMENT_RATIO"]`.
+   KBS `foundationSection automatic "RAFT_REINFORCEMENT_RATIO"`.

@@ -7,7 +7,7 @@
 2. `create_framing_system`. Ceiling points (`LIGHT_POINT_CEILING`, `DETECTOR_CEILING`, `SUPPLY_DIFFUSER` /
    `EXTRACT_DIFFUSER`) at the old ceiling height follow the new ceiling.
 3. `validate_floor_geometry`: WARNING `FRAMING_CEILING_ABOVE_STRUCTURE` (grid reaches into slab / roof or leaves
-   < 5 cm) → action `LOWER_CEILING_UNDER_STRUCTURE` via `execute_lower_ceiling_under_structure_action`, or
+   < 5 cm) → action `LOWER_CEILING_UNDER_STRUCTURE` via `execute_geometry_action` with the returned `kind` and `actionId`, or
    `update_framing_system` with `clearElevation=true`. Points with their own height then get `MOVE_POINT_TO_CEILING`.
 4. Wool / vapour barrier above: ceiling build-up `SUSPENDED_CEILING_GK_WOOL` on the room's CEILING slab — the system
    keeps profiles, hangers and boards; the build-up only wool and membrane.

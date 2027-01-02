@@ -4,7 +4,7 @@ Points are outlets; circuits are routes between them and their source. The backe
 faces, through doors, vertical drops at every point; drains fall 2% toward the stack); the estimate measures metres
 per cable / pipe kind, protection devices and fittings.
 
-1. Source points on the floor (add via `add_installation_points`): `DISTRIBUTION_BOARD` (electrical), `WATER_MANIFOLD`
+1. Source points on the floor (add via KBS `pointAdd`): `DISTRIBUTION_BOARD` (electrical), `WATER_MANIFOLD`
    / `WATER_RISER` / `WATER_METER` (water), `DRAIN_STACK` (drainage), `HEAT_SOURCE` / `UFH_MANIFOLD` (heating),
    `GAS_METER` (gas).
 2. `suggest_installation_circuits` (read-only, optional `system`) groups free points per Polish practice: lighting
@@ -25,9 +25,9 @@ per cable / pipe kind, protection devices and fittings.
 4. `list_installation_circuits` / `get_installation_circuit_layout`: `routeLength`, `totalLength` (with reserve;
    radiator supply/return × 2, underfloor loops once), fittings, warnings (`SOURCE_MISSING`, `POINT_UNREACHABLE`,
    `DRAIN_DEPTH_EXCEEDED`…).
-   - Fix with `update_installation_circuit` (`addPointIds`, `removePointIds`, `routingLevel`, `levelOffset`,
-     `faceOffset`, `slope`, `reserveFactor`); delete with `remove_installation_circuits` (`confirm=true`, `projects.delete`).
-   - Removing a member leaves the physical point; `remove_installation_points` removes the point plus its circuit
+   - Fix with KBS [`circuitEdit`](kbs-installations.md) (`addPoints`, `removePoints`, `level`, `levelOffset`,
+     `faceOffset`, `slope`, `reserve`). The typed tool is `update_installation_circuit`. To delete a circuit and keep its points use an approved KBS `circuit remove` plan.
+   - Removing a member leaves the physical point. KBS `point remove` removes the point plus its circuit
      memberships and branch waypoints. `sourcePointId` changes the source; `clearSource=true` leaves none.
    - `routeOverrides: [{targetPointId, waypoints:[{x,y}]}]` adjusts branches in plan metres; each entry replaces its
      branch, empty waypoints restore it, `clearRouteOverrides=true` restores the whole automatic route. Creation also

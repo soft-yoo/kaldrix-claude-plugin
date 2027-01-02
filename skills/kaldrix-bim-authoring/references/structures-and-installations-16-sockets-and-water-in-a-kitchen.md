@@ -1,24 +1,26 @@
 ## Sockets and water in a kitchen
 
-1. `get_floor_detail` → kitchen `spaceId`, its outline and the wall behind the worktop.
-2. `add_installation_points`, one call for the whole kitchen (1–200 points, atomic). Wall kinds: set `wallId` and a
-   plan point on the room side — the backend projects it onto the wall face and derives the facing:
+1. Read `get_floor_detail` for the kitchen, outline and wall behind the worktop.
+2. Use a [reviewed KBS change](review-building-script.md) for all requested points on this floor.
+   Substitute the inspected building, model version, floor and wall UUIDs. Place wall fixtures
+   on the room side. The backend projects them onto the wall face and derives the facing.
 
-```json
-{"points":[
-  {"kind":"SOCKET_DOUBLE","planX":1.2,"planY":0.1,"wallId":"<wall>","height":1.1,"label":"Blat"},
-  {"kind":"SOCKET_DOUBLE","planX":2.4,"planY":0.1,"wallId":"<wall>","height":1.1,"label":"Blat"},
-  {"kind":"POWER_SOCKET_400V","planX":3.0,"planY":0.1,"wallId":"<wall>"},
-  {"kind":"WATER_SINK","planX":1.8,"planY":0.1,"wallId":"<wall>"},
-  {"kind":"DRAIN_SINK","planX":1.8,"planY":0.1,"wallId":"<wall>"},
-  {"kind":"WATER_DISHWASHER","planX":2.0,"planY":0.1,"wallId":"<wall>"},
-  {"kind":"LIGHT_POINT_CEILING","planX":2.0,"planY":1.8},
-  {"kind":"SWITCH","planX":0.3,"planY":3.5}
-]}
+```kbs
+kbs 1
+change building "9f624a51-e0ce-4f2c-8284-45eaa178a376" version 7 {
+    pointAdd on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" kind SOCKET_DOUBLE x 1.2m y 10cm height 1.1m wall "474a636a-a421-4d70-ab3e-a59560230606" label "Blat"
+    pointAdd on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" kind SOCKET_DOUBLE x 2.4m y 10cm height 1.1m wall "474a636a-a421-4d70-ab3e-a59560230606" label "Blat"
+    pointAdd on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" kind POWER_SOCKET_400V x 3m y 10cm wall "474a636a-a421-4d70-ab3e-a59560230606"
+    pointAdd on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" kind WATER_SINK x 1.8m y 10cm wall "474a636a-a421-4d70-ab3e-a59560230606"
+    pointAdd on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" kind DRAIN_SINK x 1.8m y 10cm wall "474a636a-a421-4d70-ab3e-a59560230606"
+    pointAdd on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" kind WATER_DISHWASHER x 2m y 10cm wall "474a636a-a421-4d70-ab3e-a59560230606"
+    pointAdd on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" kind LIGHT_POINT_CEILING x 2m y 1.8m
+    pointAdd on "3b7eb8c9-dc54-4025-bfd4-9b035d3b801c" kind SWITCH x 30cm y 3.5m
+}
 ```
 
    Omit `height` for the kind default (sockets 0.30 m, switches 1.10 m, ceiling kinds at the ceiling or the room's
-   suspended ceiling). Without `wallId` a wall within 0.5 m is attached automatically.
-3. `list_installation_points` → snapped positions and `countsByKind`.
-4. `update_installation_point` moves/changes a point (`pointIds` applies one height, label or kind to several);
-   `copy_to_floor` copies to another storey; `remove_installation_points` deletes (`confirm=true`, `projects.delete`).
+   suspended ceiling). Without `wall` a wall within 0.5 m is attached automatically.
+3. After `SAVED`, inspect snapped positions and `countsByKind` through `list_installation_points`.
+4. For a later change use one [KBS `pointUpdate`](kbs-saved-edits.md) with one ID or a list of IDs to share a height,
+   label or kind. Use `copy_to_floor` to copy to another storey. Use KBS `point remove` for approved deletions with `projects.delete`.

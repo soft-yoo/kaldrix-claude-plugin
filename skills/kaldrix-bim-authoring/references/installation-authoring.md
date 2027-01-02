@@ -13,4 +13,5 @@ Use live tool schemas and backend decisions for the actual operation.
 - [Across floors](installation-authoring-06-across-floors.md)
 - [What this model does and does not represent](installation-authoring-07-what-this-model-does-and-does-not-represent.md)
 - [Approximate room underfloor heating](installation-authoring-08-approximate-room-underfloor-heating.md)
+- [Circuits, lines, risers and underfloor heating in KBS](kbs-installations.md)
 - [Heating workflow](installation-authoring-09-heating-workflow.md)

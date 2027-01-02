@@ -1,14 +1,14 @@
 {
   "name": "kaldrixprod",
   "displayName": "Kaldrix",
-  "version": "1.0.52",
-  "description": "Model buildings in 2D and 3D, price them from your own price lists, and run offers, contracts, schedules, site logs and invoices for your construction projects in Kaldrix.",
+  "version": "1.0.54",
+  "description": "Preview building changes with Kaldrix Building Script (KBS), model homes in 2D and 3D, and manage estimates, offers, contracts, schedules, site logs and invoices in Kaldrix.",
   "author": {
     "name": "Soft-Yoo Piotr Kosmala"
   },
-  "homepage": "https://kaldrix.pl/integracje.html",
+  "homepage": "https://kaldrix.pl/integrations.html",
   "repository": "https://github.com/soft-yoo/kaldrix-claude-plugin",
   "license": "MIT",
-  "privacyPolicyUrl": "https://kaldrix.pl/app-privacy.html",
+  "privacyPolicyUrl": "https://kaldrix.pl/app-privacy-en.html",
   "icon": "./.claude-plugin/icon.png"
 }

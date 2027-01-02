@@ -17,7 +17,7 @@ warnings and `edgeId/fromNodeId/toNodeId`; never infer connectivity from overlap
 - `REMOVE`: `nodeId` merges a junction having one incoming and one outgoing edge, keeping its bend. Reconnect branches
   before removing a branching node; obey `canRemove`.
 
-`add_installation_points` with `circuitId` + `nodeId` creates endpoints and their branch atomically in one model
+KBS `pointAdd` with `circuit` and `node` creates endpoints and their branch atomically in one model
 version. Electrical and water circuits share this network contract. `clearRouteOverrides: true` returns to automatic routing.
 
 DRAIN accepts the same explicit network, oriented stack-to-fixture (opposite to liquid flow). Each leg outside the

@@ -3,18 +3,21 @@
 Detailed framing previews and authoring, including ROOF_RAFTERS, require STRUCTURES. Basic roof geometry and takeoff
 stay available with project access; saved framing reads retain existing model data ([plan and module access](plan-and-module-access.md)).
 
-1. Read the project, keep its `modelVersion`; set the building outline and create storeys first. `create_roof` on the
-   highest building storey with the reviewed version and an idempotency key: `FLAT`, `SHED`, `GABLE`, `HIP`,
-   `HALF_HIP` or `MANSARD`; the effective storey outline is the footprint (rooms do not define the roof).
-   - Rectangular outline only: `HALF_HIP` takes `halfHipDepth` (omit for default); `GABLE` takes `secondPitchDegrees`
-     for an asymmetric roof (`pitchDegrees` alone in `update_roof` makes it symmetric again).
-   - `MANSARD`: `mansardLowerPitchDegrees` (45-80, default 60), `mansardBreakHeight` (break above the wall line,
-     default 2.2 m); `pitchDegrees` is the gentler upper pitch. Eaves overhang may drop at most 0.5 m (0.28 m at 60°;
-     default follows the lower pitch). No rafters generated (warning); framing counts only counter battens, battens
-     and fascia boards.
+Prefer [KBS](review-building-script.md) for supported roofs and rafter systems.
+For manual framing, use the specialist tools below.
+
+1. Inspect the saved storey and its roofs at the current `modelVersion`.
+   Use [`roofEdit`](kbs-saved-edits.md#edit-a-roof-on-a-saved-building) with CREATE for a new roof
+   from the effective storey outline or UPDATE for an existing outline-based assembly.
+   Choose `FLAT`, `SHED`, `GABLE`, `HIP`, `HALF_HIP` or `MANSARD`.
+   - On rectangular outlines use `halfHipDepth` for `HALF_HIP` or `secondPitch` for an asymmetric `GABLE`.
+     Changing `pitch`, `ridgeHeight` or `ridgeElevation` alone restores symmetry. Include the verified second angle to keep it.
+   - For `MANSARD` use `mansardLowerPitch` (45deg to 80deg, default 60deg), `mansardBreakHeight`
+     (break above the wall line, default 2.2m) and `pitch` for the upper slope. Check the eaves drop,
+     framing and support warnings before relying on any quantity.
    - `FLAT` may take `parapetHeight` (0.3-1.5 m above the roof top; 0 removes it): outer walls rise above the roof,
      slab between them, eaves overhang must be 0. Other kinds refuse it (`BIM_ROOF_PARAPET_*`). A raised wall keeps
-     its height (`BIM_ROOF_PARAPET_WALL_LOCKED`): change `parapetHeight` with `update_roof`.
+     its height (`BIM_ROOF_PARAPET_WALL_LOCKED`): change `parapetHeight` with `roofEdit` action UPDATE.
    - Keep `roofAssemblyId` (`list_structures` lists roof assemblies too). Never remove a wall created/adjusted by a
      roof on its own, even with the ROOF part disabled: `BIM_ROOF_WALL_MANAGED_BY_ASSEMBLY` requires removing the whole roof first.
 2. `preview_framing_system` `kind = ROOF_RAFTERS` (+ `roofAssemblyId` when the floor has several roofs). Read current
@@ -49,9 +52,9 @@ stay available with project access; saved framing reads retain existing model da
    goes where from its `description`. Also works for ceilings and joists (section across main members: hangers, main
    and secondary CD profiles, UD profile, plasterboard, ceiling height, profile spacing).
 
-Use `explode_framing_system` only when the user explicitly requests conversion to individually editable members: it
+Use KBS `structure` with EXPLODE only when the user explicitly requests conversion to individually editable members: it
 turns the system into plain structural members and removes the system and its fixings, connectors, boards and
-FRAMING_* quantities, so it needs `confirm=true` and `projects.delete`. `remove_framing_system` deletes the system.
+FRAMING_* quantities, so it needs `confirm=true` and `projects.delete`. KBS `structure` with REMOVE deletes the system.
 
 `get_element` framing references may target `ROOF_ASSEMBLY` metadata, not a kind accepted by `list_elements`; inspect
 roof assemblies with `list_structures`. Missing purlin or wall-plate faces remain flagged settings: review and correct

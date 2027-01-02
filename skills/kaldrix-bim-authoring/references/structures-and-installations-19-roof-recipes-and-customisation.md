@@ -2,8 +2,9 @@
 
 `kaldrix://projects/roof-construction-recipes` holds editable starting points shared with the app. The resource is
 unscoped: a listed recipe is not a promise that it fits the current roof.
-- Choose roofType, pitchDegrees and eavesOverhang; create roof surfaces from the highest storey outline; then preview
-  ROOF_RAFTERS with the recipe framingParams, adjust spacing, sections and supports, inspect warnings and save at the
+- For KBS `roofEdit` with CREATE, translate the recipe into `kind`, `pitch` in degrees and `eavesOverhang` with a length unit.
+  Inspect and save the approved roof. Preview ROOF_RAFTERS with the recipe framingParams, adjust spacing,
+  sections and supports, inspect warnings and save at the
   reviewed model version. A flat recipe has null framingParams: no automatic rafter system implied.
 - Later customisation: update the parametric system; add extra manual members separately. Convert the system to
   individual members only after explicit user confirmation (changes takeoff, removes the automatic system). Never

@@ -12,8 +12,9 @@ manifolds, pipe specs or settings stay separate. Dedicated electrical appliances
 outlets, passages or pipe limits prevent a valid layout, the whole geometry mutation fails atomically. A priced loop
 is never silently removed from an estimate.
 
-`set_building_outline` or `set_floor_outline` with `width` and `depth` resizes the layout proportionally: X width 10 →
-11 m multiplies X positions by 1.1, keeping Y and height. Roofs, partitions, device locations and routes follow the
+Use [KBS `resize`](review-building-script.md#resizing-a-building) for a building or `set_floor_outline` with `width`
+and `depth` for one storey. Increasing width from 10 to 11 m scales X offsets from the minimum X by 1.1.
+Keeping depth fixed preserves Y positions and heights. Roofs, partitions, device locations and routes follow the
 footprint; physical sections and device dimensions stay fixed. Re-read the full model and quantities afterwards.
 
 ### Customize one generated roof member section
@@ -31,6 +32,6 @@ footprint; physical sections and device dimensions stay fixed. Re-read the full 
 
 Changing roof geometry, spacing, recipe or openings may produce different axes. An unmatched stored override stays
 inactive with a warning and never transfers to another member by proximity or list index: read again, explicitly reset
-old IDs, then customize the intended new axes. `explode_framing_system` only when manual endpoints or other
+old IDs, then customize the intended new axes. KBS `structure` with EXPLODE only when manual endpoints or other
 independent member properties are needed; section customization needs no explode. A successful geometry update implies
 no structural capacity approval.

@@ -6,6 +6,13 @@ Use the current connection's tools and input schemas. Before sharing data, ident
 
 Creating or editing a project, including adding a balcony, does not send a project Web Push alert. Only project removal can trigger that alert for eligible team members who enabled it. Existing viewers and active links can still show updated content. Separate task or client notifications remain possible. The AI provider can process the conversation and tool results independently of these effects.
 
+For indirect calls, follow `invokeWith`. Use `internalInvokeWith` (`call_tool`) if the arguments match `internalWhen`, or if `internalByDefault` is true and the field is omitted. These changes send no notification themselves. For other variants check the actual effect before seeking approval.
+
+- Keep a new site entry internal with `investorVisible=false` or omit that field.
+- Hide existing entries with `visible=false`.
+- Disable copying a linked model with `allowed=false`.
+- Stop scheduled reports with `frequency=OFF`.
+
 ### Public registers
 
 - `lookup_company_by_nip` can send the company's Polish tax ID (`taxId`) to the Ministry of Finance VAT register and CEIDG. Show the result before saving a customer.

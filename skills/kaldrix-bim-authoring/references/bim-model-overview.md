@@ -6,15 +6,16 @@ A project contains independent buildings, each with a stable UUID, name, descrip
 
 project → building → outline → floors → partitions → room labels; steps: [required order](house-building-workflow-03-required-order.md). Relationships:
 
-- Outline tools own envelope walls; `create_building_floor` creates them and the initial interior. `create_partition` subdivides the interior; rooms (with their outlines) are derived backend output, named with `label_room`.
-- Openings from `add_openings_by_intent` belong to one physical wall; room references only help placement.
-- `create_roof` works on the highest building floor; its footprint is the effective floor outline, not room divisions; roof heights are floor-local. Default roof and pitch inputs: [required order](house-building-workflow-03-required-order.md).
+- Prefer [KBS](review-building-script.md) for supported outlines, storeys, partitions, names and openings. Storeys generate envelope walls and the initial interior. Partitions divide it into derived rooms.
+- Each opening belongs to one physical wall. Room references only help placement.
+- On the highest building floor the roof follows the effective floor outline, not room divisions.
+  Heights are floor-local. For a saved building, KBS `roof default` can cover an eligible storey or its exposed part.
 - Floors have existing shared floor and ceiling surfaces to configure; never a slab per room. `buildUps` are reusable layered construction definitions referenced by walls and slabs, not buildings or floors.
 - Structures and installations are room- or floor-scoped and added with typed tools.
 
 ## Editing and ownership
 
-- Envelope geometry: `set_building_outline` or `set_floor_outline`. Internal partition or permitted envelope properties: `update_wall`; `remove_wall` (confirmation, delete scope) recalculates room division, keeping matching room identities and descriptions where possible. Re-read IDs after splits and merges.
+- Envelope geometry: `set_building_outline` or `set_floor_outline`. Use KBS `wallEdit` and `wallRemove` for walls and `slabAdd`, `slabEdit` or `slabRemove` for slabs. Use `apply_geometry_batch` for a new wall path or a 3D slab surface. Removing a partition recalculates room division. Re-read IDs after splits and merges.
 - There are no room creation/removal, room merge/split, wall joining, boundary repair or legacy blueprint-build tools. Shared partitions exist once. A room label does not move walls, installations or slabs; a room cannot be deleted as a physical element.
 - Send the current `modelVersion` on every versioned mutation; on a conflict read the model and plan again. Inspect results for the current version, created IDs and validation feedback.
 

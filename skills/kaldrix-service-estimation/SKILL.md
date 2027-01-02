@@ -8,6 +8,8 @@ description: Use when creating or changing Kaldrix service recipes, price lists,
 Use current MCP schemas and backend results for prices, quantities, units, currency, VAT, totals,
 scope, readiness and available actions. Never reproduce the pricing engine or infer a hidden amount.
 First inspect the selected estimate, its status, project/building scope and the person's cost visibility.
+For tools beyond the initial list, use [discovery](../kaldrix-construction-workflow/references/startup-and-discovery.md).
+For other tools, fetch the exact schema with `search_tools` in this session. Call direct tools by name. For `direct:false`, follow `invokeWith` with `name` and `arguments`.
 
 From the [service estimation topic index](references/service-flow.md) read only the fragment for the
 current task (catalogue/recipe setup, quantity mapping, estimate editing, model scope proposals, offer

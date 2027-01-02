@@ -6,8 +6,8 @@
    Show posts, girts, braces, plates and the BOM.
 3. `create_framing_system` with the same input → `systemId`; `get_framing_drawing` = elevation with the post spacing
    chain. Change via `update_framing_system` (e.g. `girtCount`, `openings`).
-4. Roof: set the building outline, create its highest storey, `create_roof` on it (effective outline = footprint; no
-   rooms needed), then `ROOF_RAFTERS` for the returned roof assembly. `add_structural_members` + `array` only for
+4. Set the building outline and create the top storey. Review a KBS `roofEdit` with CREATE on that storey.
+   After saving, check the roof assembly UUID in `list_structures` and use it for `ROOF_RAFTERS`. `add_structural_members` + `array` only for
    extra manual members outside the parametric system.
 5. Estimate: starter-pack services per role (`FRAMING_ROLE_VOLUME` with `TIMBER_POST_FRAME` + role) plus anchors and
    brackets; no whole-volume position next to them.
